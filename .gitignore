@@ -1,0 +1,33 @@
+# Isolated Pi source clone, local credentials/sessions, and project-local R library
+pi-bio/
+.pi-bio-agent/
+r_lib/
+*auth*.json
+.env
+.env.*
+
+# Large raw/intermediate bioinformatics datasets & binaries (all reproducible via scripts)
+data/
+logs/
+*.rds
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.tar.gz
+*.tsv.gz
+*.xlsx
+benchmark/cluster_gene_stats_all27.csv
+benchmark/unblinded_backup/
+results/markers_all.csv
+results/QC_metrics_before_filter.csv
+results/cluster_annotation_candidates.csv
+results/markers_top20_with_annotation.csv
+
+# Python / R / OS caches
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+Thumbs.db

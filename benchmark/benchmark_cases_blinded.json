@@ -1,0 +1,3323 @@
+[
+  {
+    "case_id": "CASE_01",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 291,
+    "markers_top20_by_log2fc": [
+      "GZMK",
+      "GZMH",
+      "CD8A",
+      "CCL5",
+      "KLRG1",
+      "NCR3",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CD8B",
+      "LYAR",
+      "CTSW",
+      "APOBEC3G",
+      "SAMD3",
+      "HOPX",
+      "GZMM",
+      "C12orf75",
+      "ZAP70",
+      "CHST12",
+      "C9orf142"
+    ],
+    "markers_top10_by_log2fc": [
+      "GZMK",
+      "GZMH",
+      "CD8A",
+      "CCL5",
+      "KLRG1",
+      "NCR3",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CD8B"
+    ],
+    "markers_top20_by_specificity": [
+      "NKG7",
+      "CCL5",
+      "GZMA",
+      "CST7",
+      "CTSW",
+      "GZMK",
+      "IL32",
+      "LYAR",
+      "CD8A",
+      "KLRG1",
+      "CD3D",
+      "GZMM",
+      "PRF1",
+      "GZMH",
+      "HOPX",
+      "PTPRCAP",
+      "HCST",
+      "LCK",
+      "CD8B",
+      "CD3E"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "GZMK",
+        "avg_log2FC": 4.408,
+        "pct_in": 0.577,
+        "pct_out": 0.055
+      },
+      {
+        "gene": "GZMH",
+        "avg_log2FC": 3.736,
+        "pct_in": 0.419,
+        "pct_out": 0.061
+      },
+      {
+        "gene": "CD8A",
+        "avg_log2FC": 3.348,
+        "pct_in": 0.491,
+        "pct_out": 0.072
+      },
+      {
+        "gene": "CCL5",
+        "avg_log2FC": 3.326,
+        "pct_in": 0.983,
+        "pct_out": 0.234
+      },
+      {
+        "gene": "KLRG1",
+        "avg_log2FC": 3.023,
+        "pct_in": 0.478,
+        "pct_out": 0.07
+      },
+      {
+        "gene": "NCR3",
+        "avg_log2FC": 2.69,
+        "pct_in": 0.275,
+        "pct_out": 0.072
+      },
+      {
+        "gene": "CST7",
+        "avg_log2FC": 2.626,
+        "pct_in": 0.797,
+        "pct_out": 0.122
+      },
+      {
+        "gene": "GZMA",
+        "avg_log2FC": 2.621,
+        "pct_in": 0.818,
+        "pct_out": 0.121
+      },
+      {
+        "gene": "NKG7",
+        "avg_log2FC": 2.46,
+        "pct_in": 0.966,
+        "pct_out": 0.216
+      },
+      {
+        "gene": "CD8B",
+        "avg_log2FC": 2.199,
+        "pct_in": 0.371,
+        "pct_out": 0.097
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_02",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 684,
+    "markers_top20_by_log2fc": [
+      "CCR7",
+      "LEF1",
+      "PRKCQ-AS1",
+      "MAL",
+      "PIK3IP1",
+      "FLT3LG",
+      "TCF7",
+      "LDHB",
+      "NOSIP",
+      "C12orf57",
+      "LEPROTL1",
+      "TRAT1",
+      "CD3D",
+      "NDFIP1",
+      "RGCC",
+      "RHOH",
+      "CD3E",
+      "DNAJB1",
+      "C6orf48",
+      "CD27"
+    ],
+    "markers_top10_by_log2fc": [
+      "CCR7",
+      "LEF1",
+      "PRKCQ-AS1",
+      "MAL",
+      "PIK3IP1",
+      "FLT3LG",
+      "TCF7",
+      "LDHB",
+      "NOSIP",
+      "C12orf57"
+    ],
+    "markers_top20_by_specificity": [
+      "CD3D",
+      "CCR7",
+      "CD3E",
+      "LDHB",
+      "CD7",
+      "IL7R",
+      "NOSIP",
+      "LTB",
+      "PIK3IP1",
+      "LEF1",
+      "PRKCQ-AS1",
+      "TCF7",
+      "CD27",
+      "C6orf48",
+      "AES",
+      "LEPROTL1",
+      "LCK",
+      "SELL",
+      "MAL",
+      "RGCC"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "CCR7",
+        "avg_log2FC": 2.397,
+        "pct_in": 0.447,
+        "pct_out": 0.108
+      },
+      {
+        "gene": "LEF1",
+        "avg_log2FC": 2.137,
+        "pct_in": 0.342,
+        "pct_out": 0.103
+      },
+      {
+        "gene": "PRKCQ-AS1",
+        "avg_log2FC": 1.985,
+        "pct_in": 0.33,
+        "pct_out": 0.112
+      },
+      {
+        "gene": "MAL",
+        "avg_log2FC": 1.956,
+        "pct_in": 0.268,
+        "pct_out": 0.087
+      },
+      {
+        "gene": "PIK3IP1",
+        "avg_log2FC": 1.526,
+        "pct_in": 0.443,
+        "pct_out": 0.185
+      },
+      {
+        "gene": "FLT3LG",
+        "avg_log2FC": 1.359,
+        "pct_in": 0.276,
+        "pct_out": 0.137
+      },
+      {
+        "gene": "TCF7",
+        "avg_log2FC": 1.338,
+        "pct_in": 0.393,
+        "pct_out": 0.177
+      },
+      {
+        "gene": "LDHB",
+        "avg_log2FC": 1.206,
+        "pct_in": 0.912,
+        "pct_out": 0.592
+      },
+      {
+        "gene": "NOSIP",
+        "avg_log2FC": 1.199,
+        "pct_in": 0.629,
+        "pct_out": 0.359
+      },
+      {
+        "gene": "C12orf57",
+        "avg_log2FC": 1.108,
+        "pct_in": 0.425,
+        "pct_out": 0.258
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_03",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 100,
+    "markers_top20_by_log2fc": [
+      "CNIH1",
+      "MZT1",
+      "STMN1",
+      "PGAM1",
+      "CFD",
+      "NMD3",
+      "EI24",
+      "MRPL37",
+      "HNRNPLL",
+      "WDR45",
+      "NGFRAP1",
+      "RSBN1",
+      "RALB",
+      "SRP54",
+      "ZNF277",
+      "WDR43",
+      "ATAD1",
+      "LACTB",
+      "LINC00657",
+      "ETHE1"
+    ],
+    "markers_top10_by_log2fc": [
+      "CNIH1",
+      "MZT1",
+      "STMN1",
+      "PGAM1",
+      "CFD",
+      "NMD3",
+      "EI24",
+      "MRPL37",
+      "HNRNPLL",
+      "WDR45"
+    ],
+    "markers_top20_by_specificity": [
+      "CNIH1",
+      "MZT1",
+      "STMN1",
+      "PGAM1",
+      "CFD",
+      "NMD3",
+      "EI24",
+      "MRPL37",
+      "HNRNPLL",
+      "WDR45",
+      "NGFRAP1",
+      "RSBN1",
+      "RALB",
+      "SRP54",
+      "ZNF277",
+      "WDR43",
+      "ATAD1",
+      "LACTB",
+      "LINC00657",
+      "ETHE1"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "CNIH1",
+        "avg_log2FC": -0.003,
+        "pct_in": 0.14,
+        "pct_out": 0.13
+      },
+      {
+        "gene": "MZT1",
+        "avg_log2FC": -0.029,
+        "pct_in": 0.05,
+        "pct_out": 0.0642
+      },
+      {
+        "gene": "STMN1",
+        "avg_log2FC": 0.003,
+        "pct_in": 0.08,
+        "pct_out": 0.0717
+      },
+      {
+        "gene": "PGAM1",
+        "avg_log2FC": -0.005,
+        "pct_in": 0.23,
+        "pct_out": 0.2372
+      },
+      {
+        "gene": "CFD",
+        "avg_log2FC": -0.046,
+        "pct_in": 0.22,
+        "pct_out": 0.2305
+      },
+      {
+        "gene": "NMD3",
+        "avg_log2FC": 0.014,
+        "pct_in": 0.06,
+        "pct_out": 0.0532
+      },
+      {
+        "gene": "EI24",
+        "avg_log2FC": -0.001,
+        "pct_in": 0.09,
+        "pct_out": 0.0772
+      },
+      {
+        "gene": "MRPL37",
+        "avg_log2FC": 0.007,
+        "pct_in": 0.08,
+        "pct_out": 0.0674
+      },
+      {
+        "gene": "HNRNPLL",
+        "avg_log2FC": 0.031,
+        "pct_in": 0.05,
+        "pct_out": 0.0311
+      },
+      {
+        "gene": "WDR45",
+        "avg_log2FC": -0.04,
+        "pct_in": 0.07,
+        "pct_out": 0.0823
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_04",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 57,
+    "markers_top20_by_log2fc": [
+      "TMEM219",
+      "CAP1",
+      "SNHG7",
+      "GZMM",
+      "MT-ND5",
+      "MT-CO2",
+      "MT-ATP6",
+      "GZMK",
+      "MT-CYB",
+      "MT-CO3",
+      "MT-ND4",
+      "UBL5",
+      "MT-ND2",
+      "MT-ND1",
+      "DNAJB1",
+      "JTB",
+      "MT-CO1",
+      "GIMAP1",
+      "FAM65B",
+      "IRF1"
+    ],
+    "markers_top10_by_log2fc": [
+      "TMEM219",
+      "CAP1",
+      "SNHG7",
+      "GZMM",
+      "MT-ND5",
+      "MT-CO2",
+      "MT-ATP6",
+      "GZMK",
+      "MT-CYB",
+      "MT-CO3"
+    ],
+    "markers_top20_by_specificity": [
+      "GZMK",
+      "NKG7",
+      "MT-ATP6",
+      "GZMA",
+      "CCL5",
+      "ARL4C",
+      "MT-ND1",
+      "GZMM",
+      "MT-ND2",
+      "MT-CYB",
+      "MT-ND5",
+      "GIMAP1",
+      "MT-CO3",
+      "MT-CO2",
+      "MT-ND4",
+      "MT-CO1",
+      "MALAT1",
+      "HNRNPA3",
+      "IRF1",
+      "ATP5J2"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "TMEM219",
+        "avg_log2FC": 2.842,
+        "pct_in": 0.175,
+        "pct_out": 0.275
+      },
+      {
+        "gene": "CAP1",
+        "avg_log2FC": 2.532,
+        "pct_in": 0.246,
+        "pct_out": 0.415
+      },
+      {
+        "gene": "SNHG7",
+        "avg_log2FC": 2.489,
+        "pct_in": 0.14,
+        "pct_out": 0.266
+      },
+      {
+        "gene": "GZMM",
+        "avg_log2FC": 2.327,
+        "pct_in": 0.298,
+        "pct_out": 0.245
+      },
+      {
+        "gene": "MT-ND5",
+        "avg_log2FC": 2.323,
+        "pct_in": 0.544,
+        "pct_out": 0.518
+      },
+      {
+        "gene": "MT-CO2",
+        "avg_log2FC": 2.095,
+        "pct_in": 0.93,
+        "pct_out": 0.911
+      },
+      {
+        "gene": "MT-ATP6",
+        "avg_log2FC": 2.067,
+        "pct_in": 0.877,
+        "pct_out": 0.743
+      },
+      {
+        "gene": "GZMK",
+        "avg_log2FC": 1.885,
+        "pct_in": 0.316,
+        "pct_out": 0.114
+      },
+      {
+        "gene": "MT-CYB",
+        "avg_log2FC": 1.813,
+        "pct_in": 0.965,
+        "pct_out": 0.932
+      },
+      {
+        "gene": "MT-CO3",
+        "avg_log2FC": 1.763,
+        "pct_in": 1,
+        "pct_out": 0.98
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_05",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "TNFAIP2",
+      "FCRLA",
+      "PNOC",
+      "CD19",
+      "IGLL5",
+      "ALDH2",
+      "FOLR3",
+      "MED30",
+      "CD72",
+      "TSPAN13",
+      "HLA-DMB",
+      "IL8",
+      "NCF4",
+      "FCER2",
+      "IGSF6",
+      "FCGRT",
+      "MEF2C",
+      "VPREB3",
+      "ARL4A",
+      "CD36"
+    ],
+    "markers_top10_by_log2fc": [
+      "TNFAIP2",
+      "FCRLA",
+      "PNOC",
+      "CD19",
+      "IGLL5",
+      "ALDH2",
+      "FOLR3",
+      "MED30",
+      "CD72",
+      "TSPAN13"
+    ],
+    "markers_top20_by_specificity": [
+      "CD79A",
+      "MS4A1",
+      "S100A8",
+      "HLA-DQA1",
+      "LGALS2",
+      "CD79B",
+      "S100A9",
+      "FCN1",
+      "HLA-DQB1",
+      "HLA-DMA",
+      "TYMP",
+      "HLA-DRB5",
+      "LST1",
+      "CFD",
+      "TYROBP",
+      "CST3",
+      "TCL1A",
+      "HLA-DMB",
+      "FCER1G",
+      "AIF1"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "TNFAIP2",
+        "avg_log2FC": 2.431,
+        "pct_in": 0.3,
+        "pct_out": 0.066
+      },
+      {
+        "gene": "FCRLA",
+        "avg_log2FC": 2.311,
+        "pct_in": 0.3,
+        "pct_out": 0.044
+      },
+      {
+        "gene": "PNOC",
+        "avg_log2FC": 2.07,
+        "pct_in": 0.262,
+        "pct_out": 0.036
+      },
+      {
+        "gene": "CD19",
+        "avg_log2FC": 2.031,
+        "pct_in": 0.275,
+        "pct_out": 0.034
+      },
+      {
+        "gene": "IGLL5",
+        "avg_log2FC": 1.936,
+        "pct_in": 0.275,
+        "pct_out": 0.041
+      },
+      {
+        "gene": "ALDH2",
+        "avg_log2FC": 1.877,
+        "pct_in": 0.45,
+        "pct_out": 0.111
+      },
+      {
+        "gene": "FOLR3",
+        "avg_log2FC": 1.873,
+        "pct_in": 0.3,
+        "pct_out": 0.058
+      },
+      {
+        "gene": "MED30",
+        "avg_log2FC": 1.845,
+        "pct_in": 0.35,
+        "pct_out": 0.126
+      },
+      {
+        "gene": "CD72",
+        "avg_log2FC": 1.838,
+        "pct_in": 0.375,
+        "pct_out": 0.046
+      },
+      {
+        "gene": "TSPAN13",
+        "avg_log2FC": 1.815,
+        "pct_in": 0.35,
+        "pct_out": 0.047
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_06",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 476,
+    "markers_top20_by_log2fc": [
+      "OPTN",
+      "TRADD",
+      "TTC39C",
+      "SUSD3",
+      "IL7R",
+      "LTB",
+      "MAL",
+      "IL32",
+      "SPOCK2",
+      "SIT1",
+      "TNFAIP3",
+      "CD27",
+      "LAT",
+      "ITM2A",
+      "PPP2R5C",
+      "CD3D",
+      "PBXIP1",
+      "CD3E",
+      "CD3G",
+      "FLT3LG"
+    ],
+    "markers_top10_by_log2fc": [
+      "OPTN",
+      "TRADD",
+      "TTC39C",
+      "SUSD3",
+      "IL7R",
+      "LTB",
+      "MAL",
+      "IL32",
+      "SPOCK2",
+      "SIT1"
+    ],
+    "markers_top20_by_specificity": [
+      "CD3D",
+      "IL32",
+      "IL7R",
+      "CD3E",
+      "LDHB",
+      "LTB",
+      "AES",
+      "GIMAP7",
+      "LCK",
+      "PRDX2",
+      "NOSIP",
+      "SPOCK2",
+      "EVL",
+      "ANXA1",
+      "IL2RG",
+      "ARHGAP15",
+      "CD27",
+      "CD3G",
+      "HINT1",
+      "LAT"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "OPTN",
+        "avg_log2FC": 1.472,
+        "pct_in": 0.294,
+        "pct_out": 0.11
+      },
+      {
+        "gene": "TRADD",
+        "avg_log2FC": 1.463,
+        "pct_in": 0.366,
+        "pct_out": 0.136
+      },
+      {
+        "gene": "TTC39C",
+        "avg_log2FC": 1.461,
+        "pct_in": 0.3,
+        "pct_out": 0.097
+      },
+      {
+        "gene": "SUSD3",
+        "avg_log2FC": 1.455,
+        "pct_in": 0.277,
+        "pct_out": 0.114
+      },
+      {
+        "gene": "IL7R",
+        "avg_log2FC": 1.438,
+        "pct_in": 0.75,
+        "pct_out": 0.326
+      },
+      {
+        "gene": "LTB",
+        "avg_log2FC": 1.331,
+        "pct_in": 0.981,
+        "pct_out": 0.643
+      },
+      {
+        "gene": "MAL",
+        "avg_log2FC": 1.321,
+        "pct_in": 0.282,
+        "pct_out": 0.101
+      },
+      {
+        "gene": "IL32",
+        "avg_log2FC": 1.307,
+        "pct_in": 0.947,
+        "pct_out": 0.465
+      },
+      {
+        "gene": "SPOCK2",
+        "avg_log2FC": 1.298,
+        "pct_in": 0.429,
+        "pct_out": 0.161
+      },
+      {
+        "gene": "SIT1",
+        "avg_log2FC": 1.198,
+        "pct_in": 0.292,
+        "pct_out": 0.111
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_07",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 133,
+    "markers_top20_by_log2fc": [
+      "TMSB4X",
+      "B2M",
+      "MALAT1",
+      "RPL10",
+      "RPL13A",
+      "RPL13",
+      "ACTB",
+      "RPS2",
+      "RPS18",
+      "RPS6",
+      "MT-CO1",
+      "FTL",
+      "RPL19",
+      "RPL11",
+      "RPS3",
+      "FTH1",
+      "RPL32",
+      "RPLP1",
+      "RPL3",
+      "RPS12"
+    ],
+    "markers_top10_by_log2fc": [
+      "TMSB4X",
+      "B2M",
+      "MALAT1",
+      "RPL10",
+      "RPL13A",
+      "RPL13",
+      "ACTB",
+      "RPS2",
+      "RPS18",
+      "RPS6"
+    ],
+    "markers_top20_by_specificity": [
+      "COX6A1",
+      "TPM4",
+      "FMNL1",
+      "ID2",
+      "TPM3",
+      "AP1S2",
+      "FCER1G",
+      "BAX",
+      "ASAH1",
+      "LAMTOR1",
+      "CLIC1",
+      "TRAPPC1",
+      "CEBPD",
+      "OST4",
+      "PYCARD",
+      "SRGN",
+      "TYROBP",
+      "RNF130",
+      "CAPZA2",
+      "CCL5"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "TMSB4X",
+        "avg_log2FC": 0.15,
+        "pct_in": 1,
+        "pct_out": 1
+      },
+      {
+        "gene": "B2M",
+        "avg_log2FC": 0.033,
+        "pct_in": 1,
+        "pct_out": 0.9996
+      },
+      {
+        "gene": "MALAT1",
+        "avg_log2FC": -0.366,
+        "pct_in": 0.9925,
+        "pct_out": 1
+      },
+      {
+        "gene": "RPL10",
+        "avg_log2FC": -0.353,
+        "pct_in": 0.9624,
+        "pct_out": 1
+      },
+      {
+        "gene": "RPL13A",
+        "avg_log2FC": -0.334,
+        "pct_in": 0.985,
+        "pct_out": 1
+      },
+      {
+        "gene": "RPL13",
+        "avg_log2FC": -0.429,
+        "pct_in": 0.9549,
+        "pct_out": 0.9996
+      },
+      {
+        "gene": "ACTB",
+        "avg_log2FC": 0.307,
+        "pct_in": 0.9925,
+        "pct_out": 0.9928
+      },
+      {
+        "gene": "RPS2",
+        "avg_log2FC": -0.356,
+        "pct_in": 0.9323,
+        "pct_out": 1
+      },
+      {
+        "gene": "RPS18",
+        "avg_log2FC": -0.301,
+        "pct_in": 0.9624,
+        "pct_out": 0.9992
+      },
+      {
+        "gene": "RPS6",
+        "avg_log2FC": -0.459,
+        "pct_in": 0.9323,
+        "pct_out": 0.9996
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_08",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "C2orf88",
+      "TUBA8",
+      "AC147651.3",
+      "PDZK1IP1",
+      "RP11-879F14.2",
+      "LY6G6F",
+      "ACRBP",
+      "PTCRA",
+      "TMEM40",
+      "CTTN",
+      "ESAM",
+      "CLEC1B",
+      "CLDN5",
+      "SEPT5",
+      "SCGB1C1",
+      "HGD",
+      "GP9",
+      "SMIM5",
+      "PF4",
+      "AP001189.4"
+    ],
+    "markers_top10_by_log2fc": [
+      "C2orf88",
+      "TUBA8",
+      "AC147651.3",
+      "PDZK1IP1",
+      "RP11-879F14.2",
+      "LY6G6F",
+      "ACRBP",
+      "PTCRA",
+      "TMEM40",
+      "CTTN"
+    ],
+    "markers_top20_by_specificity": [
+      "SPARC",
+      "GNG11",
+      "PF4",
+      "SDPR",
+      "PPBP",
+      "NRGN",
+      "RGS18",
+      "GP9",
+      "CD9",
+      "HIST1H2AC",
+      "TPM4",
+      "AP001189.4",
+      "ITGA2B",
+      "CLU",
+      "PTCRA",
+      "NGFRAP1",
+      "SEPT5",
+      "GRAP2",
+      "PGRMC1",
+      "TMEM40"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "C2orf88",
+        "avg_log2FC": 6.693,
+        "pct_in": 0.488,
+        "pct_out": 0.004
+      },
+      {
+        "gene": "TUBA8",
+        "avg_log2FC": 6.365,
+        "pct_in": 0.338,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "AC147651.3",
+        "avg_log2FC": 6.224,
+        "pct_in": 0.588,
+        "pct_out": 0.005
+      },
+      {
+        "gene": "PDZK1IP1",
+        "avg_log2FC": 6.197,
+        "pct_in": 0.412,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "RP11-879F14.2",
+        "avg_log2FC": 6.196,
+        "pct_in": 0.412,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "LY6G6F",
+        "avg_log2FC": 6.166,
+        "pct_in": 0.65,
+        "pct_out": 0.003
+      },
+      {
+        "gene": "ACRBP",
+        "avg_log2FC": 6.14,
+        "pct_in": 0.738,
+        "pct_out": 0.012
+      },
+      {
+        "gene": "PTCRA",
+        "avg_log2FC": 6.127,
+        "pct_in": 0.8,
+        "pct_out": 0.008
+      },
+      {
+        "gene": "TMEM40",
+        "avg_log2FC": 6.097,
+        "pct_in": 0.762,
+        "pct_out": 0.005
+      },
+      {
+        "gene": "CTTN",
+        "avg_log2FC": 6.075,
+        "pct_in": 0.312,
+        "pct_out": 0.002
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_09",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 155,
+    "markers_top20_by_log2fc": [
+      "AKR1C3",
+      "SH2D1B",
+      "GZMB",
+      "GNLY",
+      "SPON2",
+      "KLRF1",
+      "FGFBP2",
+      "XCL2",
+      "XCL1",
+      "CLIC3",
+      "IGFBP7",
+      "PRF1",
+      "TTC38",
+      "PRSS23",
+      "KLRD1",
+      "CCL4",
+      "HAVCR2",
+      "C1orf21",
+      "GPR56",
+      "PTGDR"
+    ],
+    "markers_top10_by_log2fc": [
+      "AKR1C3",
+      "SH2D1B",
+      "GZMB",
+      "GNLY",
+      "SPON2",
+      "KLRF1",
+      "FGFBP2",
+      "XCL2",
+      "XCL1",
+      "CLIC3"
+    ],
+    "markers_top20_by_specificity": [
+      "GZMB",
+      "PRF1",
+      "GNLY",
+      "FGFBP2",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CTSW",
+      "FCGR3A",
+      "SPON2",
+      "CCL4",
+      "CD247",
+      "GZMM",
+      "GZMH",
+      "HOPX",
+      "CLIC3",
+      "APMAP",
+      "TYROBP",
+      "CD7",
+      "XCL2"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "AKR1C3",
+        "avg_log2FC": 6.222,
+        "pct_in": 0.471,
+        "pct_out": 0.013
+      },
+      {
+        "gene": "SH2D1B",
+        "avg_log2FC": 6.065,
+        "pct_in": 0.29,
+        "pct_out": 0.007
+      },
+      {
+        "gene": "GZMB",
+        "avg_log2FC": 5.977,
+        "pct_in": 0.961,
+        "pct_out": 0.068
+      },
+      {
+        "gene": "GNLY",
+        "avg_log2FC": 5.959,
+        "pct_in": 0.961,
+        "pct_out": 0.131
+      },
+      {
+        "gene": "SPON2",
+        "avg_log2FC": 5.711,
+        "pct_in": 0.729,
+        "pct_out": 0.039
+      },
+      {
+        "gene": "KLRF1",
+        "avg_log2FC": 5.425,
+        "pct_in": 0.271,
+        "pct_out": 0.008
+      },
+      {
+        "gene": "FGFBP2",
+        "avg_log2FC": 5.405,
+        "pct_in": 0.877,
+        "pct_out": 0.062
+      },
+      {
+        "gene": "XCL2",
+        "avg_log2FC": 5.357,
+        "pct_in": 0.535,
+        "pct_out": 0.022
+      },
+      {
+        "gene": "XCL1",
+        "avg_log2FC": 5.301,
+        "pct_in": 0.361,
+        "pct_out": 0.012
+      },
+      {
+        "gene": "CLIC3",
+        "avg_log2FC": 5.27,
+        "pct_in": 0.568,
+        "pct_out": 0.029
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_10",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 13,
+    "markers_top20_by_log2fc": [
+      "AP001189.4",
+      "GNG11",
+      "C2orf88",
+      "PTCRA",
+      "SEPT5",
+      "HGD",
+      "TMEM40",
+      "ITGB3",
+      "PF4",
+      "PPBP",
+      "TREML1",
+      "PVALB",
+      "PDZK1IP1",
+      "SDPR",
+      "FAXDC2",
+      "CMTM5",
+      "CLU",
+      "CLEC1B",
+      "SCGB1C1",
+      "TUBB1"
+    ],
+    "markers_top10_by_log2fc": [
+      "AP001189.4",
+      "GNG11",
+      "C2orf88",
+      "PTCRA",
+      "SEPT5",
+      "HGD",
+      "TMEM40",
+      "ITGB3",
+      "PF4",
+      "PPBP"
+    ],
+    "markers_top20_by_specificity": [
+      "SPARC",
+      "GNG11",
+      "PF4",
+      "SDPR",
+      "PPBP",
+      "NRGN",
+      "RGS18",
+      "CD9",
+      "HIST1H2AC",
+      "TPM4",
+      "AP001189.4",
+      "CLU",
+      "TUBB1",
+      "RUFY1",
+      "MPP1",
+      "TMEM40",
+      "TREML1",
+      "PTCRA",
+      "NGFRAP1",
+      "CA2"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "AP001189.4",
+        "avg_log2FC": 11.386,
+        "pct_in": 0.846,
+        "pct_out": 0.001
+      },
+      {
+        "gene": "GNG11",
+        "avg_log2FC": 11.356,
+        "pct_in": 1,
+        "pct_out": 0.01
+      },
+      {
+        "gene": "C2orf88",
+        "avg_log2FC": 11.224,
+        "pct_in": 0.538,
+        "pct_out": 0.001
+      },
+      {
+        "gene": "PTCRA",
+        "avg_log2FC": 11.17,
+        "pct_in": 0.769,
+        "pct_out": 0.004
+      },
+      {
+        "gene": "SEPT5",
+        "avg_log2FC": 11.158,
+        "pct_in": 0.692,
+        "pct_out": 0.001
+      },
+      {
+        "gene": "HGD",
+        "avg_log2FC": 11.155,
+        "pct_in": 0.462,
+        "pct_out": 0
+      },
+      {
+        "gene": "TMEM40",
+        "avg_log2FC": 11.138,
+        "pct_in": 0.769,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "ITGB3",
+        "avg_log2FC": 11.108,
+        "pct_in": 0.385,
+        "pct_out": 0
+      },
+      {
+        "gene": "PF4",
+        "avg_log2FC": 11.1,
+        "pct_in": 1,
+        "pct_out": 0.011
+      },
+      {
+        "gene": "PPBP",
+        "avg_log2FC": 11.084,
+        "pct_in": 1,
+        "pct_out": 0.024
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_11",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 344,
+    "markers_top20_by_log2fc": [
+      "FCER2",
+      "TSPAN13",
+      "MS4A1",
+      "PKIG",
+      "HLA-DOB",
+      "CD72",
+      "P2RX5",
+      "BLK",
+      "GNG7",
+      "CD79B",
+      "BANK1",
+      "CD40",
+      "HLA-DQB1",
+      "HLA-DQA1",
+      "EAF2",
+      "HLA-DQA2",
+      "QRSL1",
+      "PDLIM1",
+      "PPAPDC1B",
+      "MARCH1"
+    ],
+    "markers_top10_by_log2fc": [
+      "FCER2",
+      "TSPAN13",
+      "MS4A1",
+      "PKIG",
+      "HLA-DOB",
+      "CD72",
+      "P2RX5",
+      "BLK",
+      "GNG7",
+      "CD79B"
+    ],
+    "markers_top20_by_specificity": [
+      "MS4A1",
+      "CD79B",
+      "HLA-DQA1",
+      "HLA-DQB1",
+      "HLA-DRB1",
+      "HLA-DRB5",
+      "HLA-DPA1",
+      "HLA-DPB1",
+      "HLA-DRA",
+      "HLA-DMA",
+      "HLA-DQA2",
+      "BANK1",
+      "HLA-DMB",
+      "HVCN1",
+      "FCER2",
+      "LY86",
+      "TSPAN13",
+      "IRF8",
+      "EAF2",
+      "SNX2"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "FCER2",
+        "avg_log2FC": 6.361,
+        "pct_in": 0.381,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "TSPAN13",
+        "avg_log2FC": 6.058,
+        "pct_in": 0.311,
+        "pct_out": 0.007
+      },
+      {
+        "gene": "MS4A1",
+        "avg_log2FC": 5.719,
+        "pct_in": 0.855,
+        "pct_out": 0.053
+      },
+      {
+        "gene": "PKIG",
+        "avg_log2FC": 5.524,
+        "pct_in": 0.276,
+        "pct_out": 0.008
+      },
+      {
+        "gene": "HLA-DOB",
+        "avg_log2FC": 5.484,
+        "pct_in": 0.288,
+        "pct_out": 0.011
+      },
+      {
+        "gene": "CD72",
+        "avg_log2FC": 5.431,
+        "pct_in": 0.265,
+        "pct_out": 0.013
+      },
+      {
+        "gene": "P2RX5",
+        "avg_log2FC": 4.811,
+        "pct_in": 0.273,
+        "pct_out": 0.02
+      },
+      {
+        "gene": "BLK",
+        "avg_log2FC": 4.685,
+        "pct_in": 0.282,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "GNG7",
+        "avg_log2FC": 4.64,
+        "pct_in": 0.288,
+        "pct_out": 0.018
+      },
+      {
+        "gene": "CD79B",
+        "avg_log2FC": 4.637,
+        "pct_in": 0.916,
+        "pct_out": 0.142
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_12",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "RAMP1",
+      "SH2D1B",
+      "AKR1C3",
+      "XCL2",
+      "KLRF1",
+      "GNLY",
+      "TTC38",
+      "XCL1",
+      "GZMB",
+      "IGFBP7",
+      "SPON2",
+      "CLIC3",
+      "GPR56",
+      "PRSS23",
+      "FGFBP2",
+      "PRF1",
+      "KLRD1",
+      "CCL4",
+      "TBX21",
+      "CHST2"
+    ],
+    "markers_top10_by_log2fc": [
+      "RAMP1",
+      "SH2D1B",
+      "AKR1C3",
+      "XCL2",
+      "KLRF1",
+      "GNLY",
+      "TTC38",
+      "XCL1",
+      "GZMB",
+      "IGFBP7"
+    ],
+    "markers_top20_by_specificity": [
+      "GZMB",
+      "GNLY",
+      "PRF1",
+      "FGFBP2",
+      "GZMA",
+      "CST7",
+      "NKG7",
+      "CTSW",
+      "FCGR3A",
+      "LGALS2",
+      "S100A8",
+      "S100A9",
+      "FCN1",
+      "SPON2",
+      "LST1",
+      "FCER1G",
+      "TYMP",
+      "CD247",
+      "TYROBP",
+      "GZMH"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "RAMP1",
+        "avg_log2FC": 3.21,
+        "pct_in": 0.3,
+        "pct_out": 0.016
+      },
+      {
+        "gene": "SH2D1B",
+        "avg_log2FC": 2.803,
+        "pct_in": 0.3,
+        "pct_out": 0.024
+      },
+      {
+        "gene": "AKR1C3",
+        "avg_log2FC": 2.803,
+        "pct_in": 0.462,
+        "pct_out": 0.04
+      },
+      {
+        "gene": "XCL2",
+        "avg_log2FC": 2.772,
+        "pct_in": 0.512,
+        "pct_out": 0.052
+      },
+      {
+        "gene": "KLRF1",
+        "avg_log2FC": 2.753,
+        "pct_in": 0.288,
+        "pct_out": 0.024
+      },
+      {
+        "gene": "GNLY",
+        "avg_log2FC": 2.707,
+        "pct_in": 0.95,
+        "pct_out": 0.18
+      },
+      {
+        "gene": "TTC38",
+        "avg_log2FC": 2.641,
+        "pct_in": 0.425,
+        "pct_out": 0.048
+      },
+      {
+        "gene": "XCL1",
+        "avg_log2FC": 2.639,
+        "pct_in": 0.35,
+        "pct_out": 0.033
+      },
+      {
+        "gene": "GZMB",
+        "avg_log2FC": 2.632,
+        "pct_in": 0.963,
+        "pct_out": 0.121
+      },
+      {
+        "gene": "IGFBP7",
+        "avg_log2FC": 2.622,
+        "pct_in": 0.575,
+        "pct_out": 0.086
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_13",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 13,
+    "markers_top20_by_log2fc": [
+      "LY6G6F",
+      "RP11-879F14.2",
+      "CLDN5",
+      "ITGA2B",
+      "GP9",
+      "AP001189.4",
+      "GNG11",
+      "C2orf88",
+      "PTCRA",
+      "SEPT5",
+      "HGD",
+      "TMEM40",
+      "ITGB3",
+      "PF4",
+      "PPBP",
+      "TREML1",
+      "PVALB",
+      "PDZK1IP1",
+      "SDPR",
+      "FAXDC2"
+    ],
+    "markers_top10_by_log2fc": [
+      "LY6G6F",
+      "RP11-879F14.2",
+      "CLDN5",
+      "ITGA2B",
+      "GP9",
+      "AP001189.4",
+      "GNG11",
+      "C2orf88",
+      "PTCRA",
+      "SEPT5"
+    ],
+    "markers_top20_by_specificity": [
+      "SPARC",
+      "GNG11",
+      "PF4",
+      "SDPR",
+      "PPBP",
+      "NRGN",
+      "RGS18",
+      "GP9",
+      "CD9",
+      "HIST1H2AC",
+      "TPM4",
+      "AP001189.4",
+      "ITGA2B",
+      "CLU",
+      "TUBB1",
+      "RUFY1",
+      "MPP1",
+      "TMEM40",
+      "TREML1",
+      "PTCRA"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "LY6G6F",
+        "avg_log2FC": 14.359,
+        "pct_in": 0.615,
+        "pct_out": 0
+      },
+      {
+        "gene": "RP11-879F14.2",
+        "avg_log2FC": 13.926,
+        "pct_in": 0.385,
+        "pct_out": 0
+      },
+      {
+        "gene": "CLDN5",
+        "avg_log2FC": 13.261,
+        "pct_in": 0.462,
+        "pct_out": 0
+      },
+      {
+        "gene": "ITGA2B",
+        "avg_log2FC": 11.585,
+        "pct_in": 0.846,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "GP9",
+        "avg_log2FC": 11.484,
+        "pct_in": 0.923,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "AP001189.4",
+        "avg_log2FC": 11.386,
+        "pct_in": 0.846,
+        "pct_out": 0.001
+      },
+      {
+        "gene": "GNG11",
+        "avg_log2FC": 11.356,
+        "pct_in": 1,
+        "pct_out": 0.01
+      },
+      {
+        "gene": "C2orf88",
+        "avg_log2FC": 11.224,
+        "pct_in": 0.538,
+        "pct_out": 0.001
+      },
+      {
+        "gene": "PTCRA",
+        "avg_log2FC": 11.17,
+        "pct_in": 0.769,
+        "pct_out": 0.004
+      },
+      {
+        "gene": "SEPT5",
+        "avg_log2FC": 11.158,
+        "pct_in": 0.692,
+        "pct_out": 0.001
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_14",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 32,
+    "markers_top20_by_log2fc": [
+      "CD1C",
+      "UPK3A",
+      "PON2",
+      "P2RY13",
+      "LGMN",
+      "CACNA2D3",
+      "PPP1R14B",
+      "PLD4",
+      "NDRG2",
+      "MYCL",
+      "ALDH2",
+      "BASP1",
+      "HLA-DQB2",
+      "LMO2",
+      "SULF2",
+      "HLA-DQA2",
+      "CD302",
+      "HLA-DQA1",
+      "LILRB4",
+      "GSN"
+    ],
+    "markers_top10_by_log2fc": [
+      "CD1C",
+      "UPK3A",
+      "PON2",
+      "P2RY13",
+      "LGMN",
+      "CACNA2D3",
+      "PPP1R14B",
+      "PLD4",
+      "NDRG2",
+      "MYCL"
+    ],
+    "markers_top20_by_specificity": [
+      "HLA-DQA1",
+      "HLA-DQA2",
+      "HLA-DMA",
+      "CPVL",
+      "GRN",
+      "HLA-DQB1",
+      "HLA-DMB",
+      "HLA-DRB5",
+      "CAPG",
+      "AP1S2",
+      "H2AFY",
+      "FCER1G",
+      "CTSH",
+      "TYROBP",
+      "CST3",
+      "RNF130",
+      "LGALS2",
+      "LAP3",
+      "TYMP",
+      "RNASE6"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "CD1C",
+        "avg_log2FC": 4.762,
+        "pct_in": 0.562,
+        "pct_out": 0.02
+      },
+      {
+        "gene": "UPK3A",
+        "avg_log2FC": 4.401,
+        "pct_in": 0.281,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "PON2",
+        "avg_log2FC": 4.063,
+        "pct_in": 0.25,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "P2RY13",
+        "avg_log2FC": 3.998,
+        "pct_in": 0.25,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LGMN",
+        "avg_log2FC": 3.98,
+        "pct_in": 0.281,
+        "pct_out": 0.011
+      },
+      {
+        "gene": "CACNA2D3",
+        "avg_log2FC": 3.919,
+        "pct_in": 0.375,
+        "pct_out": 0.014
+      },
+      {
+        "gene": "PPP1R14B",
+        "avg_log2FC": 3.889,
+        "pct_in": 0.25,
+        "pct_out": 0.017
+      },
+      {
+        "gene": "PLD4",
+        "avg_log2FC": 3.822,
+        "pct_in": 0.531,
+        "pct_out": 0.041
+      },
+      {
+        "gene": "NDRG2",
+        "avg_log2FC": 3.691,
+        "pct_in": 0.344,
+        "pct_out": 0.017
+      },
+      {
+        "gene": "MYCL",
+        "avg_log2FC": 3.5,
+        "pct_in": 0.25,
+        "pct_out": 0.016
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_15",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 162,
+    "markers_top20_by_log2fc": [
+      "CKB",
+      "CDKN1C",
+      "MS4A4A",
+      "HES4",
+      "BATF3",
+      "MS4A7",
+      "CTD-2006K23.1",
+      "LILRA3",
+      "FCGR3A",
+      "RP11-290F20.3",
+      "HMOX1",
+      "SIGLEC10",
+      "TPPP3",
+      "CTSL",
+      "CSF1R",
+      "TCF7L2",
+      "CXCL16",
+      "LILRB1",
+      "LRRC25",
+      "PILRA"
+    ],
+    "markers_top10_by_log2fc": [
+      "CKB",
+      "CDKN1C",
+      "MS4A4A",
+      "HES4",
+      "BATF3",
+      "MS4A7",
+      "CTD-2006K23.1",
+      "LILRA3",
+      "FCGR3A",
+      "RP11-290F20.3"
+    ],
+    "markers_top20_by_specificity": [
+      "FCGR3A",
+      "IFITM3",
+      "RP11-290F20.3",
+      "CFD",
+      "SERPINA1",
+      "CD68",
+      "MS4A7",
+      "RHOC",
+      "SPI1",
+      "LST1",
+      "FCER1G",
+      "STXBP2",
+      "IFI30",
+      "HCK",
+      "AIF1",
+      "TYMP",
+      "TYROBP",
+      "CEBPB",
+      "CST3",
+      "PILRA"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "CKB",
+        "avg_log2FC": 5.881,
+        "pct_in": 0.37,
+        "pct_out": 0.005
+      },
+      {
+        "gene": "CDKN1C",
+        "avg_log2FC": 5.429,
+        "pct_in": 0.506,
+        "pct_out": 0.01
+      },
+      {
+        "gene": "MS4A4A",
+        "avg_log2FC": 5.16,
+        "pct_in": 0.383,
+        "pct_out": 0.011
+      },
+      {
+        "gene": "HES4",
+        "avg_log2FC": 4.993,
+        "pct_in": 0.586,
+        "pct_out": 0.02
+      },
+      {
+        "gene": "BATF3",
+        "avg_log2FC": 4.813,
+        "pct_in": 0.296,
+        "pct_out": 0.01
+      },
+      {
+        "gene": "MS4A7",
+        "avg_log2FC": 4.388,
+        "pct_in": 0.809,
+        "pct_out": 0.073
+      },
+      {
+        "gene": "CTD-2006K23.1",
+        "avg_log2FC": 4.373,
+        "pct_in": 0.284,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LILRA3",
+        "avg_log2FC": 4.232,
+        "pct_in": 0.537,
+        "pct_out": 0.031
+      },
+      {
+        "gene": "FCGR3A",
+        "avg_log2FC": 4.065,
+        "pct_in": 0.975,
+        "pct_out": 0.134
+      },
+      {
+        "gene": "RP11-290F20.3",
+        "avg_log2FC": 4.064,
+        "pct_in": 0.84,
+        "pct_out": 0.068
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_16",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 291,
+    "markers_top20_by_log2fc": [
+      "NCR3",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CD8B",
+      "LYAR",
+      "CTSW",
+      "APOBEC3G",
+      "SAMD3",
+      "HOPX",
+      "GZMM",
+      "C12orf75",
+      "ZAP70",
+      "CHST12",
+      "C9orf142",
+      "TPST2",
+      "DUSP2",
+      "IL32",
+      "CCL4",
+      "APMAP"
+    ],
+    "markers_top10_by_log2fc": [
+      "NCR3",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CD8B",
+      "LYAR",
+      "CTSW",
+      "APOBEC3G",
+      "SAMD3",
+      "HOPX"
+    ],
+    "markers_top20_by_specificity": [
+      "NKG7",
+      "GZMA",
+      "CST7",
+      "CTSW",
+      "IL32",
+      "LYAR",
+      "CD3D",
+      "GZMM",
+      "PRF1",
+      "HOPX",
+      "PTPRCAP",
+      "HCST",
+      "LCK",
+      "CD8B",
+      "CD3E",
+      "CCL4",
+      "APOBEC3G",
+      "SAMD3",
+      "CD99",
+      "RARRES3"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "NCR3",
+        "avg_log2FC": 2.69,
+        "pct_in": 0.275,
+        "pct_out": 0.072
+      },
+      {
+        "gene": "CST7",
+        "avg_log2FC": 2.626,
+        "pct_in": 0.797,
+        "pct_out": 0.122
+      },
+      {
+        "gene": "GZMA",
+        "avg_log2FC": 2.621,
+        "pct_in": 0.818,
+        "pct_out": 0.121
+      },
+      {
+        "gene": "NKG7",
+        "avg_log2FC": 2.46,
+        "pct_in": 0.966,
+        "pct_out": 0.216
+      },
+      {
+        "gene": "CD8B",
+        "avg_log2FC": 2.199,
+        "pct_in": 0.371,
+        "pct_out": 0.097
+      },
+      {
+        "gene": "LYAR",
+        "avg_log2FC": 2.183,
+        "pct_in": 0.56,
+        "pct_out": 0.135
+      },
+      {
+        "gene": "CTSW",
+        "avg_log2FC": 2.18,
+        "pct_in": 0.818,
+        "pct_out": 0.235
+      },
+      {
+        "gene": "APOBEC3G",
+        "avg_log2FC": 2.121,
+        "pct_in": 0.44,
+        "pct_out": 0.189
+      },
+      {
+        "gene": "SAMD3",
+        "avg_log2FC": 2.058,
+        "pct_in": 0.333,
+        "pct_out": 0.09
+      },
+      {
+        "gene": "HOPX",
+        "avg_log2FC": 1.947,
+        "pct_in": 0.412,
+        "pct_out": 0.116
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_17",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 344,
+    "markers_top20_by_log2fc": [
+      "LINC00926",
+      "VPREB3",
+      "CD79A",
+      "FCRLA",
+      "TCL1A",
+      "FCER2",
+      "TSPAN13",
+      "MS4A1",
+      "PKIG",
+      "HLA-DOB",
+      "CD72",
+      "P2RX5",
+      "BLK",
+      "GNG7",
+      "CD79B",
+      "BANK1",
+      "CD40",
+      "HLA-DQB1",
+      "HLA-DQA1",
+      "EAF2"
+    ],
+    "markers_top10_by_log2fc": [
+      "LINC00926",
+      "VPREB3",
+      "CD79A",
+      "FCRLA",
+      "TCL1A",
+      "FCER2",
+      "TSPAN13",
+      "MS4A1",
+      "PKIG",
+      "HLA-DOB"
+    ],
+    "markers_top20_by_specificity": [
+      "CD79A",
+      "MS4A1",
+      "CD79B",
+      "HLA-DQA1",
+      "HLA-DQB1",
+      "HLA-DRB1",
+      "TCL1A",
+      "HLA-DRB5",
+      "HLA-DPA1",
+      "LINC00926",
+      "HLA-DPB1",
+      "HLA-DRA",
+      "HLA-DMA",
+      "VPREB3",
+      "HLA-DQA2",
+      "BANK1",
+      "HLA-DMB",
+      "HVCN1",
+      "FCER2",
+      "LY86"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "LINC00926",
+        "avg_log2FC": 7.38,
+        "pct_in": 0.564,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "VPREB3",
+        "avg_log2FC": 7.135,
+        "pct_in": 0.488,
+        "pct_out": 0.007
+      },
+      {
+        "gene": "CD79A",
+        "avg_log2FC": 6.911,
+        "pct_in": 0.936,
+        "pct_out": 0.041
+      },
+      {
+        "gene": "FCRLA",
+        "avg_log2FC": 6.721,
+        "pct_in": 0.297,
+        "pct_out": 0.006
+      },
+      {
+        "gene": "TCL1A",
+        "avg_log2FC": 6.688,
+        "pct_in": 0.622,
+        "pct_out": 0.022
+      },
+      {
+        "gene": "FCER2",
+        "avg_log2FC": 6.361,
+        "pct_in": 0.381,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "TSPAN13",
+        "avg_log2FC": 6.058,
+        "pct_in": 0.311,
+        "pct_out": 0.007
+      },
+      {
+        "gene": "MS4A1",
+        "avg_log2FC": 5.719,
+        "pct_in": 0.855,
+        "pct_out": 0.053
+      },
+      {
+        "gene": "PKIG",
+        "avg_log2FC": 5.524,
+        "pct_in": 0.276,
+        "pct_out": 0.008
+      },
+      {
+        "gene": "HLA-DOB",
+        "avg_log2FC": 5.484,
+        "pct_in": 0.288,
+        "pct_out": 0.011
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_18",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "QPCT",
+      "S100A12",
+      "TMEM176B",
+      "FOLR3",
+      "CD14",
+      "GYG1",
+      "G0S2",
+      "GZMK",
+      "RAB31",
+      "NCR3",
+      "LGALS2",
+      "GRINA",
+      "NUP214",
+      "IL8",
+      "S100A9",
+      "BNIP2",
+      "S100A8",
+      "GZMH",
+      "CSF3R",
+      "ID1"
+    ],
+    "markers_top10_by_log2fc": [
+      "QPCT",
+      "S100A12",
+      "TMEM176B",
+      "FOLR3",
+      "CD14",
+      "GYG1",
+      "G0S2",
+      "GZMK",
+      "RAB31",
+      "NCR3"
+    ],
+    "markers_top20_by_specificity": [
+      "NKG7",
+      "LGALS2",
+      "CCL5",
+      "S100A8",
+      "FCN1",
+      "S100A9",
+      "LST1",
+      "CST7",
+      "GZMA",
+      "TYROBP",
+      "TYMP",
+      "CST3",
+      "AIF1",
+      "CD14",
+      "CFD",
+      "FCER1G",
+      "GPX1",
+      "CD68",
+      "GSTP1",
+      "CEBPD"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "QPCT",
+        "avg_log2FC": 2.075,
+        "pct_in": 0.35,
+        "pct_out": 0.049
+      },
+      {
+        "gene": "S100A12",
+        "avg_log2FC": 1.987,
+        "pct_in": 0.338,
+        "pct_out": 0.056
+      },
+      {
+        "gene": "TMEM176B",
+        "avg_log2FC": 1.873,
+        "pct_in": 0.275,
+        "pct_out": 0.066
+      },
+      {
+        "gene": "FOLR3",
+        "avg_log2FC": 1.837,
+        "pct_in": 0.375,
+        "pct_out": 0.058
+      },
+      {
+        "gene": "CD14",
+        "avg_log2FC": 1.797,
+        "pct_in": 0.725,
+        "pct_out": 0.144
+      },
+      {
+        "gene": "GYG1",
+        "avg_log2FC": 1.754,
+        "pct_in": 0.35,
+        "pct_out": 0.114
+      },
+      {
+        "gene": "G0S2",
+        "avg_log2FC": 1.709,
+        "pct_in": 0.3,
+        "pct_out": 0.069
+      },
+      {
+        "gene": "GZMK",
+        "avg_log2FC": 1.671,
+        "pct_in": 0.6,
+        "pct_out": 0.113
+      },
+      {
+        "gene": "RAB31",
+        "avg_log2FC": 1.648,
+        "pct_in": 0.262,
+        "pct_out": 0.052
+      },
+      {
+        "gene": "NCR3",
+        "avg_log2FC": 1.647,
+        "pct_in": 0.3,
+        "pct_out": 0.094
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_19",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 32,
+    "markers_top20_by_log2fc": [
+      "SERPINF1",
+      "FCER1A",
+      "CLIC2",
+      "ENHO",
+      "CLEC10A",
+      "CD1C",
+      "UPK3A",
+      "PON2",
+      "P2RY13",
+      "LGMN",
+      "CACNA2D3",
+      "PPP1R14B",
+      "PLD4",
+      "NDRG2",
+      "MYCL",
+      "ALDH2",
+      "BASP1",
+      "HLA-DQB2",
+      "LMO2",
+      "SULF2"
+    ],
+    "markers_top10_by_log2fc": [
+      "SERPINF1",
+      "FCER1A",
+      "CLIC2",
+      "ENHO",
+      "CLEC10A",
+      "CD1C",
+      "UPK3A",
+      "PON2",
+      "P2RY13",
+      "LGMN"
+    ],
+    "markers_top20_by_specificity": [
+      "FCER1A",
+      "HLA-DQA1",
+      "HLA-DQA2",
+      "HLA-DMA",
+      "CPVL",
+      "GRN",
+      "HLA-DQB1",
+      "CLEC10A",
+      "HLA-DMB",
+      "HLA-DRB5",
+      "CAPG",
+      "AP1S2",
+      "H2AFY",
+      "FCER1G",
+      "CTSH",
+      "TYROBP",
+      "CST3",
+      "RNF130",
+      "LGALS2",
+      "LAP3"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "SERPINF1",
+        "avg_log2FC": 8.027,
+        "pct_in": 0.5,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "FCER1A",
+        "avg_log2FC": 7.634,
+        "pct_in": 0.812,
+        "pct_out": 0.011
+      },
+      {
+        "gene": "CLIC2",
+        "avg_log2FC": 6.616,
+        "pct_in": 0.281,
+        "pct_out": 0.002
+      },
+      {
+        "gene": "ENHO",
+        "avg_log2FC": 6.107,
+        "pct_in": 0.438,
+        "pct_out": 0.005
+      },
+      {
+        "gene": "CLEC10A",
+        "avg_log2FC": 6.068,
+        "pct_in": 0.688,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "CD1C",
+        "avg_log2FC": 4.762,
+        "pct_in": 0.562,
+        "pct_out": 0.02
+      },
+      {
+        "gene": "UPK3A",
+        "avg_log2FC": 4.401,
+        "pct_in": 0.281,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "PON2",
+        "avg_log2FC": 4.063,
+        "pct_in": 0.25,
+        "pct_out": 0.009
+      },
+      {
+        "gene": "P2RY13",
+        "avg_log2FC": 3.998,
+        "pct_in": 0.25,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LGMN",
+        "avg_log2FC": 3.98,
+        "pct_in": 0.281,
+        "pct_out": 0.011
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_20",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 481,
+    "markers_top20_by_log2fc": [
+      "ASGR1",
+      "LGALS2",
+      "MS4A6A",
+      "RBP7",
+      "LYZ",
+      "BST1",
+      "CSF3R",
+      "PLBD1",
+      "IL8",
+      "TMEM176B",
+      "FPR1",
+      "FCN1",
+      "CDA",
+      "CD33",
+      "VCAN",
+      "ALDH2",
+      "IL1B",
+      "IGSF6",
+      "RAB32",
+      "NUP214"
+    ],
+    "markers_top10_by_log2fc": [
+      "ASGR1",
+      "LGALS2",
+      "MS4A6A",
+      "RBP7",
+      "LYZ",
+      "BST1",
+      "CSF3R",
+      "PLBD1",
+      "IL8",
+      "TMEM176B"
+    ],
+    "markers_top20_by_specificity": [
+      "LGALS2",
+      "FCN1",
+      "LST1",
+      "TYROBP",
+      "CST3",
+      "AIF1",
+      "FCER1G",
+      "TYMP",
+      "CFD",
+      "MS4A6A",
+      "GRN",
+      "LGALS1",
+      "GPX1",
+      "CD68",
+      "GSTP1",
+      "LGALS3",
+      "CEBPD",
+      "AP1S2",
+      "SERPINA1",
+      "NPC2"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "ASGR1",
+        "avg_log2FC": 5.683,
+        "pct_in": 0.37,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LGALS2",
+        "avg_log2FC": 5.652,
+        "pct_in": 0.909,
+        "pct_out": 0.059
+      },
+      {
+        "gene": "MS4A6A",
+        "avg_log2FC": 5.345,
+        "pct_in": 0.686,
+        "pct_out": 0.041
+      },
+      {
+        "gene": "RBP7",
+        "avg_log2FC": 4.983,
+        "pct_in": 0.312,
+        "pct_out": 0.013
+      },
+      {
+        "gene": "LYZ",
+        "avg_log2FC": 4.742,
+        "pct_in": 1,
+        "pct_out": 0.516
+      },
+      {
+        "gene": "BST1",
+        "avg_log2FC": 4.506,
+        "pct_in": 0.316,
+        "pct_out": 0.02
+      },
+      {
+        "gene": "CSF3R",
+        "avg_log2FC": 4.411,
+        "pct_in": 0.464,
+        "pct_out": 0.038
+      },
+      {
+        "gene": "PLBD1",
+        "avg_log2FC": 4.391,
+        "pct_in": 0.343,
+        "pct_out": 0.031
+      },
+      {
+        "gene": "IL8",
+        "avg_log2FC": 4.33,
+        "pct_in": 0.277,
+        "pct_out": 0.031
+      },
+      {
+        "gene": "TMEM176B",
+        "avg_log2FC": 4.123,
+        "pct_in": 0.266,
+        "pct_out": 0.021
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_21",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 684,
+    "markers_top20_by_log2fc": [
+      "FLT3LG",
+      "TCF7",
+      "LDHB",
+      "NOSIP",
+      "C12orf57",
+      "LEPROTL1",
+      "TRAT1",
+      "CD3D",
+      "NDFIP1",
+      "RGCC",
+      "RHOH",
+      "CD3E",
+      "DNAJB1",
+      "C6orf48",
+      "CD27",
+      "PSIP1",
+      "IL7R",
+      "GYPC",
+      "CD7",
+      "CD3G"
+    ],
+    "markers_top10_by_log2fc": [
+      "FLT3LG",
+      "TCF7",
+      "LDHB",
+      "NOSIP",
+      "C12orf57",
+      "LEPROTL1",
+      "TRAT1",
+      "CD3D",
+      "NDFIP1",
+      "RGCC"
+    ],
+    "markers_top20_by_specificity": [
+      "CD3D",
+      "CD3E",
+      "LDHB",
+      "CD7",
+      "IL7R",
+      "NOSIP",
+      "LTB",
+      "TCF7",
+      "CD27",
+      "C6orf48",
+      "AES",
+      "LEPROTL1",
+      "LCK",
+      "SELL",
+      "RGCC",
+      "GIMAP5",
+      "C12orf57",
+      "TMEM123",
+      "RHOH",
+      "NDFIP1"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "FLT3LG",
+        "avg_log2FC": 1.359,
+        "pct_in": 0.276,
+        "pct_out": 0.137
+      },
+      {
+        "gene": "TCF7",
+        "avg_log2FC": 1.338,
+        "pct_in": 0.393,
+        "pct_out": 0.177
+      },
+      {
+        "gene": "LDHB",
+        "avg_log2FC": 1.206,
+        "pct_in": 0.912,
+        "pct_out": 0.592
+      },
+      {
+        "gene": "NOSIP",
+        "avg_log2FC": 1.199,
+        "pct_in": 0.629,
+        "pct_out": 0.359
+      },
+      {
+        "gene": "C12orf57",
+        "avg_log2FC": 1.108,
+        "pct_in": 0.425,
+        "pct_out": 0.258
+      },
+      {
+        "gene": "LEPROTL1",
+        "avg_log2FC": 1.102,
+        "pct_in": 0.404,
+        "pct_out": 0.209
+      },
+      {
+        "gene": "TRAT1",
+        "avg_log2FC": 1.097,
+        "pct_in": 0.27,
+        "pct_out": 0.139
+      },
+      {
+        "gene": "CD3D",
+        "avg_log2FC": 1.064,
+        "pct_in": 0.845,
+        "pct_out": 0.406
+      },
+      {
+        "gene": "NDFIP1",
+        "avg_log2FC": 1.058,
+        "pct_in": 0.444,
+        "pct_out": 0.283
+      },
+      {
+        "gene": "RGCC",
+        "avg_log2FC": 1.054,
+        "pct_in": 0.36,
+        "pct_out": 0.185
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_22",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 476,
+    "markers_top20_by_log2fc": [
+      "AQP3",
+      "CD40LG",
+      "CD2",
+      "CORO1B",
+      "TRAT1",
+      "OPTN",
+      "TRADD",
+      "TTC39C",
+      "SUSD3",
+      "IL7R",
+      "LTB",
+      "MAL",
+      "IL32",
+      "SPOCK2",
+      "SIT1",
+      "TNFAIP3",
+      "CD27",
+      "LAT",
+      "ITM2A",
+      "PPP2R5C"
+    ],
+    "markers_top10_by_log2fc": [
+      "AQP3",
+      "CD40LG",
+      "CD2",
+      "CORO1B",
+      "TRAT1",
+      "OPTN",
+      "TRADD",
+      "TTC39C",
+      "SUSD3",
+      "IL7R"
+    ],
+    "markers_top20_by_specificity": [
+      "CD3D",
+      "IL32",
+      "IL7R",
+      "CD3E",
+      "CD2",
+      "LDHB",
+      "LTB",
+      "AQP3",
+      "AES",
+      "GIMAP7",
+      "LCK",
+      "PRDX2",
+      "NOSIP",
+      "TRAT1",
+      "SPOCK2",
+      "EVL",
+      "ANXA1",
+      "IL2RG",
+      "ARHGAP15",
+      "CD27"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "AQP3",
+        "avg_log2FC": 2.089,
+        "pct_in": 0.42,
+        "pct_out": 0.111
+      },
+      {
+        "gene": "CD40LG",
+        "avg_log2FC": 1.874,
+        "pct_in": 0.263,
+        "pct_out": 0.07
+      },
+      {
+        "gene": "CD2",
+        "avg_log2FC": 1.631,
+        "pct_in": 0.651,
+        "pct_out": 0.245
+      },
+      {
+        "gene": "CORO1B",
+        "avg_log2FC": 1.599,
+        "pct_in": 0.305,
+        "pct_out": 0.136
+      },
+      {
+        "gene": "TRAT1",
+        "avg_log2FC": 1.515,
+        "pct_in": 0.397,
+        "pct_out": 0.124
+      },
+      {
+        "gene": "OPTN",
+        "avg_log2FC": 1.472,
+        "pct_in": 0.294,
+        "pct_out": 0.11
+      },
+      {
+        "gene": "TRADD",
+        "avg_log2FC": 1.463,
+        "pct_in": 0.366,
+        "pct_out": 0.136
+      },
+      {
+        "gene": "TTC39C",
+        "avg_log2FC": 1.461,
+        "pct_in": 0.3,
+        "pct_out": 0.097
+      },
+      {
+        "gene": "SUSD3",
+        "avg_log2FC": 1.455,
+        "pct_in": 0.277,
+        "pct_out": 0.114
+      },
+      {
+        "gene": "IL7R",
+        "avg_log2FC": 1.438,
+        "pct_in": 0.75,
+        "pct_out": 0.326
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_23",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "RAMP1",
+      "AKR1C3",
+      "IGFBP7",
+      "GNLY",
+      "XCL2",
+      "MAP3K8",
+      "XCL1",
+      "SH2D1B",
+      "SPON2",
+      "GZMB",
+      "KLRF1",
+      "CLIC3",
+      "FGFBP2",
+      "TTC38",
+      "PRSS23",
+      "TBX21",
+      "GPR56",
+      "PRF1",
+      "CD160",
+      "CCL4"
+    ],
+    "markers_top10_by_log2fc": [
+      "RAMP1",
+      "AKR1C3",
+      "IGFBP7",
+      "GNLY",
+      "XCL2",
+      "MAP3K8",
+      "XCL1",
+      "SH2D1B",
+      "SPON2",
+      "GZMB"
+    ],
+    "markers_top20_by_specificity": [
+      "GZMB",
+      "GNLY",
+      "PRF1",
+      "CD79A",
+      "FGFBP2",
+      "GZMA",
+      "CST7",
+      "NKG7",
+      "CD79B",
+      "CTSW",
+      "MS4A1",
+      "SPON2",
+      "FCGR3A",
+      "HLA-DQA1",
+      "CD247",
+      "CCL4",
+      "GZMH",
+      "GZMM",
+      "APMAP",
+      "HLA-DQB1"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "RAMP1",
+        "avg_log2FC": 3.355,
+        "pct_in": 0.3,
+        "pct_out": 0.016
+      },
+      {
+        "gene": "AKR1C3",
+        "avg_log2FC": 2.991,
+        "pct_in": 0.462,
+        "pct_out": 0.04
+      },
+      {
+        "gene": "IGFBP7",
+        "avg_log2FC": 2.965,
+        "pct_in": 0.462,
+        "pct_out": 0.086
+      },
+      {
+        "gene": "GNLY",
+        "avg_log2FC": 2.892,
+        "pct_in": 0.963,
+        "pct_out": 0.18
+      },
+      {
+        "gene": "XCL2",
+        "avg_log2FC": 2.878,
+        "pct_in": 0.512,
+        "pct_out": 0.052
+      },
+      {
+        "gene": "MAP3K8",
+        "avg_log2FC": 2.875,
+        "pct_in": 0.3,
+        "pct_out": 0.058
+      },
+      {
+        "gene": "XCL1",
+        "avg_log2FC": 2.856,
+        "pct_in": 0.35,
+        "pct_out": 0.033
+      },
+      {
+        "gene": "SH2D1B",
+        "avg_log2FC": 2.84,
+        "pct_in": 0.288,
+        "pct_out": 0.024
+      },
+      {
+        "gene": "SPON2",
+        "avg_log2FC": 2.824,
+        "pct_in": 0.738,
+        "pct_out": 0.08
+      },
+      {
+        "gene": "GZMB",
+        "avg_log2FC": 2.815,
+        "pct_in": 0.963,
+        "pct_out": 0.121
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_24",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": [
+      "VPREB3",
+      "TSPAN13",
+      "PKIG",
+      "RP1-313I6.12",
+      "P2RX5",
+      "SMIM14",
+      "CD79B",
+      "MS4A1",
+      "HLA-DOB",
+      "EAF2",
+      "FCER2",
+      "SPIB",
+      "BANK1",
+      "CD79A",
+      "PPAPDC1B",
+      "CD40",
+      "BLK",
+      "C16orf74",
+      "TCL1A",
+      "LINC00926"
+    ],
+    "markers_top10_by_log2fc": [
+      "VPREB3",
+      "TSPAN13",
+      "PKIG",
+      "RP1-313I6.12",
+      "P2RX5",
+      "SMIM14",
+      "CD79B",
+      "MS4A1",
+      "HLA-DOB",
+      "EAF2"
+    ],
+    "markers_top20_by_specificity": [
+      "CD79A",
+      "CD79B",
+      "MS4A1",
+      "HLA-DQA1",
+      "TCL1A",
+      "HLA-DQB1",
+      "HLA-DRB1",
+      "HLA-DRB5",
+      "LINC00926",
+      "VPREB3",
+      "HLA-DPB1",
+      "HLA-DPA1",
+      "HLA-DMA",
+      "HLA-DRA",
+      "BANK1",
+      "ISG20",
+      "HLA-DQA2",
+      "SNHG7",
+      "SELL",
+      "NCF1"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "VPREB3",
+        "avg_log2FC": 2.051,
+        "pct_in": 0.562,
+        "pct_out": 0.069
+      },
+      {
+        "gene": "TSPAN13",
+        "avg_log2FC": 2.018,
+        "pct_in": 0.35,
+        "pct_out": 0.047
+      },
+      {
+        "gene": "PKIG",
+        "avg_log2FC": 1.998,
+        "pct_in": 0.338,
+        "pct_out": 0.043
+      },
+      {
+        "gene": "RP1-313I6.12",
+        "avg_log2FC": 1.873,
+        "pct_in": 0.25,
+        "pct_out": 0.066
+      },
+      {
+        "gene": "P2RX5",
+        "avg_log2FC": 1.847,
+        "pct_in": 0.288,
+        "pct_out": 0.053
+      },
+      {
+        "gene": "SMIM14",
+        "avg_log2FC": 1.762,
+        "pct_in": 0.338,
+        "pct_out": 0.102
+      },
+      {
+        "gene": "CD79B",
+        "avg_log2FC": 1.665,
+        "pct_in": 0.963,
+        "pct_out": 0.243
+      },
+      {
+        "gene": "MS4A1",
+        "avg_log2FC": 1.652,
+        "pct_in": 0.85,
+        "pct_out": 0.157
+      },
+      {
+        "gene": "HLA-DOB",
+        "avg_log2FC": 1.616,
+        "pct_in": 0.325,
+        "pct_out": 0.047
+      },
+      {
+        "gene": "EAF2",
+        "avg_log2FC": 1.587,
+        "pct_in": 0.4,
+        "pct_out": 0.095
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_25",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 481,
+    "markers_top20_by_log2fc": [
+      "FOLR3",
+      "S100A12",
+      "S100A8",
+      "S100A9",
+      "CD14",
+      "ASGR1",
+      "LGALS2",
+      "MS4A6A",
+      "RBP7",
+      "LYZ",
+      "BST1",
+      "CSF3R",
+      "PLBD1",
+      "IL8",
+      "TMEM176B",
+      "FPR1",
+      "FCN1",
+      "CDA",
+      "CD33",
+      "VCAN"
+    ],
+    "markers_top10_by_log2fc": [
+      "FOLR3",
+      "S100A12",
+      "S100A8",
+      "S100A9",
+      "CD14",
+      "ASGR1",
+      "LGALS2",
+      "MS4A6A",
+      "RBP7",
+      "LYZ"
+    ],
+    "markers_top20_by_specificity": [
+      "S100A8",
+      "LGALS2",
+      "FCN1",
+      "S100A9",
+      "LST1",
+      "TYROBP",
+      "CST3",
+      "AIF1",
+      "FCER1G",
+      "TYMP",
+      "CFD",
+      "MS4A6A",
+      "CD14",
+      "GRN",
+      "LGALS1",
+      "GPX1",
+      "CD68",
+      "GSTP1",
+      "LGALS3",
+      "CEBPD"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "FOLR3",
+        "avg_log2FC": 7.281,
+        "pct_in": 0.299,
+        "pct_out": 0.004
+      },
+      {
+        "gene": "S100A12",
+        "avg_log2FC": 6.738,
+        "pct_in": 0.277,
+        "pct_out": 0.006
+      },
+      {
+        "gene": "S100A8",
+        "avg_log2FC": 6.645,
+        "pct_in": 0.975,
+        "pct_out": 0.121
+      },
+      {
+        "gene": "S100A9",
+        "avg_log2FC": 6.181,
+        "pct_in": 0.996,
+        "pct_out": 0.215
+      },
+      {
+        "gene": "CD14",
+        "avg_log2FC": 5.984,
+        "pct_in": 0.667,
+        "pct_out": 0.027
+      },
+      {
+        "gene": "ASGR1",
+        "avg_log2FC": 5.683,
+        "pct_in": 0.37,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LGALS2",
+        "avg_log2FC": 5.652,
+        "pct_in": 0.909,
+        "pct_out": 0.059
+      },
+      {
+        "gene": "MS4A6A",
+        "avg_log2FC": 5.345,
+        "pct_in": 0.686,
+        "pct_out": 0.041
+      },
+      {
+        "gene": "RBP7",
+        "avg_log2FC": 4.983,
+        "pct_in": 0.312,
+        "pct_out": 0.013
+      },
+      {
+        "gene": "LYZ",
+        "avg_log2FC": 4.742,
+        "pct_in": 1,
+        "pct_out": 0.516
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_26",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 162,
+    "markers_top20_by_log2fc": [
+      "MS4A7",
+      "CTD-2006K23.1",
+      "LILRA3",
+      "FCGR3A",
+      "RP11-290F20.3",
+      "HMOX1",
+      "SIGLEC10",
+      "TPPP3",
+      "CTSL",
+      "CSF1R",
+      "TCF7L2",
+      "CXCL16",
+      "LILRB1",
+      "LRRC25",
+      "PILRA",
+      "EMR2",
+      "LST1",
+      "RHOC",
+      "PTP4A3",
+      "CAMK1"
+    ],
+    "markers_top10_by_log2fc": [
+      "MS4A7",
+      "CTD-2006K23.1",
+      "LILRA3",
+      "FCGR3A",
+      "RP11-290F20.3",
+      "HMOX1",
+      "SIGLEC10",
+      "TPPP3",
+      "CTSL",
+      "CSF1R"
+    ],
+    "markers_top20_by_specificity": [
+      "FCGR3A",
+      "IFITM3",
+      "RP11-290F20.3",
+      "CFD",
+      "SERPINA1",
+      "CD68",
+      "MS4A7",
+      "RHOC",
+      "SPI1",
+      "LST1",
+      "FCER1G",
+      "STXBP2",
+      "IFI30",
+      "HCK",
+      "AIF1",
+      "TYMP",
+      "TYROBP",
+      "CEBPB",
+      "CST3",
+      "PILRA"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "MS4A7",
+        "avg_log2FC": 4.388,
+        "pct_in": 0.809,
+        "pct_out": 0.073
+      },
+      {
+        "gene": "CTD-2006K23.1",
+        "avg_log2FC": 4.373,
+        "pct_in": 0.284,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "LILRA3",
+        "avg_log2FC": 4.232,
+        "pct_in": 0.537,
+        "pct_out": 0.031
+      },
+      {
+        "gene": "FCGR3A",
+        "avg_log2FC": 4.065,
+        "pct_in": 0.975,
+        "pct_out": 0.134
+      },
+      {
+        "gene": "RP11-290F20.3",
+        "avg_log2FC": 4.064,
+        "pct_in": 0.84,
+        "pct_out": 0.068
+      },
+      {
+        "gene": "HMOX1",
+        "avg_log2FC": 4.042,
+        "pct_in": 0.531,
+        "pct_out": 0.039
+      },
+      {
+        "gene": "SIGLEC10",
+        "avg_log2FC": 3.954,
+        "pct_in": 0.488,
+        "pct_out": 0.03
+      },
+      {
+        "gene": "TPPP3",
+        "avg_log2FC": 3.828,
+        "pct_in": 0.364,
+        "pct_out": 0.023
+      },
+      {
+        "gene": "CTSL",
+        "avg_log2FC": 3.796,
+        "pct_in": 0.469,
+        "pct_out": 0.028
+      },
+      {
+        "gene": "CSF1R",
+        "avg_log2FC": 3.715,
+        "pct_in": 0.537,
+        "pct_out": 0.041
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_27",
+    "tissue": "Human peripheral blood mononuclear cells (PBMC)",
+    "n_cells": 155,
+    "markers_top20_by_log2fc": [
+      "KLRF1",
+      "FGFBP2",
+      "XCL2",
+      "XCL1",
+      "CLIC3",
+      "IGFBP7",
+      "PRF1",
+      "TTC38",
+      "PRSS23",
+      "KLRD1",
+      "CCL4",
+      "HAVCR2",
+      "C1orf21",
+      "GPR56",
+      "PTGDR",
+      "NKG7",
+      "S1PR5",
+      "IL2RB",
+      "PLEKHF1",
+      "TBX21"
+    ],
+    "markers_top10_by_log2fc": [
+      "KLRF1",
+      "FGFBP2",
+      "XCL2",
+      "XCL1",
+      "CLIC3",
+      "IGFBP7",
+      "PRF1",
+      "TTC38",
+      "PRSS23",
+      "KLRD1"
+    ],
+    "markers_top20_by_specificity": [
+      "PRF1",
+      "FGFBP2",
+      "CST7",
+      "GZMA",
+      "NKG7",
+      "CTSW",
+      "FCGR3A",
+      "CCL4",
+      "CD247",
+      "GZMM",
+      "GZMH",
+      "HOPX",
+      "CLIC3",
+      "APMAP",
+      "TYROBP",
+      "CD7",
+      "XCL2",
+      "KLRD1",
+      "FCER1G",
+      "IGFBP7"
+    ],
+    "marker_table_preview": [
+      {
+        "gene": "KLRF1",
+        "avg_log2FC": 5.425,
+        "pct_in": 0.271,
+        "pct_out": 0.008
+      },
+      {
+        "gene": "FGFBP2",
+        "avg_log2FC": 5.405,
+        "pct_in": 0.877,
+        "pct_out": 0.062
+      },
+      {
+        "gene": "XCL2",
+        "avg_log2FC": 5.357,
+        "pct_in": 0.535,
+        "pct_out": 0.022
+      },
+      {
+        "gene": "XCL1",
+        "avg_log2FC": 5.301,
+        "pct_in": 0.361,
+        "pct_out": 0.012
+      },
+      {
+        "gene": "CLIC3",
+        "avg_log2FC": 5.27,
+        "pct_in": 0.568,
+        "pct_out": 0.029
+      },
+      {
+        "gene": "IGFBP7",
+        "avg_log2FC": 5.188,
+        "pct_in": 0.548,
+        "pct_out": 0.058
+      },
+      {
+        "gene": "PRF1",
+        "avg_log2FC": 5.152,
+        "pct_in": 0.948,
+        "pct_out": 0.107
+      },
+      {
+        "gene": "TTC38",
+        "avg_log2FC": 5.081,
+        "pct_in": 0.458,
+        "pct_out": 0.023
+      },
+      {
+        "gene": "PRSS23",
+        "avg_log2FC": 5.073,
+        "pct_in": 0.4,
+        "pct_out": 0.015
+      },
+      {
+        "gene": "KLRD1",
+        "avg_log2FC": 4.818,
+        "pct_in": 0.542,
+        "pct_out": 0.03
+      }
+    ]
+  }
+]
