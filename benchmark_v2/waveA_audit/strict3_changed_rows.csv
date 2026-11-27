@@ -1,0 +1,66 @@
+﻿case_id,tissue,condition,arm,run,ground_truth,pred_label,score,score_strict3
+MT_010,Liver,clean,0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,Alpha-beta T cell,T cell,1.0,0.5
+MT_074,Liver,clean,0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,Mature B cell,B cell,1.0,0.5
+MT_026,Liver,top5_dropout,1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,Mature B cell,B cell,1.0,0.5
+MT_052,Liver,top5_dropout,1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,Inflammatory hepatic macrophage,CD14+ Monocyte,1.0,0.5
+MT_074,Liver,clean,1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,Alpha-beta T cell,T cell,1.0,0.5
+MT_086,Liver,clean,1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,Inflammatory hepatic macrophage,CD14+ Monocyte,1.0,0.5
+MT_026,Liver,top5_dropout,1b. mLLMCelltype Consensus (Entropy-Gated),baseline_mllmcelltype_consensus_H09,Mature B cell,B cell,1.0,0.5
+MT_074,Liver,clean,1b. mLLMCelltype Consensus (Entropy-Gated),baseline_mllmcelltype_consensus_H09,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1b. mLLMCelltype Consensus (Entropy-Gated),baseline_mllmcelltype_consensus_H09,Alpha-beta T cell,T cell,1.0,0.5
+MT_010,Liver,clean,0b. PanglaoDB (FDR),baseline_panglaodb_fdr,Alpha-beta T cell,T cells,1.0,0.5
+MT_026,Liver,top5_dropout,0b. PanglaoDB (FDR),baseline_panglaodb_fdr,Mature B cell,B cells naive,1.0,0.5
+MT_074,Liver,clean,0b. PanglaoDB (FDR),baseline_panglaodb_fdr,Mature B cell,B cells naive,1.0,0.5
+MT_079,Liver,top5_dropout,0b. PanglaoDB (FDR),baseline_panglaodb_fdr,Alpha-beta T cell,T cells,1.0,0.5
+MT_026,Liver,top5_dropout,1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_clust_plus_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_074,Liver,clean,1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_clust_plus_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_clust_plus_passive_opencode-go_claude-haiku-5-5,Alpha-beta T cell,T cell,1.0,0.5
+MT_086,Liver,clean,1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_clust_plus_passive_opencode-go_claude-haiku-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_026,Liver,top5_dropout,1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],baseline_scdblfinder_clust_plus_passive_opencode-go_deepseek-v4.1-flash,Mature B cell,B cell,1.0,0.5
+MT_026,Liver,top5_dropout,1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_clust_plus_passive_opencode-go_glm-5.3-flash,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_clust_plus_passive_opencode-go_glm-5.3-flash,Alpha-beta T cell,T cell,1.0,0.5
+MT_026,Liver,top5_dropout,1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_clust_plus_passive_taff-claude_claude-opus-5-5,Mature B cell,B cell,1.0,0.5
+MT_086,Liver,clean,1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_clust_plus_passive_taff-claude_claude-opus-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_086,Liver,clean,1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],baseline_scdblfinder_clust_plus_passive_taff-gpt_gpt-6.2-astra,Inflammatory hepatic macrophage,FCN1-positive classical monocyte,1.0,0.5
+MT_086,Liver,clean,1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],baseline_scdblfinder_clust_plus_passive_taff-gpt_gpt-6.2-sol,Inflammatory hepatic macrophage,FCN1-positive classical monocytes,1.0,0.5
+MT_026,Liver,top5_dropout,1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_unsuper_plus_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_074,Liver,clean,1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_unsuper_plus_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_unsuper_plus_passive_opencode-go_claude-haiku-5-5,Alpha-beta T cell,T cell,1.0,0.5
+MT_086,Liver,clean,1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_unsuper_plus_passive_opencode-go_claude-haiku-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_026,Liver,top5_dropout,1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],baseline_scdblfinder_unsuper_plus_passive_opencode-go_deepseek-v4.1-flash,Mature B cell,B cell,1.0,0.5
+MT_026,Liver,top5_dropout,1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_unsuper_plus_passive_opencode-go_glm-5.3-flash,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_unsuper_plus_passive_opencode-go_glm-5.3-flash,Alpha-beta T cell,T cell,1.0,0.5
+MT_026,Liver,top5_dropout,1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_unsuper_plus_passive_taff-claude_claude-opus-5-5,Mature B cell,B cell,1.0,0.5
+MT_086,Liver,clean,1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_unsuper_plus_passive_taff-claude_claude-opus-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_086,Liver,clean,1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],baseline_scdblfinder_unsuper_plus_passive_taff-gpt_gpt-6.2-astra,Inflammatory hepatic macrophage,FCN1-positive classical monocyte,1.0,0.5
+MT_086,Liver,clean,1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],baseline_scdblfinder_unsuper_plus_passive_taff-gpt_gpt-6.2-sol,Inflammatory hepatic macrophage,FCN1-positive classical monocytes,1.0,0.5
+MT_026,Liver,top5_dropout,0d. SingleR (Blueprint pruned),baseline_singler_blueprint_main,Mature B cell,B-cells,1.0,0.5
+MT_074,Liver,clean,0d. SingleR (Blueprint pruned),baseline_singler_blueprint_main,Mature B cell,B-cells,1.0,0.5
+MT_010,Liver,clean,0c. SingleR (HPCA pruned),baseline_singler_hpca_main,Alpha-beta T cell,T_cells,1.0,0.5
+MT_026,Liver,top5_dropout,0c. SingleR (HPCA pruned),baseline_singler_hpca_main,Mature B cell,B_cell,1.0,0.5
+MT_074,Liver,clean,0c. SingleR (HPCA pruned),baseline_singler_hpca_main,Mature B cell,B_cell,1.0,0.5
+MT_079,Liver,top5_dropout,0c. SingleR (HPCA pruned),baseline_singler_hpca_main,Alpha-beta T cell,T_cells,1.0,0.5
+MT_026,Liver,top5_dropout,4. Guardrail [opencode-go_claude-haiku-5-5],pi_agentic_guardrail_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,4. Guardrail [opencode-go_claude-haiku-5-5],pi_agentic_guardrail_opencode-go_claude-haiku-5-5,Alpha-beta T cell,T cell,1.0,0.5
+MT_026,Liver,top5_dropout,4. Guardrail [taff-claude_claude-opus-5-5],pi_agentic_guardrail_taff-claude_claude-opus-5-5,Mature B cell,"B lymphocyte, activated (memory or effector B cell)",1.0,0.5
+MT_026,Liver,top5_dropout,4. Guardrail [taff-gpt_gpt-6.2-astra],pi_agentic_guardrail_taff-gpt_gpt-6.2-astra,Mature B cell,Mature conventional B cell,1.0,0.5
+MT_026,Liver,top5_dropout,2. Agentic Free [opencode-go_claude-haiku-5-5],pi_agentic_opencode-go_claude-haiku-5-5,Mature B cell,B cell (naive-like),1.0,0.5
+MT_052,Liver,top5_dropout,2. Agentic Free [opencode-go_claude-haiku-5-5],pi_agentic_opencode-go_claude-haiku-5-5,Inflammatory hepatic macrophage,"Classical monocyte (CD14+ FCN1+ myeloid, Kupffer-like CD163+ CD68+ features)",1.0,0.5
+MT_026,Liver,top5_dropout,2. Agentic Free [opencode-go_deepseek-v4.1-flash],pi_agentic_opencode-go_deepseek-v4.1-flash,Mature B cell,B cell,1.0,0.5
+MT_026,Liver,top5_dropout,2. Agentic Free [opencode-go_glm-5.3-flash],pi_agentic_opencode-go_glm-5.3-flash,Mature B cell,B cell,1.0,0.5
+MT_086,Liver,clean,3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],pi_agentic_panel_opencode-go_deepseek-v4.1-flash,Inflammatory hepatic macrophage,"Classical CD14+ monocyte (FCN1+ VCAN+ S100A12+ CSF3R+) — circulating/infiltrating myeloid, not resident Kupffer cell",1.0,0.5
+MT_026,Liver,top5_dropout,3. Agentic+Panel [taff-claude_claude-opus-5-5],pi_agentic_panel_taff-claude_claude-opus-5-5,Mature B cell,"B cell, naive",1.0,0.5
+MT_026,Liver,top5_dropout,2. Agentic Free [taff-claude_claude-opus-5-5],pi_agentic_taff-claude_claude-opus-5-5,Mature B cell,B cell,1.0,0.5
+MT_086,Liver,clean,2. Agentic Free [taff-gpt_gpt-6.2-sol],pi_agentic_taff-gpt_gpt-6.2-sol,Inflammatory hepatic macrophage,FCN1+ classical monocyte,1.0,0.5
+MT_026,Liver,top5_dropout,1. Passive LLM [opencode-go_claude-haiku-5-5],pi_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_074,Liver,clean,1. Passive LLM [opencode-go_claude-haiku-5-5],pi_passive_opencode-go_claude-haiku-5-5,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1. Passive LLM [opencode-go_claude-haiku-5-5],pi_passive_opencode-go_claude-haiku-5-5,Alpha-beta T cell,T cell,1.0,0.5
+MT_086,Liver,clean,1. Passive LLM [opencode-go_claude-haiku-5-5],pi_passive_opencode-go_claude-haiku-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_026,Liver,top5_dropout,1. Passive LLM [opencode-go_deepseek-v4.1-flash],pi_passive_opencode-go_deepseek-v4.1-flash,Mature B cell,B cell,1.0,0.5
+MT_026,Liver,top5_dropout,1. Passive LLM [opencode-go_glm-5.3-flash],pi_passive_opencode-go_glm-5.3-flash,Mature B cell,B cell,1.0,0.5
+MT_079,Liver,top5_dropout,1. Passive LLM [opencode-go_glm-5.3-flash],pi_passive_opencode-go_glm-5.3-flash,Alpha-beta T cell,T cell,1.0,0.5
+MT_026,Liver,top5_dropout,1. Passive LLM [taff-claude_claude-opus-5-5],pi_passive_taff-claude_claude-opus-5-5,Mature B cell,B cell,1.0,0.5
+MT_086,Liver,clean,1. Passive LLM [taff-claude_claude-opus-5-5],pi_passive_taff-claude_claude-opus-5-5,Inflammatory hepatic macrophage,Classical monocyte,1.0,0.5
+MT_086,Liver,clean,1. Passive LLM [taff-gpt_gpt-6.2-astra],pi_passive_taff-gpt_gpt-6.2-astra,Inflammatory hepatic macrophage,FCN1-positive classical monocyte,1.0,0.5
+MT_086,Liver,clean,1. Passive LLM [taff-gpt_gpt-6.2-sol],pi_passive_taff-gpt_gpt-6.2-sol,Inflammatory hepatic macrophage,FCN1-positive classical monocytes,1.0,0.5

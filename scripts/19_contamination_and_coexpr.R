@@ -153,7 +153,7 @@ compute_coexpr_metrics <- function(counts_sub, norm_sub, genesA, genesB) {
   sp_r <- suppressWarnings(cor(scoreA, scoreB, method = "spearman"))
   if (is.na(sp_r)) sp_r <- 0.0
 
-  # Adaptive per-compartment high-expression call (max(1.0, 0.5 * median positive score))
+  # Adaptive per-compartment high-expression call (max(0.8, 0.5 * median positive score))
   thrA <- max(0.8, 0.5 * median(scoreA[scoreA > 0], na.rm = TRUE))
   thrB <- max(0.8, 0.5 * median(scoreB[scoreB > 0], na.rm = TRUE))
   if (is.na(thrA)) thrA <- 0.8

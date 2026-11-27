@@ -11,7 +11,7 @@
 - Pre-compiled PDFs generated locally via Tectonic (XeTeX + BibTeX): `manuscript_elsarticle.pdf`, `manuscript_elsarticle_twocol.pdf`, `supplementary_elsarticle.pdf`.
 
 ## Compile Locally or on Overleaf
-- **Overleaf**: Upload `elsarticle_latex_submission_v2.0.0.zip` -> select `manuscript_elsarticle.tex` (or `manuscript_elsarticle_twocol.tex`) -> compile with `pdfLaTeX` or `XeLaTeX`.
+- **Overleaf**: Upload `elsarticle_latex_submission_v2.1.0.zip` -> select `manuscript_elsarticle.tex` (or `manuscript_elsarticle_twocol.tex`) -> compile with `pdfLaTeX` or `XeLaTeX`.
 - **Local TeX Live / MiKTeX**:
   ```bash
   pdflatex manuscript_elsarticle.tex && bibtex manuscript_elsarticle && pdflatex manuscript_elsarticle.tex && pdflatex manuscript_elsarticle.tex

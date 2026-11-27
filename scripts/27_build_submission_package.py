@@ -66,17 +66,17 @@ AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
 EMAIL_USER, EMAIL_DOM = AUTHOR_EMAIL.split("@")
 SHORT_TITLE = "Neuro-Symbolic Guardrails for scRNA-seq Annotation"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
-VERSION_TAG = "v2.0.0"
+VERSION_TAG = "v2.1.0"
 
 TECTONIC_EXE = Path(os.environ.get("USERPROFILE", r"C:\Users\AnAcretiondisk")) / ".local" / "bin" / "tectonic.exe"
 
 # Strictly verified <= 85 characters per bullet (including spaces) per Elsevier guidelines
 ELSEVIER_HIGHLIGHTS = [
-    "Blinded 3-organ, 91-cluster scRNA-seq benchmark across 6 fast and SOTA LLMs.",
+    "Blinded 3-organ, 91-cluster scRNA-seq benchmark across 42 methods (3,822 calls).",
     "Passive LLMs and 6-model consensus hallucinate on 81.8%-90.9% of doublets.",
-    "Soft conflict alerts trigger Tool-Alert Override Bias even in SOTA models (22.7%).",
-    "Zero-handcoded symbolic guardrails reach 0.951-0.967 pooled and 1.000 on Liver.",
-    "Single-cell co-expression separates physical doublets from mixtures (AUROC 0.985).",
+    "Soft conflict alerts induce Tool-Alert Override Bias even in flagship LLMs (22.7%).",
+    "Frozen database-mined guardrails reach 0.951-0.967 pooled and up to 1.000 Liver.",
+    "Tool #5 separates physical doublets from synthetic and real Louvain mixtures.",
 ]
 for _h in ELSEVIER_HIGHLIGHTS:
     assert len(_h) <= 85, f"Highlight exceeds 85 chars ({len(_h)}): {_h}"
@@ -394,22 +394,22 @@ COVER_LETTER_MD = f"""November 27, 2026
 Editor-in-Chief
 *Computers in Biology and Medicine* (Elsevier)
 
-**Manuscript Title:** Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation
+**Manuscript Title:** Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation
 
 Dear Editor-in-Chief,
 
-I am pleased to submit our original research manuscript, *"Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
+I am pleased to submit our original research manuscript, *"Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
 
-Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a strict zero-shot held-out Liver cohort; 21,801 cells) and systematically evaluate 42 method configurations across 6 LLM backbones spanning economical fast-tier (DeepSeek V4.1 Flash, Claude Haiku 5.5, GLM 5.3 Flash) and flagship frontier (GPT-6.2 Sol, GPT-6.2 Astra, Claude Opus 5.5) tiers (2,184 blinded agent runs, 0 errors).
+Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) and evaluate 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions).
 
 This study contributes four advances closely aligned with the scope of *Computers in Biology and Medicine*:
 
-1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model mLLMCelltype consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of heterotypic doublets, while entropy gating (0.670) induces 14/60 false abstentions on valid clusters.
-2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship frontier models (Claude Opus 5.5: 22.7%; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
-3. **Zero-Handcoded-Gene Neuro-Symbolic Gating with Zero-Shot Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\\text{{glob}}}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manual gene curation) and enforcing a deterministic Stage-1 guardrail eliminates negative-control hallucinations universally (0/31 across all 6 backbones), boosts fast-tier LLMs to 0.951–0.962—matching flagship SOTA models (0.962–0.967)—and achieves 0.952–1.000 on strict zero-shot held-out human Liver (paired Wilcoxon $p \\le 3.8 \\times 10^{{-4}}$ vs. 6-model consensus; median 95.6% across 180 hyperparameter configurations).
-4. **Actionable Complementarity with scDblFinder and Mechanistic Doublet Triage (Tool #5):** Compared directly against scDblFinder (63.6%–72.7% doublet recall, 0% noise recall at default threshold), semantic gating captures asymmetric-UMI and solid-organ doublets plus 100% of noise artifacts. For flagged clusters, our ambient-robust intracellular conditional co-expression diagnostic (Tool #5) separates physical heterotypic doublets (remove) from under-clustered mixtures (re-cluster) with AUROC = 0.985 (97.9% accuracy). An independent blinded expert audit ($N = 200$) confirms 99.0% concordance with our scoring rubric (unweighted $\\kappa = 0.971$, quadratic-weighted $\\kappa = 0.990$).
+1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model mLLMCelltype consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of in-silico heterotypic doublets, while entropy gating (0.670) induces 23.3% (14/60) false abstentions on valid clusters.
+2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship models (Claude Opus 5.5: 22.7% [95% CI 7.8%–45.4%]; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
+3. **Database-Mined Neuro-Symbolic Gating with Frozen-Rule Cross-Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\\text{{glob}}}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]), boosts fast-tier LLMs to 0.951–0.962—matching flagship models (0.962–0.967)—and transfers under frozen rules to held-out Liver (0.952–1.000; cluster-blocked permutation FDR $q \\le 0.0021$ vs. 6-model consensus and classical baselines, invariant under strict-synonym sensitivity checks).
+4. **Complementarity with scDblFinder, Donor-Level Boundaries, and Mechanistic Triage (Tool #5):** Compared against scDblFinder (63.6%–72.7% doublet recall, 0% noise recall at default threshold), semantic gating captures asymmetric-UMI and solid-organ doublets plus 100% of noise artifacts. Across 10 unintegrated donors, frozen Stage-1 gating retains 98.2% (53/54) doublet recall while transparently characterizing single-donor ambient RNA effects on solid-organ specificity (75.3%). For flagged clusters, our formal ambient-robust co-expression diagnostic (Tool #5) separates physical heterotypic doublets from under-clustered mixtures with AUROC = 0.985 on synthetic mixtures and AUROC = 0.952 on real low-resolution Louvain clusters.
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
 
 **Suggested Reviewer Expertise Areas (no conflicts of interest):**
 * Single-cell transcriptomics cell-type annotation and automated benchmarking
@@ -1153,7 +1153,7 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
     st_num = 0
     while i < len(supp_blocks):
         b = supp_blocks[i]
-        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic Active" in b.get("text", "")):
+        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic" in b.get("text", "")):
             i += 1
             continue
         if b["type"] == "hr":
@@ -1180,7 +1180,7 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                             tb["rows"],
                             cap,
                             f"tab:S{st_num}",
-                            landscape=(ht.startswith("Table S3") or ht.startswith("Table S4")),
+                            landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8")),
                             twocol_star=False,
                         )
                     )
@@ -1817,7 +1817,7 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
     skip_sfigs = False
     while i < len(supp_blocks):
         b = supp_blocks[i]
-        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic Active" in b.get("text", "")):
+        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic" in b.get("text", "")):
             i += 1
             continue
         if b["type"] == "hr":
@@ -1832,7 +1832,7 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
             skip_sfigs = False
             if b["level"] in (3, 4) and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                 tb = supp_blocks[i + 1]
-                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=(ht.startswith("Table S3") or ht.startswith("Table S4")), header_text=shdr)
+                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8")), header_text=shdr)
                 i += 2
                 continue
             add_heading_docx(sdoc, ht, level=b["level"])

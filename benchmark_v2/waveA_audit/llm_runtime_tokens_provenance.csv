@@ -1,0 +1,25 @@
+﻿run_file,mode,model,n_cases,parse_errors,mean_sec,median_sec,p95_sec,mean_tools,mean_prompt_tokens,mean_completion_tokens,total_tokens,file_mtime_local
+pi_agentic_guardrail_opencode-go_claude-haiku-5-5.jsonl,agentic_guardrail,opencode-go/claude-haiku-5-5,91,0,8.2,9.77,17.73,2.3,4.3,503.6,46224,2026-11-27 09:26:56
+pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash.jsonl,agentic_guardrail,opencode-go/deepseek-v4.1-flash,91,0,16.43,19.59,38.05,2.77,4833.3,842.5,516494,2026-11-27 09:44:44
+pi_agentic_guardrail_opencode-go_glm-5.3-flash.jsonl,agentic_guardrail,opencode-go/glm-5.3-flash,91,0,10.74,15.0,19.77,2.21,2096.8,285.9,216828,2026-11-27 09:31:03
+pi_agentic_guardrail_taff-claude_claude-opus-5-5.jsonl,agentic_guardrail,taff-claude/claude-opus-5-5,91,0,13.74,16.81,27.52,2.55,4180.5,1117.8,482148,2026-11-27 10:19:37
+pi_agentic_guardrail_taff-gpt_gpt-6.2-astra.jsonl,agentic_guardrail,taff-gpt/gpt-6.2-astra,91,0,10.35,14.25,19.36,2.29,6284.0,272.1,596605,2026-11-27 10:19:25
+pi_agentic_guardrail_taff-gpt_gpt-6.2-sol.jsonl,agentic_guardrail,taff-gpt/gpt-6.2-sol,91,0,10.23,14.3,19.63,2.3,6984.1,301.1,662950,2026-11-27 10:18:42
+pi_agentic_opencode-go_claude-haiku-5-5.jsonl,agentic,opencode-go/claude-haiku-5-5,91,0,12.76,11.96,18.95,2.37,6.6,842.2,77243,2026-11-27 09:18:31
+pi_agentic_opencode-go_deepseek-v4.1-flash.jsonl,agentic,opencode-go/deepseek-v4.1-flash,91,0,23.91,20.21,47.19,3.01,7221.3,1462.9,790261,2026-11-27 09:27:48
+pi_agentic_opencode-go_glm-5.3-flash.jsonl,agentic,opencode-go/glm-5.3-flash,91,0,16.82,16.71,22.87,2.78,4304.3,570.8,443635,2026-11-27 09:20:08
+pi_agentic_panel_opencode-go_claude-haiku-5-5.jsonl,agentic_panel,opencode-go/claude-haiku-5-5,91,0,13.39,13.03,18.63,2.85,6.6,898.3,82353,2026-11-27 09:23:42
+pi_agentic_panel_opencode-go_deepseek-v4.1-flash.jsonl,agentic_panel,opencode-go/deepseek-v4.1-flash,91,0,26.98,22.97,49.83,3.85,8161.0,1574.6,885944,2026-11-27 09:38:12
+pi_agentic_panel_opencode-go_glm-5.3-flash.jsonl,agentic_panel,opencode-go/glm-5.3-flash,91,0,17.33,17.24,22.52,2.85,3706.5,476.2,380625,2026-11-27 09:26:51
+pi_agentic_panel_taff-claude_claude-opus-5-5.jsonl,agentic_panel,taff-claude/claude-opus-5-5,91,0,21.03,19.43,32.88,3.48,6860.9,1542.8,764739,2026-11-27 10:14:15
+pi_agentic_panel_taff-gpt_gpt-6.2-astra.jsonl,agentic_panel,taff-gpt/gpt-6.2-astra,91,0,15.87,15.29,19.43,3.02,10633.3,421.1,1005951,2026-11-27 10:14:03
+pi_agentic_panel_taff-gpt_gpt-6.2-sol.jsonl,agentic_panel,taff-gpt/gpt-6.2-sol,91,0,15.21,14.7,19.46,3.03,11611.5,464.1,1098874,2026-11-27 10:13:24
+pi_agentic_taff-claude_claude-opus-5-5.jsonl,agentic,taff-claude/claude-opus-5-5,91,0,22.94,21.61,34.14,3.25,6944.7,1728.0,789212,2026-11-27 10:06:10
+pi_agentic_taff-gpt_gpt-6.2-astra.jsonl,agentic,taff-gpt/gpt-6.2-astra,91,0,16.36,15.97,19.7,3.02,11985.4,446.1,1131261,2026-11-27 10:05:56
+pi_agentic_taff-gpt_gpt-6.2-sol.jsonl,agentic,taff-gpt/gpt-6.2-sol,91,0,16.35,15.68,21.09,3.19,13852.8,509.4,1306961,2026-11-27 10:05:35
+pi_passive_opencode-go_claude-haiku-5-5.jsonl,passive,opencode-go/claude-haiku-5-5,91,0,5.44,5.17,8.02,0.0,4.0,320.6,29540,2026-11-27 09:13:33
+pi_passive_opencode-go_deepseek-v4.1-flash.jsonl,passive,opencode-go/deepseek-v4.1-flash,91,0,10.65,9.13,23.99,0.0,355.0,698.0,95822,2026-11-27 09:15:43
+pi_passive_opencode-go_glm-5.3-flash.jsonl,passive,opencode-go/glm-5.3-flash,91,0,5.42,5.36,7.8,0.0,412.1,151.2,51255,2026-11-27 09:13:37
+pi_passive_taff-claude_claude-opus-5-5.jsonl,passive,taff-claude/claude-opus-5-5,91,0,6.45,6.12,9.36,0.0,422.2,496.5,83604,2026-11-27 09:57:15
+pi_passive_taff-gpt_gpt-6.2-astra.jsonl,passive,taff-gpt/gpt-6.2-astra,91,0,5.61,5.11,8.79,0.0,2280.6,122.0,218637,2026-11-27 09:57:31
+pi_passive_taff-gpt_gpt-6.2-sol.jsonl,passive,taff-gpt/gpt-6.2-sol,91,0,5.15,4.94,7.09,0.0,2292.4,121.3,219641,2026-11-27 09:57:11

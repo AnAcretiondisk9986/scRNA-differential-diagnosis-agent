@@ -1,0 +1,7 @@
+﻿model,arm3_override_k,n_doublets,arm3_override_rate,ci_lo,ci_hi
+DeepSeek V4.1 Flash,14,22,0.6364,0.4066,0.828
+Claude Haiku 5.5,9,22,0.4091,0.2071,0.6365
+GLM 5.3 Flash,0,22,0.0,0.0,0.1544
+GPT-6.2 Sol,0,22,0.0,0.0,0.1544
+GPT-6.2 Astra,0,22,0.0,0.0,0.1544
+Claude Opus 5.5,5,22,0.2273,0.0782,0.4537

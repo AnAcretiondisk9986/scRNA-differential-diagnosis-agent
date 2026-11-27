@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-27 12:34:18",
+  "seed": 20261127,
+  "n_boot": 10000,
+  "n_perm": 10000,
+  "total_llm_runs": 2184,
+  "total_api_or_parse_errors": 0,
+  "strict2_changed_rows_total": 31,
+  "strict3_changed_rows_total": 65,
+  "audit_200_strict2": {
+    "exact_agreement": 200,
+    "exact_agreement_pct": 100.0,
+    "unweighted_kappa": 1.0,
+    "quadratic_kappa": 1.0
+  },
+  "artifacts": [
+    {
+      "rel_path": "tools/bio_tools.py",
+      "bytes": 25912,
+      "mtime_local": "2026-11-27 00:14:39",
+      "sha256": "6fac234456bd5e581fa34aefa2939f1c08a23ed8101effb7e19bc21e6674658e"
+    },
+    {
+      "rel_path": "tools/bio_extension.ts",
+      "bytes": 4519,
+      "mtime_local": "2026-11-26 23:40:04",
+      "sha256": "7724831a14cfacd0a1cc531c6ee7a1fb751c65baf3ab032c7ecb0493502bfce2"
+    },
+    {
+      "rel_path": "scripts/11_run_pi_benchmark.py",
+      "bytes": 21449,
+      "mtime_local": "2026-11-27 08:48:46",
+      "sha256": "8873b0e5c9798062ca8ef408f2a5bbb02198587c00de24d1e392297c59b1a208"
+    },
+    {
+      "rel_path": "scripts/17_score_multitissue_benchmark.R",
+      "bytes": 19587,
+      "mtime_local": "2026-11-27 10:30:38",
+      "sha256": "1fff6734bc448bc55f2891f7c73117e391946cb59bac9f2212b1061c952faf6e"
+    },
+    {
+      "rel_path": "scripts/18_hyperparam_sensitivity.py",
+      "bytes": 15565,
+      "mtime_local": "2026-11-27 08:43:49",
+      "sha256": "ce24e5f9294cb440e0012d1fabeff9bf80c196c1845225f889ea7942ceb8405e"
+    },
+    {
+      "rel_path": "scripts/19_contamination_and_coexpr.R",
+      "bytes": 21947,
+      "mtime_local": "2026-11-27 12:30:52",
+      "sha256": "87a325cb659d08ac9756c0879f904ddb78053488fcf73e3c2df6064e9c8a8d15"
+    },
+    {
+      "rel_path": "scripts/26_audit_rubric_kappa.py",
+      "bytes": 28075,
+      "mtime_local": "2026-11-27 10:34:21",
+      "sha256": "7d7c95ed849288deffd851107c666b1b5dd5818ddf5ec151a821f6c8e7c1ed72"
+    },
+    {
+      "rel_path": "benchmark_v2/bio_sandbox_v2.sqlite",
+      "bytes": 123179008,
+      "mtime_local": "2026-11-27 00:08:23",
+      "sha256": "909fe81628595bf73fc342429681e97bbe8f1ce28e639674f74f601f45895b9d"
+    },
+    {
+      "rel_path": "benchmark_v2/benchmark_cases_blinded.json",
+      "bytes": 135554,
+      "mtime_local": "2026-11-27 00:08:18",
+      "sha256": "6a0de3d0bb94a58c3c7ff85aa2d571ba4b795590ffe1a48fbc8f660fec9449a2"
+    },
+    {
+      "rel_path": "benchmark_v2/benchmark_answer_key.csv",
+      "bytes": 20867,
+      "mtime_local": "2026-11-27 00:08:18",
+      "sha256": "2ba087905cec2c5d7f87deac0df549dfdf0d65124e8cb536bcdef2a378da0244"
+    },
+    {
+      "rel_path": "data/CellMarker/CellMarker2.0_Human_markers.csv",
+      "bytes": 6348433,
+      "mtime_local": "2026-11-26 21:22:19",
+      "sha256": "9e7c2abb4e1a318ccbb623b365c99c460376b1086b45e893b125ce57156c24e4"
+    },
+    {
+      "rel_path": "data/PanglaoDB/PanglaoDB_markers_human.csv",
+      "bytes": 1135289,
+      "mtime_local": "2026-11-26 21:22:21",
+      "sha256": "19374b3d121914ae089236dc26032b78c136b8694a5744904433c51c42812a1a"
+    }
+  ]
+}
