@@ -66,7 +66,7 @@ AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
 EMAIL_USER, EMAIL_DOM = AUTHOR_EMAIL.split("@")
 SHORT_TITLE = "Neuro-Symbolic Guardrails for scRNA-seq Annotation"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
-VERSION_TAG = "v2.1.0"
+VERSION_TAG = "v2.2.0"
 
 TECTONIC_EXE = Path(os.environ.get("USERPROFILE", r"C:\Users\AnAcretiondisk")) / ".local" / "bin" / "tectonic.exe"
 
@@ -76,7 +76,7 @@ ELSEVIER_HIGHLIGHTS = [
     "Passive LLMs and 6-model consensus hallucinate on 81.8%-90.9% of doublets.",
     "Soft conflict alerts induce Tool-Alert Override Bias even in flagship LLMs (22.7%).",
     "Frozen database-mined guardrails reach 0.951-0.967 pooled and up to 1.000 Liver.",
-    "Tool #5 separates physical doublets from synthetic and real Louvain mixtures.",
+    "Validated on 28.8k wet-lab Demuxlet/Cell-Hashing PBMCs; Tool #5 real AUROC 0.905.",
 ]
 for _h in ELSEVIER_HIGHLIGHTS:
     assert len(_h) <= 85, f"Highlight exceeds 85 chars ({len(_h)}): {_h}"
@@ -88,6 +88,7 @@ FIG_SOURCES = {
     "Fig4.png": ROOT / "benchmark_v2" / "stress_boundaries" / "scdblfinder_vs_guardrail_plot.png",
     "Fig5.png": ROOT / "benchmark_v2" / "stress_boundaries" / "coexpr_doublet_vs_undercluster_plot.png",
     "Fig6.png": ROOT / "benchmark_v2" / "sensitivity" / "hyperparam_sensitivity_heatmap.png",
+    "Fig7.png": ROOT / "benchmark_v2" / "waveB_real_doublets" / "Fig7_real_experimental_doublets.png",
     "FigS1.png": ROOT / "benchmark" / "benchmark_comparison_plot.png",
     "FigS2.png": ROOT / "benchmark_v2" / "stress_boundaries" / "doublet_contamination_gradient_plot.png",
     "FigS3A.png": ROOT / "results" / "UMAP_annotated.png",
@@ -115,13 +116,16 @@ BIB_KEYS = {
     18: "fleming2023",
     19: "cohen1960",
     20: "cohen1968",
+    21: "bais2020",
+    22: "kang2018",
+    23: "stoeckius2018",
 }
 
 # Authentic HGNC human gene symbols referenced in text & Table S2 -> italicized per HGNC/Elsevier style
 HGNC_GENES = {
-    "CD3D", "CD3E", "CD4", "CD7", "CD8A", "CD14", "CD19", "CD27", "CD34", "CD38",
+    "CD3D", "CD3E", "CD3G", "CD4", "CD7", "CD8A", "CD8B", "CD14", "CD19", "CD27", "CD34", "CD38",
     "CD68", "CD69", "CD74", "CD79A", "CD79B", "CD80", "CD83", "CD86", "CD163", "CD1C",
-    "TRAC", "NKG7", "GNLY", "GZMK", "GZMB", "CCL5", "CCL14", "CCL23", "IL7R", "CCR7",
+    "TRAC", "NKG7", "GNLY", "GZMK", "GZMB", "CCL5", "CCL14", "CCL23", "IL7R", "IL3RA", "CCR7",
     "CCR2", "SELL", "TCF7", "KLRF1", "KLRD1", "KLRC1", "B3GAT1", "XCL1", "KIR2DL1",
     "MS4A1", "TCL1A", "MZB1", "PAX5", "JCHAIN", "IGHA2", "LYZ", "FCER1A", "FCGR3A",
     "FCGR1A", "S100A8", "PPBP", "ITGA2B", "PF4", "ITGB3", "SELP", "GP9", "TUBB1",
@@ -142,9 +146,9 @@ HGNC_GENES = {
 CODE_TOKEN_EXACT = {
     "bio_tools.py", "bio_extension.ts", "bio_sandbox_v2.sqlite", "dataset_genes",
     "search_db", "query_expr", "top_genes", "screen_lineage_panel",
-    "FindAllMarkers", "NormalizeData", "FindVariableFeatures",
+    "FindAllMarkers", "NormalizeData", "FindVariableFeatures", "HTODemux",
     "NOT_IN_DATASET_GENOME", "AMBIGUOUS_DOUBLET", "UNKNOWN_OR_ARTIFACT",
-    "PRESENT", "ABSENT", "doublet_conflict_alert", "no_lineage_alert",
+    "PRESENT", "ABSENT", "doublet_conflict_alert", "no_lineage_alert", "guard_mt_alert",
     "amb_cond_max", "avg_log2FC", "pct.1", "pct.2", "p_val_adj",
     "diff_pct", "pct_in", "pct_out", "u_glob", "abstain",
     "pbmc3k_filtered_gene_bc_matrices", "physical_doublet", "underclustered_mixture",
@@ -387,6 +391,38 @@ REFERENCES_BIB = r"""@article{luecken2019,
   pages   = {213--220},
   doi     = {10.1037/h0026256}
 }
+
+@article{bais2020,
+  author  = {Bais, Abha S. and Kostka, Dennis},
+  title   = {scds: computational annotation of doublets in single-cell {RNA} sequencing data},
+  journal = {Bioinformatics},
+  year    = {2020},
+  volume  = {36},
+  number  = {4},
+  pages   = {1150--1158},
+  doi     = {10.1093/bioinformatics/btz698}
+}
+
+@article{kang2018,
+  author  = {Kang, Hyun Min and Subramaniam, Meena and Targ, Sasha and Nguyen, Michelle and Maliskova, Lenka and McCarthy, Elizabeth and Wan, Eunice and Wong, Simon and Byrnes, Lauren and Lanata, Cristina M. and Gate, Rachel E. and Mostafavi, Sara and Marson, Alexander and Zaitlen, Noah and Criswell, Lindsey A. and Ye, Chun Jimmie},
+  title   = {Multiplexed droplet single-cell {RNA}-sequencing using natural genetic variation},
+  journal = {Nature Biotechnology},
+  year    = {2018},
+  volume  = {36},
+  number  = {1},
+  pages   = {89--94},
+  doi     = {10.1038/nbt.4042}
+}
+
+@article{stoeckius2018,
+  author  = {Stoeckius, Marlon and Zheng, Shiwei and Houck-Loomis, Brian and Hao, Stephanie and Yeung, Bertrand Z. and Mauck, William M. and Smibert, Peter and Satija, Rahul},
+  title   = {Cell Hashing with barcoded antibodies enables multiplexing and doublet detection for single cell genomics},
+  journal = {Genome Biology},
+  year    = {2018},
+  volume  = {19},
+  pages   = {224},
+  doi     = {10.1186/s13059-018-1603-1}
+}
 """
 
 COVER_LETTER_MD = f"""November 27, 2026
@@ -400,16 +436,16 @@ Dear Editor-in-Chief,
 
 I am pleased to submit our original research manuscript, *"Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
 
-Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) and evaluate 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions).
+Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) evaluating 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions), and further perform multi-detector benchmarking (`scDblFinder`, `Scrublet`, `scds`) plus zero-retuning external validation on **28,814 real wet-lab PBMCs** from two orthogonal experimental doublet cohorts (genetic SNP Demuxlet `GSE96583` and antibody-oligo Cell Hashing `GSE108313`).
 
 This study contributes four advances closely aligned with the scope of *Computers in Biology and Medicine*:
 
 1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model mLLMCelltype consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of in-silico heterotypic doublets, while entropy gating (0.670) induces 23.3% (14/60) false abstentions on valid clusters.
 2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship models (Claude Opus 5.5: 22.7% [95% CI 7.8%–45.4%]; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
 3. **Database-Mined Neuro-Symbolic Gating with Frozen-Rule Cross-Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\\text{{glob}}}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]), boosts fast-tier LLMs to 0.951–0.962—matching flagship models (0.962–0.967)—and transfers under frozen rules to held-out Liver (0.952–1.000; cluster-blocked permutation FDR $q \\le 0.0021$ vs. 6-model consensus and classical baselines, invariant under strict-synonym sensitivity checks).
-4. **Complementarity with scDblFinder, Donor-Level Boundaries, and Mechanistic Triage (Tool #5):** Compared against scDblFinder (63.6%–72.7% doublet recall, 0% noise recall at default threshold), semantic gating captures asymmetric-UMI and solid-organ doublets plus 100% of noise artifacts. Across 10 unintegrated donors, frozen Stage-1 gating retains 98.2% (53/54) doublet recall while transparently characterizing single-donor ambient RNA effects on solid-organ specificity (75.3%). For flagged clusters, our formal ambient-robust co-expression diagnostic (Tool #5) separates physical heterotypic doublets from under-clustered mixtures with AUROC = 0.985 on synthetic mixtures and AUROC = 0.952 on real low-resolution Louvain clusters.
+4. **Multi-Detector Complementarity, Wet-Lab Experimental Validation, and Mechanistic Triage (Tool #5):** Head-to-head against `scDblFinder`, `Scrublet`, and `scds`, frozen symbolic gating catches asymmetric-UMI/solid-organ doublets and 100% of noise/MT controls on the 91-cluster suite, retains 98.2% (53/54) within-donor doublet recall across 10 individual donors (while candidly quantifying single-donor solid-organ ambient RNA effects at 75.3% valid specificity), and generalizes without retuning to `GSE96583` Demuxlet and `GSE108313` Cell Hashing PBMCs (92.3% real singlet specificity, 90.9% real heterotypic doublet-pair recall, 100% [3/3] unsupervised doublet-cluster detection, and 100% [2/2] real HTO-negative/MT artifact detection vs. 0/2 for default statistical detectors). For flagged clusters, our formal ambient-robust co-expression diagnostic (Tool #5) separates physical doublets from under-clustered mixtures with AUROC = 0.985 (synthetic), 0.952 (real solid-organ Louvain), and 0.905 (95% CI 0.790–1.000; 14/14 sensitivity) on 100% real wet-lab data.
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9, NCBI GEO GSE96583, NCBI GEO GSE108313), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
 
 **Suggested Reviewer Expertise Areas (no conflicts of interest):**
 * Single-cell transcriptomics cell-type annotation and automated benchmarking
@@ -713,7 +749,7 @@ def _escape_and_cite(s: str, allow_citations: bool = True) -> str:
     def _stash(m: re.Match) -> str:
         inner = m.group(1)
         nums = [int(x.strip()) for x in inner.split(",")]
-        if all(1 <= k <= 20 for k in nums):
+        if all(k in BIB_KEYS for k in nums):
             idx = len(cites)
             cites.append(r"\cite{" + ",".join(BIB_KEYS[k] for k in nums) + "}")
             return f"@@CITE{idx}@@"
@@ -825,7 +861,7 @@ def table_to_latex(
     lines.append(r"\label{" + label + "}")
     lines.append(r"\footnotesize")
     lines.append(r"\setlength{\tabcolsep}{3.5pt}")
-    lines.append(r"\resizebox{\textwidth}{!}{%")
+    lines.append(r"\resizebox{\linewidth}{!}{%")
     lines.append(r"\begin{tabular}{" + col_spec + "}")
     lines.append(r"\toprule")
     hdr_tex = " & ".join(r"\textbf{" + md_inline_to_latex(h, allow_citations=False, de_ai=False, in_table=True) + "}" for h in header)
@@ -919,6 +955,7 @@ def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str
         "3.4": [4],
         "3.5": [5],
         "3.6": [6],
+        "3.7": [7],
     }
 
     tex: List[str] = []
@@ -1180,7 +1217,7 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                             tb["rows"],
                             cap,
                             f"tab:S{st_num}",
-                            landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8")),
+                            landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")),
                             twocol_star=False,
                         )
                     )
@@ -1259,9 +1296,9 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
 ## Included Files
 - `manuscript_elsarticle.tex`: Official Elsevier review submission (`preprint,12pt,number,sort&compress` with line numbers & Highlights).
 - `manuscript_elsarticle_twocol.tex`: Official Elsevier published two-column journal proof (`final,5p,times,twocolumn`).
-- `supplementary_elsarticle.tex`: Supplementary Methods S1–S4, Tables S1–S5, and Figures S1–S3.
-- `references.bib`: 20 verified DOI BibTeX entries (`elsarticle-num`).
-- `figures/`: 300-DPI PNGs (`Fig1.png`–`Fig6.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`).
+- `supplementary_elsarticle.tex`: Supplementary Methods S1–S4, Tables S1–S10, and Figures S1–S3.
+- `references.bib`: 23 verified DOI BibTeX entries (`elsarticle-num`).
+- `figures/`: 300-DPI PNGs (`Fig1.png`–`Fig7.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`).
 - Pre-compiled PDFs generated locally via Tectonic (XeTeX + BibTeX): `manuscript_elsarticle.pdf`, `manuscript_elsarticle_twocol.pdf`, `supplementary_elsarticle.pdf`.
 
 ## Compile Locally or on Overleaf
@@ -1342,8 +1379,8 @@ def build_biorxiv_latex_package(main_blocks: List[dict], main_figs: List[dict]):
 Built directly on the widely adopted **HenriquesLab bioRxiv LaTeX template** (`zHenriquesLab-StyleBioRxiv.cls` & `zHenriquesLab-StyleBib.bst`, GPL-3.0, see `LICENSE`).
 
 - **Main source**: `manuscript_biorxiv.tex`
-- **Bibliography**: `references.bib` (20 verified DOI entries)
-- **Figures**: `figures/Fig1.png`–`Fig6.png`
+- **Bibliography**: `references.bib` (23 verified DOI entries)
+- **Figures**: `figures/Fig1.png`–`Fig7.png`
 - **Author**: {AUTHOR_FULL}, {AFFIL_FULL} (`{AUTHOR_EMAIL}`)
 - **Compatibility**: Verified with both `Tectonic` (`XeTeX`) and `pdfLaTeX` (Overleaf).
 """
@@ -1832,7 +1869,7 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
             skip_sfigs = False
             if b["level"] in (3, 4) and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                 tb = supp_blocks[i + 1]
-                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8")), header_text=shdr)
+                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")), header_text=shdr)
                 i += 2
                 continue
             add_heading_docx(sdoc, ht, level=b["level"])
@@ -1938,7 +1975,7 @@ All PDFs in this submission package are compiled directly from genuine LaTeX sou
 - **Review Submission PDF** (single-column + line numbers + Highlights): `latex_elsarticle/manuscript_elsarticle.pdf` (`manuscript_elsarticle.tex`)
 - **Two-Column Journal Proof PDF** (`final,5p,times,twocolumn`): `latex_elsarticle/manuscript_elsarticle_twocol.pdf` (`manuscript_elsarticle_twocol.tex`)
 - **Supplementary Materials PDF**: `latex_elsarticle/supplementary_elsarticle.pdf` (`supplementary_elsarticle.tex`)
-- **BibTeX**: `latex_elsarticle/references.bib` (20 verified DOI entries)
+- **BibTeX**: `latex_elsarticle/references.bib` (23 verified DOI entries)
 
 ## 3. Elsevier Word (`.docx`) Package
 - `word_elsevier/Title_Page.docx`
@@ -1957,7 +1994,7 @@ def main():
     supp_blocks = parse_markdown_blocks(SUPP_MD.read_text(encoding="utf-8"))
     main_figs = extract_figure_captions(main_blocks, is_supp=False)
     supp_figs = extract_figure_captions(supp_blocks, is_supp=True)
-    assert len(main_figs) == 6 and len(supp_figs) == 3
+    assert len(main_figs) == 7 and len(supp_figs) == 3
 
     preprint_tex, twocol_tex, supp_tex = build_elsarticle_package(main_blocks, supp_blocks, main_figs, supp_figs)
     biorxiv_tex = build_biorxiv_latex_package(main_blocks, main_figs)

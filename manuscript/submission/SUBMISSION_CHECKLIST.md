@@ -1,4 +1,4 @@
-# Submission Package Guide (v2.1.0)
+# Submission Package Guide (v2.2.0)
 
 **Author:** Yingkun Huang  
 **Affiliation:** Wenzhou Medical University, Wenzhou, China  
@@ -15,7 +15,7 @@ All PDFs in this submission package are compiled directly from genuine LaTeX sou
 - **Review Submission PDF** (single-column + line numbers + Highlights): `latex_elsarticle/manuscript_elsarticle.pdf` (`manuscript_elsarticle.tex`)
 - **Two-Column Journal Proof PDF** (`final,5p,times,twocolumn`): `latex_elsarticle/manuscript_elsarticle_twocol.pdf` (`manuscript_elsarticle_twocol.tex`)
 - **Supplementary Materials PDF**: `latex_elsarticle/supplementary_elsarticle.pdf` (`supplementary_elsarticle.tex`)
-- **BibTeX**: `latex_elsarticle/references.bib` (20 verified DOI entries)
+- **BibTeX**: `latex_elsarticle/references.bib` (23 verified DOI entries)
 
 ## 3. Elsevier Word (`.docx`) Package
 - `word_elsevier/Title_Page.docx`

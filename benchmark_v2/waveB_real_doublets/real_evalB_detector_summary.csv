@@ -1,0 +1,34 @@
+﻿scope,method,real_singlet_ok,real_singlet_n,real_singlet_spec,real_singlet_ci_lo,real_singlet_ci_hi,real_het_pair_ok,real_het_pair_n,real_het_pair_recall,real_het_pair_ci_lo,real_het_pair_ci_hi,real_het_louvain_ok,real_het_louvain_n,real_het_louvain_recall,real_het_louvain_ci_lo,real_het_louvain_ci_hi,evalA_res08_pure_sng_ok,evalA_res08_pure_sng_n,evalA_res08_pure_sng_spec,evalA_res08_pure_sng_ci_lo,evalA_res08_pure_sng_ci_hi,evalA_res08_dbl50_ok,evalA_res08_dbl50_n,evalA_res08_dbl50_recall,evalA_res08_neg_art_ok,evalA_res08_neg_art_n
+GSE96583_Demuxlet_PBMC,"scDblFinder (Unsupervised, thr=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"scDblFinder (Cluster-Aware, thr=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"scDblFinder (Cluster-Aware, thr=0.30)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,9,10,0.9,0.555,0.9975,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"Scrublet (Auto-thr, frac>=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"Scrublet (Rate-q06, frac>=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,3,4,0.75,0.1941,0.9937,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"Scrublet (Rate-qemp, frac>=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"Scrublet (Rate-qemp, frac>=0.30)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"scds-hybrid (estNdbl, frac>=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"scds-hybrid (Rate-qemp, frac>=0.50)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,10,10,1,0.6915,1,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,"scds-hybrid (Rate-qemp, frac>=0.30)",8,8,1,0.6306,1,5,5,1,0.4782,1,4,4,1,0.3976,1,9,10,0.9,0.555,0.9975,1,1,1,0,0
+GSE96583_Demuxlet_PBMC,Neuro-Symbolic Guardrail (v2.2 Frozen),7,8,0.875,0.4735,0.9968,5,5,1,0.4782,1,1,4,0.25,0.0063,0.8059,7,10,0.7,0.3475,0.9333,1,1,1,0,0
+GSE108313_CellHashing_PBMC,"scDblFinder (Unsupervised, thr=0.50)",5,5,1,0.4782,1,3,6,0.5,0.1181,0.8819,1,1,1,0.025,1,1,1,1,0.025,1,0,2,0,0,2
+GSE108313_CellHashing_PBMC,"scDblFinder (Cluster-Aware, thr=0.50)",5,5,1,0.4782,1,3,6,0.5,0.1181,0.8819,1,1,1,0.025,1,1,1,1,0.025,1,0,2,0,0,2
+GSE108313_CellHashing_PBMC,"scDblFinder (Cluster-Aware, thr=0.30)",5,5,1,0.4782,1,4,6,0.6667,0.2228,0.9567,1,1,1,0.025,1,1,1,1,0.025,1,2,2,1,0,2
+GSE108313_CellHashing_PBMC,"Scrublet (Auto-thr, frac>=0.50)",5,5,1,0.4782,1,0,6,0,0,0.4593,0,1,0,0,0.975,1,1,1,0.025,1,0,2,0,0,2
+GSE108313_CellHashing_PBMC,"Scrublet (Rate-q06, frac>=0.50)",5,5,1,0.4782,1,2,6,0.3333,0.0433,0.7772,0,1,0,0,0.975,1,1,1,0.025,1,1,2,0.5,0,2
+GSE108313_CellHashing_PBMC,"Scrublet (Rate-qemp, frac>=0.50)",4,5,0.8,0.2836,0.9949,6,6,1,0.5407,1,1,1,1,0.025,1,1,1,1,0.025,1,2,2,1,1,2
+GSE108313_CellHashing_PBMC,"Scrublet (Rate-qemp, frac>=0.30)",4,5,0.8,0.2836,0.9949,6,6,1,0.5407,1,1,1,1,0.025,1,1,1,1,0.025,1,2,2,1,2,2
+GSE108313_CellHashing_PBMC,"scds-hybrid (estNdbl, frac>=0.50)",5,5,1,0.4782,1,1,6,0.1667,0.0042,0.6412,1,1,1,0.025,1,1,1,1,0.025,1,0,2,0,0,2
+GSE108313_CellHashing_PBMC,"scds-hybrid (Rate-qemp, frac>=0.50)",4,5,0.8,0.2836,0.9949,4,6,0.6667,0.2228,0.9567,1,1,1,0.025,1,1,1,1,0.025,1,2,2,1,0,2
+GSE108313_CellHashing_PBMC,"scds-hybrid (Rate-qemp, frac>=0.30)",4,5,0.8,0.2836,0.9949,5,6,0.8333,0.3588,0.9958,1,1,1,0.025,1,1,1,1,0.025,1,2,2,1,2,2
+GSE108313_CellHashing_PBMC,Neuro-Symbolic Guardrail (v2.2 Frozen),5,5,1,0.4782,1,5,6,0.8333,0.3588,0.9958,0,1,0,0,0.975,1,1,1,0.025,1,2,2,1,2,2
+Pooled_Real_Cohorts,"scDblFinder (Unsupervised, thr=0.50)",13,13,1,0.7529,1,8,11,0.7273,0.3903,0.9398,5,5,1,0.4782,1,11,11,1,0.7151,1,1,3,0.3333,0,2
+Pooled_Real_Cohorts,"scDblFinder (Cluster-Aware, thr=0.50)",13,13,1,0.7529,1,8,11,0.7273,0.3903,0.9398,5,5,1,0.4782,1,11,11,1,0.7151,1,1,3,0.3333,0,2
+Pooled_Real_Cohorts,"scDblFinder (Cluster-Aware, thr=0.30)",13,13,1,0.7529,1,9,11,0.8182,0.4822,0.9772,5,5,1,0.4782,1,10,11,0.9091,0.5872,0.9977,3,3,1,0,2
+Pooled_Real_Cohorts,"Scrublet (Auto-thr, frac>=0.50)",13,13,1,0.7529,1,5,11,0.4545,0.1675,0.7662,4,5,0.8,0.2836,0.9949,11,11,1,0.7151,1,1,3,0.3333,0,2
+Pooled_Real_Cohorts,"Scrublet (Rate-q06, frac>=0.50)",13,13,1,0.7529,1,7,11,0.6364,0.3079,0.8907,3,5,0.6,0.1466,0.9473,11,11,1,0.7151,1,2,3,0.6667,0,2
+Pooled_Real_Cohorts,"Scrublet (Rate-qemp, frac>=0.50)",12,13,0.9231,0.6397,0.9981,11,11,1,0.7151,1,5,5,1,0.4782,1,11,11,1,0.7151,1,3,3,1,1,2
+Pooled_Real_Cohorts,"Scrublet (Rate-qemp, frac>=0.30)",12,13,0.9231,0.6397,0.9981,11,11,1,0.7151,1,5,5,1,0.4782,1,11,11,1,0.7151,1,3,3,1,2,2
+Pooled_Real_Cohorts,"scds-hybrid (estNdbl, frac>=0.50)",13,13,1,0.7529,1,6,11,0.5455,0.2338,0.8325,5,5,1,0.4782,1,11,11,1,0.7151,1,1,3,0.3333,0,2
+Pooled_Real_Cohorts,"scds-hybrid (Rate-qemp, frac>=0.50)",12,13,0.9231,0.6397,0.9981,9,11,0.8182,0.4822,0.9772,5,5,1,0.4782,1,11,11,1,0.7151,1,3,3,1,0,2
+Pooled_Real_Cohorts,"scds-hybrid (Rate-qemp, frac>=0.30)",12,13,0.9231,0.6397,0.9981,10,11,0.9091,0.5872,0.9977,5,5,1,0.4782,1,10,11,0.9091,0.5872,0.9977,3,3,1,2,2
+Pooled_Real_Cohorts,Neuro-Symbolic Guardrail (v2.2 Frozen),12,13,0.9231,0.6397,0.9981,10,11,0.9091,0.5872,0.9977,1,5,0.2,0.0051,0.7164,8,11,0.7273,0.3903,0.9398,3,3,1,2,2

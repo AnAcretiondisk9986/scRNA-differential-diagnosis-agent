@@ -228,6 +228,43 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 
 ---
 
+### Table S9. Complete Multi-Detector Benchmarking (`scDblFinder`, `Scrublet`, `scds`) on the 3-Organ 91-Cluster Suite (`scripts/30a`, `scripts/30`)
+
+| Method / Cutoff | Doublet Recall ($n=22$; 95% CI) | Noise/MT Recall ($n=9$; 95% CI) | Valid Spec ($n=60$; 95% CI) | Overall Acc ($N=91$; 95% CI) | Blood / Pancreas / Liver Doublet Recall | Cluster AUROC (D/V) |
+|---|---:|---:|---:|---:|---|---:|
+| `scDblFinder` (Unsupervised, thr = 0.50) | 63.6% (14/22; 40.7–82.8%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 81.3% (74/91; 71.8–88.7%) | 83.3% / 62.5% / 50.0% | 0.9955 |
+| `scDblFinder` (Cluster-Aware, thr = 0.50) | 72.7% (16/22; 49.8–89.3%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 83.5% (76/91; 74.3–90.5%) | 83.3% / 75.0% / 62.5% | 0.9970 |
+| `scDblFinder` (Cluster-Aware, thr = 0.30) | **100.0% (22/22; 84.6–100%)** | 0.0% (0/9; 0.0–33.6%) | 93.3% (56/60; 83.8–98.2%) | 85.7% (78/91; 76.8–92.2%) | 100% / 100% / 100% | 0.9970 |
+| `Scrublet` (Auto-thr, frac $\ge$ 0.50 / 0.30) | 0.0% (0/22; 0.0–15.4%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 65.9% (60/91; 55.3–75.6%) | 0.0% / 0.0% / 0.0% | 0.9227 |
+| `Scrublet` (Rate-q94, frac $\ge$ 0.50) | 50.0% (11/22; 28.2–71.8%) | 0.0% (0/9; 0.0–33.6%) | 96.7% (58/60; 88.5–99.6%) | 75.8% (69/91; 65.7–84.2%) | 66.7% / 37.5% / 50.0% | 0.9227 |
+| `Scrublet` (Rate-q94, frac $\ge$ 0.30) | 77.3% (17/22; 54.6–92.2%) | 0.0% (0/9; 0.0–33.6%) | 90.0% (54/60; 79.5–96.2%) | 78.0% (71/91; 68.1–86.0%) | 100% / 62.5% / 75.0% | 0.9227 |
+| `scds-hybrid` (estNdbl, frac $\ge$ 0.50) | 72.7% (16/22; 49.8–89.3%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 83.5% (76/91; 74.3–90.5%) | 83.3% / 62.5% / 75.0% | 0.9909 |
+| `scds-hybrid` (estNdbl, frac $\ge$ 0.30) | 90.9% (20/22; 70.8–98.9%) | 0.0% (0/9; 0.0–33.6%) | 96.7% (58/60; 88.5–99.6%) | 85.7% (78/91; 76.8–92.2%) | 83.3% / 87.5% / 100% | 0.9909 |
+| `scds-hybrid` (Rate-q94, frac $\ge$ 0.50) | 77.3% (17/22; 54.6–92.2%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 84.6% (77/91; 75.5–91.3%) | 83.3% / 62.5% / 87.5% | 0.9909 |
+| `scds-bcds` (estNdbl, frac $\ge$ 0.50) | 77.3% (17/22; 54.6–92.2%) | 0.0% (0/9; 0.0–33.6%) | **100.0% (60/60; 94.0–100%)** | 84.6% (77/91; 75.5–91.3%) | 83.3% / 75.0% / 75.0% | 0.9924 |
+| `scds-cxds` (estNdbl, frac $\ge$ 0.50) | 68.2% (15/22; 45.1–86.1%) | 0.0% (0/9; 0.0–33.6%) | 96.7% (58/60; 88.5–99.6%) | 80.2% (73/91; 70.6–87.8%) | 83.3% / 62.5% / 62.5% | 0.6242 |
+| **Neuro-Symbolic Guardrail (v2.2 Frozen)** | **100.0% (22/22; 84.6–100%)** | **100.0% (9/9; 66.4–100%)** | **96.7% (58/60; 88.5–99.6%)** | **97.8% (89/91; 92.3–99.7%)** | **100% / 100% / 100%** | Symbolic |
+
+---
+
+### Table S10. Zero-Retuning External Validation on Orthogonal Wet-Lab Experimental Doublet Cohorts (`GSE96583` Demuxlet & `GSE108313` Cell Hashing; `scripts/31a`–`31c`)
+
+| Cohort (Cells; Wet-Lab Doublets) | Method / Cutoff | Cell AUROC [DeLong 95% CI] | Real Singlet Spec | Real Het-Doublet Pair Recall | Unsup `res=0.80` Dbl ($\ge 50\%$) | HTO-Neg / MT Art. | Mixed Louvain Dbl Clouds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`GSE96583` Demuxlet** (14,619; 1,598 [11.5%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.929 [0.921–0.938] / 0.921 | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 (100%) |
+| `GSE96583` Demuxlet | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.864 [0.854–0.875] | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 / 3/4 |
+| `GSE96583` Demuxlet | `scds-hybrid` (estNdbl, 0.50) | 0.906 [0.897–0.915] | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 (100%) |
+| `GSE96583` Demuxlet | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | 7/8 (87.5%*) | **5/5 (100%)** | **1/1 (100%)** | N/A | 1/4 (25.0%) |
+| **`GSE108313` Cell Hashing** (14,195; 2,411 [19.6%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.805 [0.794–0.815] / 0.802 | 5/5 (100%) | 3/6 (50.0%) | 0/2 (0.0%) | 0/2 (0.0%) | 1/1 (100%) |
+| `GSE108313` Cell Hashing | `scDblFinder` (Clust, 0.30) | 0.802 [0.792–0.812] | 5/5 (100%) | 4/6 (66.7%) | 2/2 (100%) | 0/2 (0.0%) | 1/1 (100%) |
+| `GSE108313` Cell Hashing | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.778 [0.767–0.789] | 5/5 (100%) | 0/6 / 2/6 | 0/2 / 1/2 | 0/2 (0.0%) | 0/1 (0.0%) |
+| `GSE108313` Cell Hashing | `scds-hybrid` (estNdbl, 0.50) | 0.790 [0.779–0.800] | 5/5 (100%) | 1/6 (16.7%) | 0/2 (0.0%) | 0/2 (0.0%) | 1/1 (100%) |
+| `GSE108313` Cell Hashing | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | **5/5 (100%)** | **5/6 (83.3%)** | **2/2 (100%)** | **2/2 (100%)** | 0/1 (0.0%) |
+
+*\*Single `GSE96583` real-singlet false positive = mature `Dendritic cells` ($n=203$) co-expressing `IL7R`/`CCR7` + `LYZ`/`CD83`/`FCER1A`. 100% Real-Data Tool #5 Summary (`real_tool5_comprehensive_summary.json`): All 14 Stage-1 flagged real experimental doublet clusters vs. 24 real algorithmic coarse singlet mixtures (Louvain `res=0.001–0.15` & PCA $k$-means `k=2–4`) achieved **14/14 (100.0% [76.8%–100.0%])** doublet sensitivity (median `amb_cond_max = 0.8416`), **11/24 (45.8% [25.6%–67.2%])** specificity at frozen `0.40` (median `0.5000`; `T+Myeloid`/`Myeloid+NK` = `0.018–0.079`; `T+B` = `0.72–0.78` via naive B-cell `CCR7`/`SELL` expression), and threshold-free **AUROC = 0.9048 [95% DeLong CI 0.7904–1.0000]** (`GSE96583` alone: AUROC `1.0000`; `GSE108313` alone: AUROC `0.8947 [0.7530–1.0000]`). Raw GEO file SHA-256 prefixes: `GSM2560248_2.1.mtx.gz` (`32ADD28A0B33`), `GSM2560248_barcodes.tsv.gz` (`D58D8D55CBE4`), `GSE96583_batch2.genes.tsv.gz` (`93AA4E9B530E`), `GSE96583_batch2.total.tsne.df.tsv.gz` (`1D57E72E92CA`), `GSM2895282_Hashtag-RNA.umi.txt.gz` (`98A2BE289CE7`), `GSM2895283_Hashtag-HTO-count.csv.gz` (`68AB6CD85396`).*
+
+---
+
 ## Supplementary Figures
 
 * **Figure S1.** *Phase 1 PBMC 3k 8-Method Blinded Benchmark Comparison ($N = 27$ cases, `CASE_01`–`CASE_27`).* Displays per-condition performance across 4 classical baselines (`CellMarker 2.0`, `PanglaoDB`, `SingleR HPCA`, `SingleR Monaco`) and 4 progressive LLM/Agent arms (`DeepSeek V4.1 Flash`), illustrating the jump from 0.704 (Passive) to 0.981 (Neuro-Symbolic Guardrail). Source file: `benchmark/benchmark_comparison_plot.png`.
