@@ -88,8 +88,8 @@ fl[, scenario_lbl := factor(
              "Under-Clustered\nMixture (50/50)", "Under-Clustered\nMixture (70/30)")
 )]
 fl[, mech_lbl := ifelse(ground_truth_mechanism == "PHYSICAL_DOUBLET",
-                        "Physical Heterotypic Doublet (Remove)",
-                        "Under-Clustered Mixture (Re-Cluster)")]
+                        "Physical Heterotypic Doublet (Exploratory Flag)",
+                        "Under-Clustered Mixture (Review / Re-Cluster)")]
 fl[, tissue := factor(tissue, levels = c("Blood", "Pancreas", "Liver"))]
 
 p_co <- ggplot(fl, aes(x = scenario_lbl, y = amb_cond_max, fill = mech_lbl)) +

@@ -1,7 +1,7 @@
 {
-  "title": "Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.0.0)",
+  "title": "Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.3.0)",
   "upload_type": "software",
-  "description": "Reproducible codebase, frozen zero-handcoded-gene tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, strictly blinded 3-organ (Blood, Pancreas, zero-shot held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 6 fast and flagship SOTA LLMs (2,184 runs), Cohen's kappa expert rubric audit (N=200), and LaTeX/Word/PDF submission packages.",
+  "description": "Reproducible codebase, frozen database-mined tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 42 methods (6 fast and flagship LLMs x 4 architectures, 2,184 runs; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), 54-comparison hierarchical cluster-blocked FDR audit, internal rubric fidelity & strict-synonym sensitivity audit, donor-stratified validation (10 donors), multi-detector benchmarking (scDblFinder, Scrublet, scds), zero-retuning external cluster-gating & symmetric exploratory Tool #5 validation on 28,814 wet-lab Demuxlet (GSE96583) and Cell Hashing (GSE108313) PBMCs, and LaTeX/Word/PDF submission packages (v2.3.0).",
   "creators": [
     {
       "name": "Huang, Yingkun",
@@ -10,7 +10,7 @@
   ],
   "license": "MIT",
   "access_right": "open",
-  "version": "2.0.0",
+  "version": "2.3.0",
   "keywords": [
     "single-cell RNA-seq",
     "cell type annotation",

@@ -88,10 +88,10 @@ pA <- ggplot(pa_dt, aes(x = metric, y = val * 100, fill = m_lbl)) +
   )
 
 # ============================================================
-# PANEL B: Real Experimental Doublets (GSE96583 + GSE108313)
+# PANEL B: Unsupervised res = 0.80 Clusters on Real Wet-Lab PBMCs
 # ============================================================
-sReal <- fread(file.path(out_dir, "real_evalB_detector_summary.csv"))
-sReal_p <- sReal[scope == "Pooled_Real_Cohorts"]
+sR08 <- fread(file.path(out_dir, "real_evalA_res08_summary.csv"))
+sR08_p <- sR08[scope == "Pooled_Real_Cohorts"]
 
 map_B <- c(
   "scDblFinder (Unsupervised, thr=0.50)"   = "scDblFinder (Unsup, 0.50)",
@@ -100,10 +100,9 @@ map_B <- c(
   "scds-hybrid (estNdbl, frac>=0.50)"      = "scds-hybrid (estNdbl, 0.50)",
   "Neuro-Symbolic Guardrail (v2.2 Frozen)" = "Guardrail v2.2 (Frozen)"
 )
-sReal_sub <- sReal_p[method %in% names(map_B)]
-sReal_sub[, m_lbl := factor(map_B[method], levels = method_levels)]
+sR08_sub <- sR08_p[method %in% names(map_B)]
+sR08_sub[, m_lbl := factor(map_B[method], levels = method_levels)]
 
-# Compute exact CIs for EvalA natural doublet-enriched (N=3) and HTO-neg/MT artifact (N=2)
 cp_vec <- function(k, n) {
   lo <- numeric(length(k)); hi <- numeric(length(k))
   for (i in seq_along(k)) {
@@ -112,20 +111,18 @@ cp_vec <- function(k, n) {
   }
   list(lo = lo, hi = hi)
 }
-ci_da <- cp_vec(sReal_sub$evalA_res08_dbl50_ok, sReal_sub$evalA_res08_dbl50_n)
-ci_na <- cp_vec(sReal_sub$evalA_res08_neg_art_ok, sReal_sub$evalA_res08_neg_art_n)
+ci_art <- cp_vec(sR08_sub$mt_neg_art_det, sR08_sub$mt_neg_art_n)
 
 pb_dt <- rbindlist(list(
-  sReal_sub[, .(m_lbl, metric = "Real Singlet Spec\n(N=13)", val = real_singlet_spec, lo = real_singlet_ci_lo, hi = real_singlet_ci_hi)],
-  sReal_sub[, .(m_lbl, metric = "Real Het-Doublet\nRecall (N=11)", val = real_het_pair_recall, lo = real_het_pair_ci_lo, hi = real_het_pair_ci_hi)],
-  data.table(m_lbl = sReal_sub$m_lbl, metric = "Unsup Doublet\nClusters (N=3)",
-             val = sReal_sub$evalA_res08_dbl50_recall, lo = ci_da$lo, hi = ci_da$hi),
-  data.table(m_lbl = sReal_sub$m_lbl, metric = "Real MT/Neg\nArtifacts (N=2)",
-             val = sReal_sub$evalA_res08_neg_art_ok / sReal_sub$evalA_res08_neg_art_n, lo = ci_na$lo, hi = ci_na$hi)
+  sR08_sub[, .(m_lbl, metric = "Pure Singlets\nSpec (n=11)", val = pure_sng_spec, lo = pure_sng_ci_lo, hi = pure_sng_ci_hi)],
+  sR08_sub[, .(m_lbl, metric = "Doublets >=50%\nRecall (n=3)", val = dbl_ge50_recall, lo = dbl_ge50_ci_lo, hi = dbl_ge50_ci_hi)],
+  sR08_sub[, .(m_lbl, metric = "Doublets 25-50%\nRecall (n=4)", val = dbl_25_50_recall, lo = dbl_25_50_ci_lo, hi = dbl_25_50_ci_hi)],
+  data.table(m_lbl = sR08_sub$m_lbl, metric = "MT/HTO-Neg\nArtifacts (n=2)",
+             val = sR08_sub$mt_neg_art_recall, lo = ci_art$lo, hi = ci_art$hi)
 ))
 pb_dt[, metric := factor(metric, levels = c(
-  "Real Singlet Spec\n(N=13)", "Real Het-Doublet\nRecall (N=11)",
-  "Unsup Doublet\nClusters (N=3)", "Real MT/Neg\nArtifacts (N=2)"
+  "Pure Singlets\nSpec (n=11)", "Doublets >=50%\nRecall (n=3)",
+  "Doublets 25-50%\nRecall (n=4)", "MT/HTO-Neg\nArtifacts (n=2)"
 ))]
 
 pB <- ggplot(pb_dt, aes(x = metric, y = val * 100, fill = m_lbl)) +
@@ -138,51 +135,50 @@ pB <- ggplot(pb_dt, aes(x = metric, y = val * 100, fill = m_lbl)) +
   scale_y_continuous(limits = c(0, 116), breaks = seq(0, 100, 25)) +
   theme_pub +
   labs(
-    title = "B. External Validation: Real Wet-Lab PBMC Doublets (Zero Retuning)",
-    subtitle = "Pooled GSE96583 (Demuxlet SNP, 14.6k cells) + GSE108313 (Cell Hashing, 14.2k cells)",
+    title = "B. Real Wet-Lab PBMC Unsupervised Clusters (Seurat res = 0.80)",
+    subtitle = "Pooled GSE96583 (Demuxlet, 14.6k) + GSE108313 (Cell Hashing, 14.2k); zero retuning",
     x = NULL, y = "Rate (%)"
   )
 
 # ============================================================
-# PANEL C: Tool #5 (amb_cond_max) on 100% Real Experimental Data
+# PANEL C: Exploratory Tool #5 Audit (Symmetric Blind, Dedup)
 # ============================================================
-t5_dt <- fread(file.path(out_dir, "real_tool5_comprehensive_detail.csv"))
-t5_js <- fromJSON(file.path(out_dir, "real_tool5_comprehensive_summary.json"))
+sym_dt <- fread(file.path(out_dir, "real_tool5_v23_symmetric_detail.csv"))
+sym_js <- fromJSON(file.path(out_dir, "real_tool5_v23_symmetric_summary.json"))
 
-t5_dt[, group_lbl := ifelse(
-  t5_gt == "REAL_UNDERCLUSTERED_SINGLET_MIXTURE",
-  "Real Coarse Under-Clustered\nSinglet Mixtures (N=24)",
-  "Real Experimental Heterotypic\nDoublet Clusters (N=14)"
+t5_plot <- sym_dt[dedup_keep == TRUE]
+t5_plot[, group_lbl := ifelse(
+  t5_class == "NEGATIVE_REAL_UNDERCLUSTER",
+  "Deduplicated Real Coarse\nSinglet Mixtures (n=10)",
+  "Real Experimental Heterotypic\nDoublet Clusters (n=14)"
 )]
-t5_dt[, group_lbl := factor(group_lbl, levels = c(
-  "Real Coarse Under-Clustered\nSinglet Mixtures (N=24)",
-  "Real Experimental Heterotypic\nDoublet Clusters (N=14)"
+t5_plot[, group_lbl := factor(group_lbl, levels = c(
+  "Deduplicated Real Coarse\nSinglet Mixtures (n=10)",
+  "Real Experimental Heterotypic\nDoublet Clusters (n=14)"
 ))]
-t5_dt[, cohort_short := ifelse(grepl("GSE96583", cohort), "GSE96583 (Demuxlet SNP)", "GSE108313 (Cell Hashing)")]
+t5_plot[, cohort_short := ifelse(grepl("GSE96583", cohort), "GSE96583 (Demuxlet SNP)", "GSE108313 (Cell Hashing)")]
 
+s_dedup <- sym_js$symmetric_blind_all_dbl_vs_dedup_uc
 set.seed(42)
-pC <- ggplot(t5_dt, aes(x = group_lbl, y = tool5_amb_cond_max)) +
+pC <- ggplot(t5_plot, aes(x = group_lbl, y = blind_t5_cmax)) +
   geom_hline(yintercept = 0.40, linetype = "dashed", color = "#D62728", linewidth = 0.75) +
   geom_boxplot(width = 0.44, outlier.shape = NA, fill = "#F4F6F8", color = "#52606D", linewidth = 0.55) +
   geom_jitter(aes(color = cohort_short, shape = cohort_short), width = 0.16, size = 2.7, alpha = 0.88) +
-  annotate("text", x = 2.46, y = 0.435, label = "Frozen Tool #5 cutoff = 0.40",
-           hjust = 1, size = 2.65, fontface = "bold", color = "#D62728") +
+  annotate("text", x = 2.46, y = 0.435, label = "Frozen 0.40 review cutoff",
+           hjust = 1, size = 2.6, fontface = "bold", color = "#D62728") +
   annotate("label", x = 2.00, y = 0.17,
-           label = sprintf("Real-vs-Real AUROC = %.3f\n(95%% CI: %.3f-%.3f)\nDoublet Sens: %d/%d (100%%)\nGSE96583 AUC = 1.000\nT+Mono/NK UC: 0.02-0.08\nT+B UC: CCR7/SELL overlap",
-                           t5_js$all_real_doublets_vs_all_real_uc$auroc,
-                           t5_js$all_real_doublets_vs_all_real_uc$auroc_ci[1],
-                           t5_js$all_real_doublets_vs_all_real_uc$auroc_ci[2],
-                           t5_js$all_real_doublets_vs_all_real_uc$pos_ok,
-                           t5_js$all_real_doublets_vs_all_real_uc$pos_n),
-           size = 2.35, fill = "#FFFFFF", color = "#1F2933", label.size = 0.35, lineheight = 1.15) +
+           label = sprintf("Exploratory (Symmetric Blind, Dedup)\nDoublets >=0.40: %d/%d (100%%)\nSinglet UC <0.40: %d/%d (%.0f%%)\nFalse-doublet rate on UC: 40%%\nStage-1 gate on UC: 1/10 (0/1 <0.40)\nUse for manual review only",
+                           s_dedup$pos_flag_dbl, s_dedup$pos_evaluated,
+                           s_dedup$neg_flag_uc, s_dedup$neg_evaluated, 100 * s_dedup$specificity),
+           size = 2.25, fill = "#FFFFFF", color = "#1F2933", label.size = 0.35, lineheight = 1.15) +
   scale_color_manual(values = c("GSE96583 (Demuxlet SNP)" = "#0072B2", "GSE108313 (Cell Hashing)" = "#D55E00")) +
   scale_shape_manual(values = c("GSE96583 (Demuxlet SNP)" = 16, "GSE108313 (Cell Hashing)" = 17)) +
   scale_y_continuous(limits = c(-0.02, 1.08), breaks = seq(0, 1.0, 0.2)) +
   theme_pub +
   theme(legend.position = "bottom", legend.margin = margin(t = -4)) +
   labs(
-    title = "C. Tool #5 Intracellular Co-Expression (100% Real Data)",
-    subtitle = "Zero synthetic doublets & zero synthetic mixtures",
+    title = "C. Exploratory Tool #5 Co-Expression (Symmetric Frozen Panel)",
+    subtitle = "Zero label peeking; Jaccard < 0.50 deduplicated clusters (not for auto-deletion)",
     x = NULL, y = "Ambient-Robust Conditional Co-Expression (amb_cond_max)"
   )
 

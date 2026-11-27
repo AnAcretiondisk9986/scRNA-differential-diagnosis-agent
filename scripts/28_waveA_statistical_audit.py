@@ -715,9 +715,9 @@ def main():
     ep_df.to_csv(OUT_DIR / "decomposed_endpoints_with_ci.csv", index=False, encoding="utf-8-sig")
 
     # ------------------------------------------------------------------
-    # 3. HIERARCHICAL PAIRWISE TESTS + BH-FDR (48 PRIMARY COMPARISONS)
+    # 3. HIERARCHICAL PAIRWISE TESTS + BH-FDR (54 PRIMARY COMPARISONS)
     # ------------------------------------------------------------------
-    print("[3/5] Computing blocked permutation tests, cluster-block Wilcoxon (N_eff=61), & BH-FDR ...")
+    print("[3/5] Computing blocked permutation tests, cluster-block Wilcoxon (N_eff=61), & BH-FDR (54 tests) ...")
     arm_scores = {
         arm: dict(zip(grp["case_id"], grp["score"]))
         for arm, grp in df.groupby("arm")
@@ -741,9 +741,10 @@ def main():
         g_arm = f"4. Guardrail [{m_slug}]"
         comparators = [
             ("SingleR (HPCA)", "0c. SingleR (HPCA pruned)"),
+            ("SingleR (Blueprint)", "0d. SingleR (Blueprint pruned)"),
             ("CellMarker 2.0", "0a. CellMarker 2.0 (FDR)"),
             ("PanglaoDB", "0b. PanglaoDB (FDR)"),
-            ("6-Model Consensus (Maj.)", "1a. mLLMCelltype Consensus (Majority Vote)"),
+            ("6-Model Static Consensus (Maj.)", "1a. mLLMCelltype Consensus (Majority Vote)"),
             ("Own Passive (Arm 1)", f"1. Passive LLM [{m_slug}]"),
             ("Own scDblFinder(C)+Passive (1d)", f"1d. scDblFinder(C)+Passive [{m_slug}]"),
             ("Own Agentic Free (Arm 2)", f"2. Agentic Free [{m_slug}]"),
@@ -945,7 +946,7 @@ def main():
     print("  Liver Doublet     8/8 = 100.0% :", clopper_pearson_ci(8, 8))
     print("  Liver Noise       3/3 = 100.0% :", clopper_pearson_ci(3, 3))
 
-    print("\nHierarchical Pairwise FDR Summary (48 primary comparisons):")
+    print("\nHierarchical Pairwise FDR Summary (54 primary comparisons):")
     print(
         pw_df[
             ["model", "comparator", "delta", "delta_boot_ci_lo", "delta_boot_ci_hi",

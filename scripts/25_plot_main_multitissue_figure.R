@@ -31,8 +31,8 @@ parse_stage <- function(a) {
   ifelse(grepl("^0b\\.", a), "PanglaoDB",
   ifelse(grepl("^0c\\.", a), "SingleR (HPCA)",
   ifelse(grepl("^0d\\.", a), "SingleR (Blueprint)",
-  ifelse(grepl("^1a\\.", a), "mLLMCelltype Consensus",
-  ifelse(grepl("^1b\\.", a), "Consensus (Entropy)",
+  ifelse(grepl("^1a\\.", a), "6-Model Static Consensus",
+  ifelse(grepl("^1b\\.", a), "Static Consensus (Entropy)",
   ifelse(grepl("^1\\. ", a), "1. Passive LLM",
   ifelse(grepl("^1c\\.", a), "1c. scDblFinder(U)+Passive",
   ifelse(grepl("^1d\\.", a), "1d. scDblFinder(C)+Passive",
@@ -69,7 +69,7 @@ org_sum  <- llm_dt[, .(mean_score = mean(score)), by = .(model_fam, stage, tissu
 pool_sum <- llm_dt[, .(tissue = "Pooled (N=91)", mean_score = mean(score)), by = .(model_fam, stage)]
 p1_dt    <- rbindlist(list(org_sum, pool_sum), use.names = TRUE)
 
-ref_raw  <- det[stage %in% c("PanglaoDB", "mLLMCelltype Consensus")]
+ref_raw  <- det[stage %in% c("PanglaoDB", "6-Model Static Consensus")]
 ref_dt   <- rbindlist(list(
   ref_raw[, .(ref_score = mean(score)), by = .(stage, tissue)],
   ref_raw[, .(tissue = "Pooled (N=91)", ref_score = mean(score)), by = .(stage)]
@@ -80,12 +80,12 @@ ref_dt[, tissue := factor(tissue, levels = c("Blood", "Pancreas", "Liver", "Pool
 p1_dt[, stage := factor(stage, levels = llm_stages)]
 p1_dt[, model_fam := factor(model_fam, levels = model_levels)]
 
-cons_pool <- round(ref_dt[stage == "mLLMCelltype Consensus" & tissue == "Pooled (N=91)", ref_score] * 100, 1)
+cons_pool <- round(ref_dt[stage == "6-Model Static Consensus" & tissue == "Pooled (N=91)", ref_score] * 100, 1)
 
 p_main <- ggplot(p1_dt, aes(x = model_fam, y = mean_score * 100, fill = stage)) +
   geom_vline(xintercept = 3.5, linetype = "longdash", color = "#888888", linewidth = 0.5) +
   geom_col(position = position_dodge(width = 0.85), width = 0.75) +
-  geom_hline(data = ref_dt[stage == "mLLMCelltype Consensus"],
+  geom_hline(data = ref_dt[stage == "6-Model Static Consensus"],
              aes(yintercept = ref_score * 100), linetype = "dashed", color = "#D62728", linewidth = 0.65) +
   geom_hline(data = ref_dt[stage == "PanglaoDB"],
              aes(yintercept = ref_score * 100), linetype = "dotted", color = "#555555", linewidth = 0.65) +
@@ -109,7 +109,7 @@ p_main <- ggplot(p1_dt, aes(x = model_fam, y = mean_score * 100, fill = stage)) 
   guides(fill = guide_legend(nrow = 1)) +
   labs(
     title = "3-Organ Blinded scRNA-seq Benchmark across 6 Models (3 Fast + 3 Flagship SOTA, 2,184 Runs)",
-    subtitle = sprintf("Left of divider: Fast Tier | Right: Flagship SOTA Tier | Red dashed = 6-Model mLLMCelltype Consensus (organ-specific; pooled %.1f%%); Gray dotted = PanglaoDB (pooled 58.2%%)", cons_pool),
+    subtitle = sprintf("Left of divider: Fast Tier | Right: Flagship SOTA Tier | Red dashed = 6-Model Static Consensus (organ-specific; pooled %.1f%%); Gray dotted = PanglaoDB (pooled 58.2%%)", cons_pool),
     x = NULL, y = "Mean Score (%)"
   )
 ggsave(file.path(v2_dir, "multitissue_main_figure.png"), p_main, width = 14.5, height = 8.2, dpi = 300)

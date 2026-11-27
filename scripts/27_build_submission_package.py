@@ -29,7 +29,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
@@ -66,17 +66,17 @@ AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
 EMAIL_USER, EMAIL_DOM = AUTHOR_EMAIL.split("@")
 SHORT_TITLE = "Neuro-Symbolic Guardrails for scRNA-seq Annotation"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
-VERSION_TAG = "v2.2.0"
+VERSION_TAG = "v2.3.0"
 
 TECTONIC_EXE = Path(os.environ.get("USERPROFILE", r"C:\Users\AnAcretiondisk")) / ".local" / "bin" / "tectonic.exe"
 
 # Strictly verified <= 85 characters per bullet (including spaces) per Elsevier guidelines
 ELSEVIER_HIGHLIGHTS = [
     "Blinded 3-organ, 91-cluster scRNA-seq benchmark across 42 methods (3,822 calls).",
-    "Passive LLMs and 6-model consensus hallucinate on 81.8%-90.9% of doublets.",
+    "Passive LLMs and 6-model static consensus hallucinate on 81.8%-90.9% of doublets.",
     "Soft conflict alerts induce Tool-Alert Override Bias even in flagship LLMs (22.7%).",
-    "Frozen database-mined guardrails reach 0.951-0.967 pooled and up to 1.000 Liver.",
-    "Validated on 28.8k wet-lab Demuxlet/Cell-Hashing PBMCs; Tool #5 real AUROC 0.905.",
+    "Frozen database-mined guardrails reach 0.912-0.967 pooled and up to 1.000 Liver.",
+    "Wet-lab PBMC res=0.80: 3/3 >=50% doublets, 2/2 artifacts, 0/4 25-50%, 72.7% spec.",
 ]
 for _h in ELSEVIER_HIGHLIGHTS:
     assert len(_h) <= 85, f"Highlight exceeds 85 chars ({len(_h)}): {_h}"
@@ -425,7 +425,7 @@ REFERENCES_BIB = r"""@article{luecken2019,
 }
 """
 
-COVER_LETTER_MD = f"""November 27, 2026
+COVER_LETTER_MD = rf"""November 27, 2026
 
 Editor-in-Chief
 *Computers in Biology and Medicine* (Elsevier)
@@ -436,16 +436,16 @@ Dear Editor-in-Chief,
 
 I am pleased to submit our original research manuscript, *"Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
 
-Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) evaluating 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions), and further perform multi-detector benchmarking (`scDblFinder`, `Scrublet`, `scds`) plus zero-retuning external validation on **28,814 real wet-lab PBMCs** from two orthogonal experimental doublet cohorts (genetic SNP Demuxlet `GSE96583` and antibody-oligo Cell Hashing `GSE108313`).
+Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus frameworks. However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) evaluating 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines including 6-model static consensus; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions), and further perform multi-detector benchmarking (`scDblFinder`, `Scrublet`, `scds`), donor-stratified validation across the 10 individual donors, and zero-retuning external cluster-gating validation on **28,814 real wet-lab PBMCs** from two orthogonal experimental doublet cohorts (genetic SNP Demuxlet `GSE96583` and antibody-oligo Cell Hashing `GSE108313`).
 
 This study contributes four advances closely aligned with the scope of *Computers in Biology and Medicine*:
 
-1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model mLLMCelltype consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of in-silico heterotypic doublets, while entropy gating (0.670) induces 23.3% (14/60) false abstentions on valid clusters.
+1. **Failure of Passive Scaling and 6-Model Static Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model static consensus (0.736 majority vote, distinct from the multi-round iterative discussion protocol of mLLMCelltype) hallucinate single-cell labels on 81.8%–90.9% of in-silico heterotypic doublets, while entropy gating (0.670) induces 23.3% (14/60) false abstentions on valid clusters.
 2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship models (Claude Opus 5.5: 22.7% [95% CI 7.8%–45.4%]; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
-3. **Database-Mined Neuro-Symbolic Gating with Frozen-Rule Cross-Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\\text{{glob}}}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]), boosts fast-tier LLMs to 0.951–0.962—matching flagship models (0.962–0.967)—and transfers under frozen rules to held-out Liver (0.952–1.000; cluster-blocked permutation FDR $q \\le 0.0021$ vs. 6-model consensus and classical baselines, invariant under strict-synonym sensitivity checks).
-4. **Multi-Detector Complementarity, Wet-Lab Experimental Validation, and Mechanistic Triage (Tool #5):** Head-to-head against `scDblFinder`, `Scrublet`, and `scds`, frozen symbolic gating catches asymmetric-UMI/solid-organ doublets and 100% of noise/MT controls on the 91-cluster suite, retains 98.2% (53/54) within-donor doublet recall across 10 individual donors (while candidly quantifying single-donor solid-organ ambient RNA effects at 75.3% valid specificity), and generalizes without retuning to `GSE96583` Demuxlet and `GSE108313` Cell Hashing PBMCs (92.3% real singlet specificity, 90.9% real heterotypic doublet-pair recall, 100% [3/3] unsupervised doublet-cluster detection, and 100% [2/2] real HTO-negative/MT artifact detection vs. 0/2 for default statistical detectors). For flagged clusters, our formal ambient-robust co-expression diagnostic (Tool #5) separates physical doublets from under-clustered mixtures with AUROC = 0.985 (synthetic), 0.952 (real solid-organ Louvain), and 0.905 (95% CI 0.790–1.000; 14/14 sensitivity) on 100% real wet-lab data.
+3. **Database-Mined Neuro-Symbolic Gating with Frozen-Rule Cross-Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\text{{glob}}}} \le 0.10$, $\ge 3\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]), yields observed fast-tier scores of 0.951–0.962 alongside flagship scores of 0.912–0.967 (`Claude Opus 5.5`: 0.912, `GPT-6.2 Sol`: 0.962, `GPT-6.2 Astra`: 0.967; no formal tier-equivalence test conducted), and transfers under frozen rules to held-out Liver (0.952–1.000; 54-comparison cluster-blocked permutation FDR $q \le 0.0024$ vs. all four classical baselines and 6-model static consensus, invariant under strict-synonym sensitivity checks).
+4. **Multi-Detector Complementarity, Routine Unsupervised Wet-Lab Validation, and Exploratory Tool #5 Review Indicator:** Head-to-head against `scDblFinder`, `Scrublet`, and `scds`, frozen symbolic gating catches asymmetric-UMI/solid-organ doublets and 100% of noise/MT controls on the 91-cluster suite, retains 98.2% (53/54) within-donor doublet recall in donor-stratified validation across the 10 individual donors (while candidly quantifying solid-organ single-donor ambient RNA effects at 72.5% [50/69] valid specificity; 75.3% [58/77] pooled with Blood PBMC), and generalizes without retuning to `GSE96583` Demuxlet and `GSE108313` Cell Hashing PBMCs: across all 30 routine unsupervised `res = 0.80` clusters, frozen gating detects 100.0% (3/3) of $\ge 50\%$ doublet clusters and 100.0% (2/2) of real HTO-negative/MT artifacts (vs. 1/3 and 0/2 for default statistical detectors), while transparently documenting operating limits on 25%–50% doublet clusters (0/4), pure-singlet specificity (72.7% [8/11] vs. 100.0% [11/11] for default droplet detectors), and mixed-partner Louvain doublet clouds (1/5 vs. 5/5). For Stage-1-flagged clusters, our ambient-robust co-expression diagnostic (Tool #5) serves strictly as an exploratory manual-review indicator (never for automated cluster deletion), achieving synthetic AUROC 0.985 and 3/4 real solid-organ Louvain specificity while exhibiting 0/1 Stage-1-flagged and 6/10 (60.0%; 40.0% false-doublet flags) blind Jaccard-deduplicated specificity on real PBMC coarse singlet mixtures.
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9, NCBI GEO GSE96583, NCBI GEO GSE108313), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9, NCBI GEO GSE96583, NCBI GEO GSE108313), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL}/releases/tag/{VERSION_TAG} (release `{VERSION_TAG}`).
 
 **Suggested Reviewer Expertise Areas (no conflicts of interest):**
 * Single-cell transcriptomics cell-type annotation and automated benchmarking
@@ -460,7 +460,6 @@ Sincerely,
 {AFFIL_FULL}  
 Email: {AUTHOR_EMAIL}
 """
-
 
 # ---------------------------------------------------------------------------
 # Markdown Block Parser & Recursive Inline AST
@@ -537,25 +536,36 @@ def parse_markdown_blocks(text: str) -> List[dict]:
                 if not m_num:
                     break
                 num = int(m_num.group(1))
-                item_text = m_num.group(2).strip()
-                math_extra = None
-                post_math_lines: List[str] = []
+                segments: List[dict] = [{"type": "text", "text": m_num.group(2).strip()}]
                 i += 1
                 while i < n and (lines[i].startswith("   ") or lines[i].startswith("  ")):
                     sub = lines[i].strip()
-                    if sub.startswith("$$") and sub.endswith("$$"):
-                        math_extra = sub[2:-2].strip()
+                    if sub.startswith("$$") and sub.endswith("$$") and len(sub) > 4:
+                        segments.append({"type": "math", "text": sub[2:-2].strip()})
+                        i += 1
+                    elif sub.startswith("$$"):
+                        math_lines = [sub[2:]]
+                        i += 1
+                        while i < n and not lines[i].strip().endswith("$$"):
+                            math_lines.append(lines[i].strip())
+                            i += 1
+                        if i < n:
+                            math_lines.append(lines[i].strip()[:-2])
+                            i += 1
+                        segments.append({"type": "math", "text": "\n".join(math_lines).strip()})
                     elif sub:
-                        if math_extra is not None:
-                            post_math_lines.append(sub)
+                        if segments and segments[-1]["type"] == "text":
+                            segments[-1]["text"] += " " + sub
                         else:
-                            item_text += " " + sub
-                    i += 1
+                            segments.append({"type": "text", "text": sub})
+                        i += 1
+                    else:
+                        i += 1
+                first_text = next((seg["text"] for seg in segments if seg["type"] == "text"), "")
                 items.append({
                     "num": num,
-                    "text": item_text,
-                    "math": math_extra,
-                    "post_math": " ".join(post_math_lines) if post_math_lines else None,
+                    "text": first_text,
+                    "segments": segments,
                 })
             blocks.append({"type": "ol", "items": items})
             continue
@@ -840,6 +850,42 @@ def extract_figure_captions(blocks: List[dict], is_supp: bool = False) -> List[d
 # Shared LaTeX Table & Body Generators
 # ---------------------------------------------------------------------------
 
+def format_display_math_latex(
+    expr: str,
+    is_twocol: bool = False,
+    numbered: bool = True,
+    indent: str = "",
+) -> List[str]:
+    """Render a display equation cleanly, wrapping wide formulas across two lines in two-column mode."""
+    env = "equation" if numbered else "equation*"
+    body_lines: List[str] = [expr]
+    if is_twocol:
+        if r"\qquad" in expr:
+            parts = [p.strip() for p in re.split(r",?\s*\\qquad\s*", expr) if p.strip()]
+            if len(parts) == 2 and "=" in parts[0] and "=" in parts[1]:
+                l0, r0 = parts[0].split("=", 1)
+                l1, r1 = parts[1].split("=", 1)
+                body_lines = [
+                    r"\begin{aligned}",
+                    f"{l0.strip()} &= {r0.strip()}, \\\\",
+                    f"{l1.strip()} &= {r1.strip()}",
+                    r"\end{aligned}",
+                ]
+        elif r"\text{amb\_cond\_max}" in expr and "=" in expr:
+            lhs, rhs = expr.split("=", 1)
+            body_lines = [
+                r"\begin{aligned}",
+                f"&{lhs.strip()} \\\\",
+                f"&\\;= {rhs.strip()}",
+                r"\end{aligned}",
+            ]
+    out = [indent + r"\begin{" + env + "}"]
+    for bl in body_lines:
+        out.append(indent + bl)
+    out.append(indent + r"\end{" + env + "}")
+    return out
+
+
 def table_to_latex(
     header: List[str],
     aligns: List[str],
@@ -848,6 +894,7 @@ def table_to_latex(
     label: str,
     landscape: bool = False,
     twocol_star: bool = False,
+    table_tag: Optional[str] = None,
 ) -> str:
     ncols = len(header)
     col_spec = "".join("r" if a == "right" else ("c" if a == "center" else "l") for a in aligns)
@@ -857,11 +904,13 @@ def table_to_latex(
         lines.append(r"\begin{landscape}")
     lines.append(r"\begin{" + env + r"}[tbhp]")
     lines.append(r"\centering")
+    if table_tag is not None:
+        lines.append(r"\renewcommand{\thetable}{" + table_tag + "}")
     lines.append(r"\caption{" + md_inline_to_latex(caption_md, allow_citations=False, de_ai=False, in_table=True) + "}")
     lines.append(r"\label{" + label + "}")
     lines.append(r"\footnotesize")
-    lines.append(r"\setlength{\tabcolsep}{3.5pt}")
-    lines.append(r"\resizebox{\linewidth}{!}{%")
+    lines.append(r"\setlength{\tabcolsep}{4pt}" if ncols <= 6 else r"\setlength{\tabcolsep}{3.5pt}")
+    lines.append(r"\sbox0{%")
     lines.append(r"\begin{tabular}{" + col_spec + "}")
     lines.append(r"\toprule")
     hdr_tex = " & ".join(r"\textbf{" + md_inline_to_latex(h, allow_citations=False, de_ai=False, in_table=True) + "}" for h in header)
@@ -877,7 +926,8 @@ def table_to_latex(
         lines.append(row_tex + r" \\")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}%")
-    lines.append(r"}")
+    lines.append(r"}%")
+    lines.append(r"\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi")
     lines.append(r"\end{" + env + "}")
     if landscape and not twocol_star:
         lines.append(r"\end{landscape}")
@@ -1027,9 +1077,7 @@ def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str
             tex.append(md_inline_to_latex(b["text"], allow_citations=True, de_ai=True, allow_lead_in=True))
             tex.append("")
         elif b["type"] == "math":
-            tex.append(r"\begin{equation}")
-            tex.append(b["text"])
-            tex.append(r"\end{equation}")
+            tex.extend(format_display_math_latex(b["text"], is_twocol=is_twocol, numbered=True))
             tex.append("")
         elif b["type"] == "ul":
             tex.append(r"\begin{itemize}")
@@ -1040,13 +1088,20 @@ def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str
         elif b["type"] == "ol":
             tex.append(r"\begin{enumerate}")
             for it in b["items"]:
-                tex.append(r"  \item " + md_inline_to_latex(it["text"], allow_citations=True, de_ai=True, allow_lead_in=True))
-                if it.get("math"):
-                    tex.append(r"  \begin{equation}")
-                    tex.append("  " + it["math"])
-                    tex.append(r"  \end{equation}")
-                if it.get("post_math"):
-                    tex.append("  " + md_inline_to_latex(it["post_math"], allow_citations=True, de_ai=True, allow_lead_in=False))
+                segs = it.get("segments") or [{"type": "text", "text": it["text"]}]
+                emitted_item = False
+                for seg in segs:
+                    if seg["type"] == "text":
+                        if not emitted_item:
+                            tex.append(r"  \item " + md_inline_to_latex(seg["text"], allow_citations=True, de_ai=True, allow_lead_in=True))
+                            emitted_item = True
+                        else:
+                            tex.append("  " + md_inline_to_latex(seg["text"], allow_citations=True, de_ai=True, allow_lead_in=False))
+                    elif seg["type"] == "math":
+                        if not emitted_item:
+                            tex.append(r"  \item ")
+                            emitted_item = True
+                        tex.extend(format_display_math_latex(seg["text"], is_twocol=is_twocol, numbered=True, indent="  "))
             tex.append(r"\end{enumerate}")
             tex.append("")
         i += 1
@@ -1187,7 +1242,8 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
 
     i = 0
     skip_sfigs = False
-    st_num = 0
+    cur_sub_table_num = 0
+    cur_sub_idx = 0
     while i < len(supp_blocks):
         b = supp_blocks[i]
         if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic" in b.get("text", "")):
@@ -1206,8 +1262,9 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
             if b["level"] == 2:
                 stex.append(r"\section*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
             elif b["level"] == 3:
-                if ht.startswith("Table S") and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
-                    st_num += 1
+                m_ts = re.match(r"^Table\s+S(\d+)\.", ht)
+                if m_ts and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
+                    s_num = int(m_ts.group(1))
                     cap = re.sub(r"^Table\s+S\d+\.\s*", "", ht).strip()
                     tb = supp_blocks[i + 1]
                     stex.append(
@@ -1216,20 +1273,39 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                             tb["aligns"],
                             tb["rows"],
                             cap,
-                            f"tab:S{st_num}",
-                            landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")),
+                            f"tab:S{s_num}",
+                            landscape=ht.startswith(("Table S3", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")),
                             twocol_star=False,
+                            table_tag=f"S{s_num}",
                         )
                     )
                     stex.append("")
                     i += 2
                     continue
                 else:
+                    if m_ts:
+                        cur_sub_table_num = int(m_ts.group(1))
+                        cur_sub_idx = 0
+                        stex.append(r"\clearpage")
                     stex.append(r"\subsection*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
             elif b["level"] == 4:
                 if i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                     tb = supp_blocks[i + 1]
-                    stex.append(table_to_latex(tb["header"], tb["aligns"], tb["rows"], ht, "tab:S5A", landscape=False))
+                    letter = chr(ord("A") + cur_sub_idx)
+                    cur_sub_idx += 1
+                    tag = f"S{cur_sub_table_num}{letter}" if cur_sub_table_num else f"Ssub{cur_sub_idx}"
+                    stex.append(
+                        table_to_latex(
+                            tb["header"],
+                            tb["aligns"],
+                            tb["rows"],
+                            ht,
+                            f"tab:{tag}",
+                            landscape=False,
+                            twocol_star=False,
+                            table_tag=tag,
+                        )
+                    )
                     stex.append("")
                     i += 2
                     continue
@@ -1245,9 +1321,7 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
             stex.append(md_inline_to_latex(b["text"], allow_citations=False, de_ai=True, allow_lead_in=True))
             stex.append("")
         elif b["type"] == "math":
-            stex.append(r"\begin{equation*}")
-            stex.append(b["text"])
-            stex.append(r"\end{equation*}")
+            stex.extend(format_display_math_latex(b["text"], is_twocol=False, numbered=False))
             stex.append("")
         elif b["type"] == "ul":
             stex.append(r"\begin{itemize}")
@@ -1258,13 +1332,20 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
         elif b["type"] == "ol":
             stex.append(r"\begin{enumerate}")
             for it in b["items"]:
-                stex.append(r"  \item " + md_inline_to_latex(it["text"], allow_citations=False, de_ai=True, allow_lead_in=True))
-                if it.get("math"):
-                    stex.append(r"  \begin{equation*}")
-                    stex.append("  " + it["math"])
-                    stex.append(r"  \end{equation*}")
-                if it.get("post_math"):
-                    stex.append("  " + md_inline_to_latex(it["post_math"], allow_citations=False, de_ai=True, allow_lead_in=False))
+                segs = it.get("segments") or [{"type": "text", "text": it["text"]}]
+                emitted_item = False
+                for seg in segs:
+                    if seg["type"] == "text":
+                        if not emitted_item:
+                            stex.append(r"  \item " + md_inline_to_latex(seg["text"], allow_citations=False, de_ai=True, allow_lead_in=True))
+                            emitted_item = True
+                        else:
+                            stex.append("  " + md_inline_to_latex(seg["text"], allow_citations=False, de_ai=True, allow_lead_in=False))
+                    elif seg["type"] == "math":
+                        if not emitted_item:
+                            stex.append(r"  \item ")
+                            emitted_item = True
+                        stex.extend(format_display_math_latex(seg["text"], is_twocol=False, numbered=False, indent="  "))
             stex.append(r"\end{enumerate}")
             stex.append("")
         i += 1
@@ -1821,18 +1902,29 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
                     p.paragraph_format.space_after = Pt(4)
                     add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=10.5, de_ai=False)
                 else:
+                    segs = it.get("segments") or [{"type": "text", "text": it["text"]}]
                     p.paragraph_format.left_indent = Inches(0.3)
-                    add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=12.0, de_ai=True, allow_lead_in=True)
-                    if it.get("math"):
-                        eq_counter += 1
-                        pm = mdoc.add_paragraph()
-                        pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                        _add_math_runs_docx(pm, it["math"], bold=False, font_size=11.5)
-                        pm.add_run(f"    ({eq_counter})").font.name = "Times New Roman"
-                    if it.get("post_math"):
-                        pp = mdoc.add_paragraph()
-                        pp.paragraph_format.left_indent = Inches(0.3)
-                        add_rich_runs_docx(pp, it["post_math"], font_size=12.0, de_ai=True, allow_lead_in=False)
+                    emitted_first = False
+                    for seg in segs:
+                        if seg["type"] == "text":
+                            if not emitted_first:
+                                add_rich_runs_docx(p, f"{it['num']}. {seg['text']}", font_size=12.0, de_ai=True, allow_lead_in=True)
+                                emitted_first = True
+                            else:
+                                pp = mdoc.add_paragraph()
+                                pp.paragraph_format.left_indent = Inches(0.3)
+                                add_rich_runs_docx(pp, seg["text"], font_size=12.0, de_ai=True, allow_lead_in=False)
+                        elif seg["type"] == "math":
+                            if not emitted_first:
+                                add_rich_runs_docx(p, f"{it['num']}.", font_size=12.0, de_ai=False)
+                                emitted_first = True
+                            eq_counter += 1
+                            pm = mdoc.add_paragraph()
+                            pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                            _add_math_runs_docx(pm, seg["text"], bold=False, font_size=11.5)
+                            r_eq = pm.add_run(f"    ({eq_counter})")
+                            r_eq.font.name = "Times New Roman"
+                            r_eq.font.size = Pt(11.0)
         i += 1
 
     mdoc.add_page_break()
@@ -1869,7 +1961,7 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
             skip_sfigs = False
             if b["level"] in (3, 4) and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                 tb = supp_blocks[i + 1]
-                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=ht.startswith(("Table S3", "Table S4", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")), header_text=shdr)
+                add_docx_table(sdoc, tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", wide_landscape=ht.startswith(("Table S3", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")), header_text=shdr)
                 i += 2
                 continue
             add_heading_docx(sdoc, ht, level=b["level"])
@@ -1891,17 +1983,26 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
                 add_rich_runs_docx(p, it, font_size=11.5, de_ai=True, allow_lead_in=True)
         elif b["type"] == "ol":
             for it in b["items"]:
+                segs = it.get("segments") or [{"type": "text", "text": it["text"]}]
                 p = sdoc.add_paragraph()
                 p.paragraph_format.left_indent = Inches(0.3)
-                add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=11.5, de_ai=True, allow_lead_in=True)
-                if it.get("math"):
-                    pm = sdoc.add_paragraph()
-                    pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    _add_math_runs_docx(pm, it["math"], bold=False, font_size=11.0)
-                if it.get("post_math"):
-                    pp = sdoc.add_paragraph()
-                    pp.paragraph_format.left_indent = Inches(0.3)
-                    add_rich_runs_docx(pp, it["post_math"], font_size=11.5, de_ai=True, allow_lead_in=False)
+                emitted_first = False
+                for seg in segs:
+                    if seg["type"] == "text":
+                        if not emitted_first:
+                            add_rich_runs_docx(p, f"{it['num']}. {seg['text']}", font_size=11.5, de_ai=True, allow_lead_in=True)
+                            emitted_first = True
+                        else:
+                            pp = sdoc.add_paragraph()
+                            pp.paragraph_format.left_indent = Inches(0.3)
+                            add_rich_runs_docx(pp, seg["text"], font_size=11.5, de_ai=True, allow_lead_in=False)
+                    elif seg["type"] == "math":
+                        if not emitted_first:
+                            add_rich_runs_docx(p, f"{it['num']}.", font_size=11.5, de_ai=False)
+                            emitted_first = True
+                        pm = sdoc.add_paragraph()
+                        pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                        _add_math_runs_docx(pm, seg["text"], bold=False, font_size=11.0)
         i += 1
 
     sdoc.add_page_break()

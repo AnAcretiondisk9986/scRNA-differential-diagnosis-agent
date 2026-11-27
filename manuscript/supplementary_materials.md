@@ -24,7 +24,7 @@ All LLM runs executed in an isolated Pi Agent (`v1.6.1`, Node `v24.14.1`) via `s
 
 **Exact Accounting of 42 Methods and 3,822 Scored Predictions:**
 * **24 LLM Arms (`2,184` predictions):** 6 LLM backbones (`DeepSeek V4.1 Flash`, `Claude Haiku 5.5`, `GLM 5.3 Flash`, `GPT-6.2 Sol`, `GPT-6.2 Astra`, `Claude Opus 5.5`) $\times$ 4 progressive architectures (Arm 1 Passive, Arm 2 Agentic Free, Arm 3 Agentic+Panel Soft, Arm 4 Neuro-Symbolic Guardrail) $\times$ 91 clusters.
-* **18 External & Composite Baselines (`1,638` predictions):** 4 classical methods (`CellMarker 2.0 FDR`, `PanglaoDB FDR`, `SingleR HPCA`, `SingleR Blueprint`) + 2 `mLLMCelltype` 6-model consensus rules (`Majority Vote`, `Entropy H >= 0.9`) + 12 `scDblFinder`+Passive pipelines (2 `scDblFinder` modes [Unsupervised `1c`, Cluster-Aware `1d`] $\times$ 6 LLM backbones) $\times$ 91 clusters.
+* **18 External & Composite Baselines (`1,638` predictions):** 4 classical methods (`CellMarker 2.0 FDR`, `PanglaoDB FDR`, `SingleR HPCA`, `SingleR Blueprint`) + 2 6-model static consensus rules (`Majority Vote`, `Entropy H >= 0.9`, aggregating single-turn Arm 1 passive predictions rather than multi-round `mLLMCelltype` discussion) + 12 `scDblFinder`+Passive pipelines (2 `scDblFinder` modes [Unsupervised `1c`, Cluster-Aware `1d`] $\times$ 6 LLM backbones) $\times$ 91 clusters.
 * **Grand Total:** $(24 + 18) \times 91 = 42 \times 91 = 3,822$ scored predictions.
 
 ### S3. Formal Reproducible Mathematics of Tool #5 (`scripts/19_contamination_and_coexpr.R`)
@@ -37,11 +37,11 @@ All LLM runs executed in an isolated Pi Agent (`v1.6.1`, Node `v24.14.1`) via `s
 4. **Adaptive Ambient-Robust High-Expression Cutoff:** To filter low-level ambient RNA without external soup models, compartment $c \in \{A, B\}$ defines threshold $\tau_c = \max\!\big(0.8,\; 0.5 \cdot \operatorname{median}\{S_c(i) : S_c(i) > 0\}\big)$ (defaulting to $\tau_c = 0.8$ if no cell has $S_c(i) > 0$). (An earlier inline comment in `19_contamination_and_coexpr.R` line 156 mentioned `1.0` while the executed code used `0.8`; the comment was synchronized with the executed constant `0.8` without altering any computation.) Binary indicators are $H_A(i) = \mathbb{I}[S_A(i) \ge \tau_A]$ and $H_B(i) = \mathbb{I}[S_B(i) \ge \tau_B]$.
 5. **Conditional Co-Expression Statistic & Triage Rule:** Defining $p_A = \frac{1}{n}\sum_i H_A(i)$, $p_B = \frac{1}{n}\sum_i H_B(i)$, and $p_{AB} = \frac{1}{n}\sum_i H_A(i) H_B(i)$, Tool #5 computes:
    $$\text{amb\_cond\_max}(A, B) = \max\!\left(\frac{p_{AB}}{p_A}\mathbb{I}[p_A > 0],\; \frac{p_{AB}}{p_B}\mathbb{I}[p_B > 0]\right)$$
-   Using the maximum conditional probability ensures sensitivity even for partially contaminated clusters (e.g., 30% physical doublets inside a 70% pure host cluster). Flagged clusters with $\text{amb\_cond\_max} \ge 0.40$ are classified as **Physical Heterotypic Doublets (remove)**; clusters $< 0.40$ are classified as **Under-Clustered Mixtures (re-cluster)**.
+   Using the maximum conditional probability ensures sensitivity even for partially contaminated clusters (e.g., 30% physical doublets inside a 70% pure host cluster). Flagged clusters with $\text{amb\_cond\_max} \ge 0.40$ receive the exploratory review flag **`FLAG_PHYSICAL_DOUBLET`** (warranting manual inspection and droplet-QC cross-checking, never automated deletion); clusters $< 0.40$ receive **`FLAG_UNDERCLUSTER_MIXTURE`** (warranting re-clustering review).
 
 ### S4. Leakage Audit, Hierarchical Inference, and Scoring Sensitivity
 
-To account for structural non-independence (paired `clean` and `top5_dropout` cases sharing the same 30 biological source clusters), `scripts/28_waveA_statistical_audit.py` groups the 91 cases into **61 biological cluster blocks** (30 paired valid source-cluster blocks + 22 doublet pairs + 9 noise controls), computing stratified cluster-block bootstrap 95% CIs ($B = 10,000$), blocked sign-flip permutation $p$-values ($10,000$ permutations flipping paired differences jointly per cluster block), cluster-aggregated paired Wilcoxon tests ($N_{\text{eff}} = 61$), exact Clopper-Pearson 95% CIs, and Benjamini-Hochberg FDR ($q$-values) across all 48 primary pairwise comparisons. Exact provenance hashes and strict-synonym sensitivity checks (`Strict2` / `Strict3`) appear in Tables S5–S8.
+To account for structural non-independence (paired `clean` and `top5_dropout` cases sharing the same 30 biological source clusters), `scripts/28_waveA_statistical_audit.py` groups the 91 cases into **61 biological cluster blocks** (30 paired valid source-cluster blocks + 22 doublet pairs + 9 noise controls), computing stratified cluster-block bootstrap 95% CIs ($B = 10,000$), blocked sign-flip permutation $p$-values ($10,000$ permutations flipping paired differences jointly per cluster block), cluster-aggregated paired Wilcoxon tests ($N_{\text{eff}} = 61$), exact Clopper-Pearson 95% CIs, and Benjamini-Hochberg FDR ($q$-values) across all 54 primary pairwise comparisons (`6 Guardrail models × 9 comparators`, including `SingleR (Blueprint pruned)`). Exact provenance hashes and strict-synonym sensitivity checks (`Strict2` / `Strict3`) appear in Tables S5–S8.
 
 ---
 
@@ -94,8 +94,8 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 | 0b. PanglaoDB (FDR) | 0.481 | 0.667 | 0.581 | 0.783 | 0.717 | 0.045 | 0.778 | 0.582 | 45 | 16 | 23 | 1 | 0.00 | 0.0 |
 | 0c. SingleR (HPCA pruned) | 0.556 | 0.273 | 0.387 | 0.517 | 0.517 | 0.182 | 0.111 | 0.396 | 23 | 26 | 26 | 0 | 0.00 | 0.0 |
 | 0d. SingleR (Blueprint pruned) | 0.444 | 0.394 | 0.484 | 0.567 | 0.567 | 0.227 | 0.111 | 0.440 | 22 | 36 | 25 | 2 | 0.00 | 0.0 |
-| 1a. mLLMCelltype Consensus (Majority) | 0.722 | 0.682 | 0.806 | 0.950 | 0.883 | 0.136 | 1.000 | 0.736 | 63 | 8 | 19 | 0 | 0.00 | 0.0 |
-| 1b. mLLMCelltype Consensus (Entropy) | 0.648 | 0.621 | 0.742 | 0.767 | 0.700 | 0.364 | 1.000 | 0.670 | 59 | 4 | 14 | 14 | 0.00 | 0.0 |
+| 1a. 6-Model Static Consensus (Majority) | 0.722 | 0.682 | 0.806 | 0.950 | 0.883 | 0.136 | 1.000 | 0.736 | 63 | 8 | 19 | 0 | 0.00 | 0.0 |
+| 1b. 6-Model Static Consensus (Entropy) | 0.648 | 0.621 | 0.742 | 0.767 | 0.700 | 0.364 | 1.000 | 0.670 | 59 | 4 | 14 | 14 | 0.00 | 0.0 |
 | 1. Passive [Claude Haiku 5.5] | 0.685 | 0.667 | 0.806 | 0.950 | 0.867 | 0.136 | 0.889 | 0.720 | 62 | 7 | 20 | 0 | 0.00 | 5.4 |
 | 1. Passive [DeepSeek V4.1 Flash] | 0.741 | 0.576 | 0.774 | 0.917 | 0.850 | 0.182 | 0.667 | 0.692 | 60 | 6 | 21 | 0 | 0.00 | 10.6 |
 | 1. Passive [GLM 5.3 Flash] | 0.722 | 0.636 | 0.710 | 0.967 | 0.817 | 0.091 | 0.778 | 0.687 | 62 | 1 | 22 | 0 | 0.00 | 5.4 |
@@ -135,17 +135,71 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 
 ---
 
-### Table S4. Hierarchical Cluster-Blocked Pairwise Inference ($N_{\text{eff}} = 61$ Biological Cluster Blocks, 10,000 Permutations & BH-FDR across 48 Primary Comparisons)
+### Table S4. Hierarchical Cluster-Blocked Pairwise Inference ($N_{\text{eff}} = 61$ Biological Cluster Blocks, 10,000 Permutations & BH-FDR across 54 Primary Comparisons)
 
-| Guardrail Backbone | vs. SingleR (HPCA) | vs. CellMarker 2.0 | vs. PanglaoDB | vs. 6-Model Consensus (`1a`) | vs. Own Passive (`1`) | vs. Own `scDblFinder(C)+Passive` (`1d`) | vs. Own Agentic Free (`2`) | vs. Own Agentic+Panel (`3`) |
-|---|---|---|---|---|---|---|---|---|
-| **DeepSeek V4.1 Flash** (`0.951`) | $+0.555$ [`0.462–0.643`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.2\times10^{-9}$) | $+0.418$ [`0.313–0.522`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 3.2\times10^{-7}$) | $+0.368$ [`0.275–0.462`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 9.7\times10^{-7}$) | $+0.214$ [`0.159–0.269`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 2.2\times10^{-5}$) | $+0.258$ [`0.187–0.335`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.3\times10^{-6}$) | $+0.104$ [`0.028–0.181`]; $q_{\text{perm}} = 0.0211$ ($q_{\text{W61}} = 0.0074$) | $+0.148$ [`0.077–0.214`]; $q_{\text{perm}} = 0.0040$ ($q_{\text{W61}} = 7.4\times10^{-4}$) | $+0.143$ [`0.088–0.192`]; $q_{\text{perm}} = 0.0012$ ($q_{\text{W61}} = 4.9\times10^{-4}$) |
-| **Claude Haiku 5.5** (`0.956`) | $+0.560$ [`0.473–0.648`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.2\times10^{-9}$) | $+0.423$ [`0.330–0.522`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.4\times10^{-7}$) | $+0.374$ [`0.291–0.462`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 4.4\times10^{-7}$) | $+0.220$ [`0.170–0.269`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 2.0\times10^{-5}$) | $+0.236$ [`0.192–0.280`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.2\times10^{-5}$) | $+0.082$ [`0.033–0.137`]; $q_{\text{perm}} = 0.0087$ ($q_{\text{W61}} = 0.0094$) | $+0.159$ [`0.110–0.209`]; $q_{\text{perm}} = 6.4\times10^{-4}$ ($q_{\text{W61}} = 2.2\times10^{-4}$) | $+0.088$ [`0.033–0.143`]; $q_{\text{perm}} = 0.0213$ ($q_{\text{W61}} = 0.0060$) |
-| **GLM 5.3 Flash** (`0.962`) | $+0.566$ [`0.478–0.654`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.2\times10^{-9}$) | $+0.429$ [`0.330–0.528`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 3.2\times10^{-7}$) | $+0.379$ [`0.286–0.473`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 9.6\times10^{-7}$) | $+0.225$ [`0.170–0.280`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 2.0\times10^{-5}$) | $+0.275$ [`0.209–0.346`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 3.5\times10^{-6}$) | $+0.121$ [`0.050–0.198`]; $q_{\text{perm}} = 0.0064$ ($q_{\text{W61}} = 0.0032$) | $+0.143$ [`0.071–0.209`]; $q_{\text{perm}} = 0.0039$ ($q_{\text{W61}} = 8.1\times10^{-4}$) | $+0.022$ [`-0.022–0.071`]; $q_{\text{perm}} = 0.593$ ($q_{\text{W61}} = 0.421$) |
-| **GPT-6.2 Sol** (`0.962`) | $+0.566$ [`0.478–0.654`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.2\times10^{-9}$) | $+0.429$ [`0.330–0.528`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.4\times10^{-7}$) | $+0.379$ [`0.297–0.467`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 4.3\times10^{-7}$) | $+0.225$ [`0.170–0.280`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.9\times10^{-5}$) | $+0.225$ [`0.170–0.280`]; $q_{\text{perm}} = 3.3\times10^{-4}$ ($q_{\text{W61}} = 1.9\times10^{-5}$) | $+0.071$ [`0.011–0.132`]; $q_{\text{perm}} = 0.0460$ ($q_{\text{W61}} = 0.0223$) | $+0.006$ [`-0.033–0.044`]; $q_{\text{perm}} = 1.000$ ($q_{\text{W61}} = 0.750$) | $+0.006$ [`-0.011–0.022`]; $q_{\text{perm}} = 1.000$ ($q_{\text{W61}} = 0.576$) |
-| **GPT-6.2 Astra** (`0.967`) | $+0.571$ [`0.484–0.659`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 7.2\times10^{-9}$) | $+0.434$ [`0.335–0.533`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.4\times10^{-7}$) | $+0.385$ [`0.297–0.473`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 4.1\times10^{-7}$) | $+0.231$ [`0.176–0.286`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.8\times10^{-5}$) | $+0.214$ [`0.154–0.275`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 2.4\times10^{-5}$) | $+0.071$ [`0.006–0.137`]; $q_{\text{perm}} = 0.0780$ ($q_{\text{W61}} = 0.0241$) | $+0.006$ [`-0.033–0.044`]; $q_{\text{perm}} = 1.000$ ($q_{\text{W61}} = 0.518$) | $-0.011$ [`-0.033–0.000`]; $q_{\text{perm}} = 1.000$ ($q_{\text{W61}} = 0.346$) |
-| **Claude Opus 5.5** (`0.912`) | $+0.516$ [`0.429–0.604`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 8.5\times10^{-9}$) | $+0.379$ [`0.286–0.473`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 4.5\times10^{-7}$) | $+0.330$ [`0.247–0.412`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.7\times10^{-6}$) | $+0.176$ [`0.121–0.225`]; $q_{\text{perm}} = 0.0021$ ($q_{\text{W61}} = 7.7\times10^{-5}$) | $+0.242$ [`0.176–0.308`]; $q_{\text{perm}} = 1.7\times10^{-4}$ ($q_{\text{W61}} = 1.3\times10^{-5}$) | $+0.088$ [`0.017–0.165`]; $q_{\text{perm}} = 0.0473$ ($q_{\text{W61}} = 0.0184$) | $+0.082$ [`0.006–0.159`]; $q_{\text{perm}} = 0.156$ ($q_{\text{W61}} = 0.0060$) | $+0.028$ [`-0.039–0.093`]; $q_{\text{perm}} = 0.646$ ($q_{\text{W61}} = 0.131$) |
+#### Part A: Guardrail vs. Four Classical Baselines and 6-Model Static Consensus (30 Comparisons)
 
+| Guardrail Backbone | Comparator | $\Delta$ | 95% Block CI | $q_{\text{perm}}$ | $q_{\text{W61}}$ |
+|---|---|---:|---:|---:|---:|
+| **DeepSeek V4.1 Flash** (`0.951`) | SingleR (HPCA) | $+0.555$ | [`0.462–0.643`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-9}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | SingleR (Blueprint) | $+0.511$ | [`0.417–0.610`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | CellMarker 2.0 | $+0.418$ | [`0.313–0.522`] | $1.5\times 10^{-4}$ | $2.3\times 10^{-7}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | PanglaoDB | $+0.368$ | [`0.275–0.462`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-7}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | 6-Model Static Consensus (Maj.) | $+0.214$ | [`0.159–0.269`] | $1.5\times 10^{-4}$ | $2.0\times 10^{-5}$ |
+| **Claude Haiku 5.5** (`0.956`) | SingleR (HPCA) | $+0.560$ | [`0.472–0.648`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-9}$ |
+| **Claude Haiku 5.5** (`0.956`) | SingleR (Blueprint) | $+0.516$ | [`0.429–0.604`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **Claude Haiku 5.5** (`0.956`) | CellMarker 2.0 | $+0.423$ | [`0.330–0.522`] | $1.5\times 10^{-4}$ | $9.6\times 10^{-8}$ |
+| **Claude Haiku 5.5** (`0.956`) | PanglaoDB | $+0.374$ | [`0.291–0.462`] | $1.5\times 10^{-4}$ | $3.4\times 10^{-7}$ |
+| **Claude Haiku 5.5** (`0.956`) | 6-Model Static Consensus (Maj.) | $+0.220$ | [`0.170–0.269`] | $1.5\times 10^{-4}$ | $1.9\times 10^{-5}$ |
+| **GLM 5.3 Flash** (`0.962`) | SingleR (HPCA) | $+0.566$ | [`0.472–0.654`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-9}$ |
+| **GLM 5.3 Flash** (`0.962`) | SingleR (Blueprint) | $+0.522$ | [`0.423–0.615`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **GLM 5.3 Flash** (`0.962`) | CellMarker 2.0 | $+0.429$ | [`0.324–0.533`] | $1.5\times 10^{-4}$ | $2.3\times 10^{-7}$ |
+| **GLM 5.3 Flash** (`0.962`) | PanglaoDB | $+0.379$ | [`0.286–0.472`] | $1.5\times 10^{-4}$ | $7.9\times 10^{-7}$ |
+| **GLM 5.3 Flash** (`0.962`) | 6-Model Static Consensus (Maj.) | $+0.225$ | [`0.170–0.275`] | $1.5\times 10^{-4}$ | $1.9\times 10^{-5}$ |
+| **GPT-6.2 Sol** (`0.962`) | SingleR (HPCA) | $+0.566$ | [`0.478–0.654`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-9}$ |
+| **GPT-6.2 Sol** (`0.962`) | SingleR (Blueprint) | $+0.522$ | [`0.434–0.610`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **GPT-6.2 Sol** (`0.962`) | CellMarker 2.0 | $+0.429$ | [`0.335–0.527`] | $1.5\times 10^{-4}$ | $9.6\times 10^{-8}$ |
+| **GPT-6.2 Sol** (`0.962`) | PanglaoDB | $+0.379$ | [`0.297–0.467`] | $1.5\times 10^{-4}$ | $3.3\times 10^{-7}$ |
+| **GPT-6.2 Sol** (`0.962`) | 6-Model Static Consensus (Maj.) | $+0.225$ | [`0.170–0.280`] | $1.5\times 10^{-4}$ | $1.7\times 10^{-5}$ |
+| **GPT-6.2 Astra** (`0.967`) | SingleR (HPCA) | $+0.571$ | [`0.483–0.659`] | $1.5\times 10^{-4}$ | $8.1\times 10^{-9}$ |
+| **GPT-6.2 Astra** (`0.967`) | SingleR (Blueprint) | $+0.527$ | [`0.440–0.615`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **GPT-6.2 Astra** (`0.967`) | CellMarker 2.0 | $+0.434$ | [`0.341–0.533`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-8}$ |
+| **GPT-6.2 Astra** (`0.967`) | PanglaoDB | $+0.385$ | [`0.297–0.472`] | $1.5\times 10^{-4}$ | $3.1\times 10^{-7}$ |
+| **GPT-6.2 Astra** (`0.967`) | 6-Model Static Consensus (Maj.) | $+0.231$ | [`0.176–0.286`] | $1.5\times 10^{-4}$ | $1.6\times 10^{-5}$ |
+| **Claude Opus 5.5** (`0.912`) | SingleR (HPCA) | $+0.516$ | [`0.429–0.604`] | $1.5\times 10^{-4}$ | $9.3\times 10^{-9}$ |
+| **Claude Opus 5.5** (`0.912`) | SingleR (Blueprint) | $+0.472$ | [`0.374–0.571`] | $1.5\times 10^{-4}$ | $2.2\times 10^{-8}$ |
+| **Claude Opus 5.5** (`0.912`) | CellMarker 2.0 | $+0.379$ | [`0.286–0.472`] | $1.5\times 10^{-4}$ | $3.6\times 10^{-7}$ |
+| **Claude Opus 5.5** (`0.912`) | PanglaoDB | $+0.330$ | [`0.247–0.412`] | $1.5\times 10^{-4}$ | $1.4\times 10^{-6}$ |
+| **Claude Opus 5.5** (`0.912`) | 6-Model Static Consensus (Maj.) | $+0.176$ | [`0.121–0.231`] | 0.0024 | $7.2\times 10^{-5}$ |
+
+#### Part B: Guardrail vs. Own Progressive Ablation Arms (24 Comparisons)
+
+| Guardrail Backbone | Comparator | $\Delta$ | 95% Block CI | $q_{\text{perm}}$ | $q_{\text{W61}}$ |
+|---|---|---:|---:|---:|---:|
+| **DeepSeek V4.1 Flash** (`0.951`) | Own Passive (Arm 1) | $+0.258$ | [`0.187–0.335`] | $1.5\times 10^{-4}$ | $6.4\times 10^{-6}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | Own scDblFinder(C)+Passive (1d) | $+0.104$ | [`0.033–0.181`] | 0.0244 | 0.0072 |
+| **DeepSeek V4.1 Flash** (`0.951`) | Own Agentic Free (Arm 2) | $+0.148$ | [`0.077–0.214`] | 0.0040 | $7.1\times 10^{-4}$ |
+| **DeepSeek V4.1 Flash** (`0.951`) | Own Agentic+Panel (Arm 3) | $+0.143$ | [`0.088–0.198`] | 0.0019 | $4.6\times 10^{-4}$ |
+| **Claude Haiku 5.5** (`0.956`) | Own Passive (Arm 1) | $+0.236$ | [`0.192–0.280`] | $1.5\times 10^{-4}$ | $1.1\times 10^{-5}$ |
+| **Claude Haiku 5.5** (`0.956`) | Own scDblFinder(C)+Passive (1d) | $+0.082$ | [`0.033–0.137`] | 0.0098 | 0.0092 |
+| **Claude Haiku 5.5** (`0.956`) | Own Agentic Free (Arm 2) | $+0.159$ | [`0.110–0.209`] | $4.5\times 10^{-4}$ | $2.1\times 10^{-4}$ |
+| **Claude Haiku 5.5** (`0.956`) | Own Agentic+Panel (Arm 3) | $+0.088$ | [`0.033–0.143`] | 0.0231 | 0.0058 |
+| **GLM 5.3 Flash** (`0.962`) | Own Passive (Arm 1) | $+0.275$ | [`0.209–0.346`] | $1.5\times 10^{-4}$ | $3.0\times 10^{-6}$ |
+| **GLM 5.3 Flash** (`0.962`) | Own scDblFinder(C)+Passive (1d) | $+0.121$ | [`0.050–0.203`] | 0.0074 | 0.0031 |
+| **GLM 5.3 Flash** (`0.962`) | Own Agentic Free (Arm 2) | $+0.143$ | [`0.071–0.214`] | 0.0026 | $7.7\times 10^{-4}$ |
+| **GLM 5.3 Flash** (`0.962`) | Own Agentic+Panel (Arm 3) | $+0.022$ | [`-0.022–0.071`] | 0.585 | 0.418 |
+| **GPT-6.2 Sol** (`0.962`) | Own Passive (Arm 1) | $+0.225$ | [`0.170–0.280`] | $1.5\times 10^{-4}$ | $1.7\times 10^{-5}$ |
+| **GPT-6.2 Sol** (`0.962`) | Own scDblFinder(C)+Passive (1d) | $+0.071$ | [`0.017–0.132`] | 0.0465 | 0.0219 |
+| **GPT-6.2 Sol** (`0.962`) | Own Agentic Free (Arm 2) | $+0.005$ | [`-0.033–0.044`] | 1.000 | 0.750 |
+| **GPT-6.2 Sol** (`0.962`) | Own Agentic+Panel (Arm 3) | $+0.005$ | [`-0.011–0.022`] | 1.000 | 0.574 |
+| **GPT-6.2 Astra** (`0.967`) | Own Passive (Arm 1) | $+0.214$ | [`0.154–0.275`] | $1.5\times 10^{-4}$ | $2.3\times 10^{-5}$ |
+| **GPT-6.2 Astra** (`0.967`) | Own scDblFinder(C)+Passive (1d) | $+0.071$ | [`0.011–0.137`] | 0.0720 | 0.0237 |
+| **GPT-6.2 Astra** (`0.967`) | Own Agentic Free (Arm 2) | $+0.005$ | [`-0.033–0.050`] | 1.000 | 0.515 |
+| **GPT-6.2 Astra** (`0.967`) | Own Agentic+Panel (Arm 3) | $-0.011$ | [`-0.033–0.000`] | 1.000 | 0.343 |
+| **Claude Opus 5.5** (`0.912`) | Own Passive (Arm 1) | $+0.242$ | [`0.176–0.308`] | $1.5\times 10^{-4}$ | $1.2\times 10^{-5}$ |
+| **Claude Opus 5.5** (`0.912`) | Own scDblFinder(C)+Passive (1d) | $+0.088$ | [`0.017–0.159`] | 0.0465 | 0.0180 |
+| **Claude Opus 5.5** (`0.912`) | Own Agentic Free (Arm 2) | $+0.082$ | [`0.005–0.159`] | 0.154 | 0.0058 |
+| **Claude Opus 5.5** (`0.912`) | Own Agentic+Panel (Arm 3) | $+0.028$ | [`-0.038–0.093`] | 0.632 | 0.129 |
 ---
 
 ### Table S5. Transparent Log of Syntactic Regex Fixes (17/3,822 Rows), Internal Rubric Fidelity Audit (N = 200), and Strict-Synonym Sensitivity
@@ -169,7 +223,7 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 
 * **Scope Clarification:** Evaluates automated regex fidelity against an explicit biological adjudication lookup table (`scripts/26_audit_rubric_kappa.py`); does not replace independent dual-human inter-rater validation (Section 4.3).
 * **Original Rubric Concordance:** Exact Agreement `198 / 200 (99.00%)`; Unweighted $\kappa = 0.9711$ (95% CI: `0.9225–1.0000`); Linear-Weighted $\kappa = 0.9819$; Quadratic-Weighted $\kappa = 0.9896$ (95% CI: `0.9712–1.0000`). Confusion diagonal `{0.0: 26, 0.5: 14, 1.0: 158}`; 2 off-diagonal rows (`Auto = 1.0`, `Strict = 0.5`): (1) `AUD_086` (`MT_086`, Liver `clean`, `"FCN1+ classical monocyte"` for `Inflammatory hepatic macrophage`), and (2) `AUD_119` (`MT_079`, Liver `top5_dropout`, bare `"T cell"` for `Alpha-beta T cell`).
-* **Tightened `Strict2` Rubric Concordance (Part C):** Removing both overly broad Liver synonym rules yields **200 / 200 (100.00%)** fidelity agreement (`unweighted kappa = 1.0000`), shifting only **31 / 3,822 (0.81%)** rows corpus-wide: `mLLMCelltype (Maj.)` `0.736 -> 0.720`, `PanglaoDB` `0.582 -> 0.571`, `SingleR (HPCA)` `0.396 -> 0.385`, `Arm 4 Guardrail [DeepSeek / GLM / Sol / Astra / Opus]` **all 0.0000 change**, and `Arm 4 Guardrail [Claude Haiku 5.5]` `0.956 -> 0.951` (Liver `1.000 -> 0.984`). Under even stricter **`Strict3`** (65/3,822 rows shifted, additionally demoting bare `"B cell"` on Liver `Mature B cell`), all blocked-permutation FDR conclusions remain invariant (`benchmark_v2/waveA_audit/strict_rubric_sensitivity.csv`).
+* **Tightened `Strict2` Rubric Concordance (Part C):** Removing both overly broad Liver synonym rules yields **200 / 200 (100.00%)** fidelity agreement (`unweighted kappa = 1.0000`), shifting only **31 / 3,822 (0.81%)** rows corpus-wide: `6-Model Static Consensus (Maj.)` `0.736 -> 0.720`, `PanglaoDB` `0.582 -> 0.571`, `SingleR (HPCA)` `0.396 -> 0.385`, `Arm 4 Guardrail [DeepSeek / GLM / Sol / Astra / Opus]` **all 0.0000 change**, and `Arm 4 Guardrail [Claude Haiku 5.5]` `0.956 -> 0.951` (Liver `1.000 -> 0.984`). Under even stricter **`Strict3`** (65/3,822 rows shifted, additionally demoting bare `"B cell"` on Liver `Mature B cell`), all blocked-permutation FDR conclusions remain invariant (`benchmark_v2/waveA_audit/strict_rubric_sensitivity.csv`).
 
 ---
 
@@ -188,7 +242,7 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 
 ---
 
-### Table S7. Independent 10-Donor Generalization & Real Low-Resolution Louvain Under-Clustering Validation (`scripts/29_donor_and_real_underclustering.R`)
+### Table S7. Donor-Stratified Validation (10 Donors) & Real Low-Resolution Louvain Under-Clustering Validation (`scripts/29_donor_and_real_underclustering.R`)
 
 | Organ | Donor ID | Labeled Cells | Valid Spec (Clean $\ge 15$ cells) | Within-Donor Doublet Recall | Within-Donor Noise Recall | Overall Donor Acc | Donor Tool #5 (Dbl Sens / Mix Spec) |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -204,7 +258,7 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 | Liver | `P5TLH` | 1,194 | 66.7% (6/9) | **100.0% (7/7)** | 100.0% (1/1) | 82.4% (14/17) | 7/7 / 5/6 |
 | **10-Donor Pooled** | **Donor-Bootstrap 95% CI** | **18,202** | **75.3% (58/77; 67.1–84.4%)** | **98.2% (53/54; 94.3–100.0%)** | **100.0% (10/10)** | **85.8% (121/141; 81.4–90.8%)** | **53/53 (100%) / 21/24 (87.5%)** |
 
-*Real Low-Resolution Louvain Under-Clustering Validation (`res = 0.005–0.30`, 8 genuine heterotypic mixtures, 4 flagged by Stage 1): (1) Pancreas `res=0.005` Cl.2 (`52.1% Ductal + 46.1% Acinar`, $n=2,062$): `amb_cond_max = 0.2375`, $\rho = -0.7617$ (`UNDER_CLUSTERED_MIXTURE`, correct); (2) Pancreas `res=0.005` Cl.3 (`63.4% Stellate + 35.2% Endothelial`, $n=716$): `amb_cond_max = 0.0982`, $\rho = -0.7315$ (`UNDER_CLUSTERED_MIXTURE`, correct); (3) Liver `res=0.010` Cl.1 (`59.9% Kupffer + 31.8% LSEC`, $n=1,851$): `amb_cond_max = 0.2652`, $\rho = -0.1899$ (`UNDER_CLUSTERED_MIXTURE`, correct); (4) Pancreas `res=0.020` Cl.2 (`81.5% Acinar + 15.4% Ductal`, $n=1,161$): `amb_cond_max = 0.7714`, $\rho = -0.3538$ (misclassified `PHYSICAL_DOUBLET` due to real acinar enzyme ambient RNA). Pooled real-Louvain specificity = **3/4 (75.0%)**; **AUROC = 0.9523** vs. 144 flagged physical doublets.*
+*Note: Donor-stratified validation partitions the same 3 cohorts into their 10 individual donors without cross-donor pooling. Solid-organ single-donor valid specificity is **72.5% (50/69)** (`Pancreas` 22/33 [66.7%] + `Liver` 28/36 [77.8%]); pooling all 10 donors with `Blood PBMC` (8/8) yields **75.3% (58/77)**. Real Low-Resolution Louvain Under-Clustering Validation (`res = 0.005–0.30`, 8 genuine heterotypic mixtures, 4 flagged by Stage 1; exploratory Tool #5 manual-review flags): (1) Pancreas `res=0.005` Cl.2 (`52.1% Ductal + 46.1% Acinar`, $n=2,062$): `amb_cond_max = 0.2375`, $\rho = -0.7617$ (`FLAG_UNDERCLUSTER_MIXTURE`); (2) Pancreas `res=0.005` Cl.3 (`63.4% Stellate + 35.2% Endothelial`, $n=716$): `amb_cond_max = 0.0982`, $\rho = -0.7315$ (`FLAG_UNDERCLUSTER_MIXTURE`); (3) Liver `res=0.010` Cl.1 (`59.9% Kupffer + 31.8% LSEC`, $n=1,851$): `amb_cond_max = 0.2652`, $\rho = -0.1899$ (`FLAG_UNDERCLUSTER_MIXTURE`); (4) Pancreas `res=0.020` Cl.2 (`81.5% Acinar + 15.4% Ductal`, $n=1,161$): `amb_cond_max = 0.7714`, $\rho = -0.3538$ (`FLAG_PHYSICAL_DOUBLET`, false-doublet review flag driven by real acinar enzyme ambient RNA). Pooled real-Louvain specificity = **3/4 (75.0%)**; **AUROC = 0.9523** vs. 144 flagged synthetic physical doublets.*
 
 ---
 
@@ -215,8 +269,8 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 | 0a. CellMarker 2.0 (FDR) | 56.7% (43.2–69.4%) | 85.0% (73.4–92.9%) | 0.0% (0.0–6.0%) | 4.5% (0.1–22.8%) | 55.6% (21.2–86.3%) | 0.528 |
 | 0b. PanglaoDB (FDR) | 61.7% (48.2–73.9%) | 88.3% (77.4–95.2%) | 1.7% (0.0–8.9%) | 4.5% (0.1–22.8%) | 77.8% (40.0–97.2%) | 0.571 |
 | 0c. SingleR (HPCA pruned) | 30.0% (18.8–43.2%) | 73.3% (60.3–83.9%) | 0.0% (0.0–6.0%) | 18.2% (5.2–40.3%) | 11.1% (0.3–48.2%) | 0.385 |
-| 1a. mLLMCelltype Consensus (Maj.) | 85.0% (73.4–92.9%) | 98.3% (91.1–100.0%) | 0.0% (0.0–6.0%) | 13.6% (2.9–34.9%) | 100.0% (66.4–100.0%) | 0.720 |
-| 1b. mLLMCelltype Consensus (Ent.) | 70.0% (56.8–81.2%) | 76.7% (64.0–86.6%) | 23.3% (13.4–36.0%) | 36.4% (17.2–59.3%) | 100.0% (66.4–100.0%) | 0.665 |
+| 1a. 6-Model Static Consensus (Maj.) | 85.0% (73.4–92.9%) | 98.3% (91.1–100.0%) | 0.0% (0.0–6.0%) | 13.6% (2.9–34.9%) | 100.0% (66.4–100.0%) | 0.720 |
+| 1b. 6-Model Static Consensus (Ent.) | 70.0% (56.8–81.2%) | 76.7% (64.0–86.6%) | 23.3% (13.4–36.0%) | 36.4% (17.2–59.3%) | 100.0% (66.4–100.0%) | 0.665 |
 | **4. Guardrail [DeepSeek V4.1 Flash]** | **90.0% (79.5–96.2%)** | **95.0% (86.1–99.0%)** | **3.3% (0.4–11.5%)** | **100.0% (84.6–100.0%)** | **100.0% (66.4–100.0%)** | **0.951** |
 | **4. Guardrail [Claude Haiku 5.5]** | **90.0% (79.5–96.2%)** | **96.7% (88.5–99.6%)** | **3.3% (0.4–11.5%)** | **100.0% (84.6–100.0%)** | **100.0% (66.4–100.0%)** | **0.951** |
 | **4. Guardrail [GLM 5.3 Flash]** | **93.3% (83.8–98.2%)** | **95.0% (86.1–99.0%)** | **3.3% (0.4–11.5%)** | **100.0% (84.6–100.0%)** | **100.0% (66.4–100.0%)** | **0.962** |
@@ -247,22 +301,26 @@ To account for structural non-independence (paired `clean` and `top5_dropout` ca
 
 ---
 
-### Table S10. Zero-Retuning External Validation on Orthogonal Wet-Lab Experimental Doublet Cohorts (`GSE96583` Demuxlet & `GSE108313` Cell Hashing; `scripts/31a`–`31c`)
+### Table S10. Zero-Retuning External Cluster-Gating Validation (`Eval B` Diagnostic Grouped Sub-Analyses, Cohort-Stratified `Eval A`, & Symmetric Exploratory Tool #5 Audit; `scripts/31a`–`33`)
 
-| Cohort (Cells; Wet-Lab Doublets) | Method / Cutoff | Cell AUROC [DeLong 95% CI] | Real Singlet Spec | Real Het-Doublet Pair Recall | Unsup `res=0.80` Dbl ($\ge 50\%$) | HTO-Neg / MT Art. | Mixed Louvain Dbl Clouds |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **`GSE96583` Demuxlet** (14,619; 1,598 [11.5%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.929 [0.921–0.938] / 0.921 | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 (100%) |
-| `GSE96583` Demuxlet | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.864 [0.854–0.875] | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 / 3/4 |
-| `GSE96583` Demuxlet | `scds-hybrid` (estNdbl, 0.50) | 0.906 [0.897–0.915] | 8/8 (100%) | 5/5 (100%) | 1/1 (100%) | N/A | 4/4 (100%) |
-| `GSE96583` Demuxlet | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | 7/8 (87.5%*) | **5/5 (100%)** | **1/1 (100%)** | N/A | 1/4 (25.0%) |
-| **`GSE108313` Cell Hashing** (14,195; 2,411 [19.6%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.805 [0.794–0.815] / 0.802 | 5/5 (100%) | 3/6 (50.0%) | 0/2 (0.0%) | 0/2 (0.0%) | 1/1 (100%) |
-| `GSE108313` Cell Hashing | `scDblFinder` (Clust, 0.30) | 0.802 [0.792–0.812] | 5/5 (100%) | 4/6 (66.7%) | 2/2 (100%) | 0/2 (0.0%) | 1/1 (100%) |
-| `GSE108313` Cell Hashing | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.778 [0.767–0.789] | 5/5 (100%) | 0/6 / 2/6 | 0/2 / 1/2 | 0/2 (0.0%) | 0/1 (0.0%) |
-| `GSE108313` Cell Hashing | `scds-hybrid` (estNdbl, 0.50) | 0.790 [0.779–0.800] | 5/5 (100%) | 1/6 (16.7%) | 0/2 (0.0%) | 0/2 (0.0%) | 1/1 (100%) |
-| `GSE108313` Cell Hashing | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | **5/5 (100%)** | **5/6 (83.3%)** | **2/2 (100%)** | **2/2 (100%)** | 0/1 (0.0%) |
+| Cohort (Cells; Wet-Lab Doublets) | Method / Cutoff | Cell AUROC [DeLong 95% CI] | Eval B Singlet Spec | Eval B Het-Pair Recall | Eval B Mixed Louvain Clouds | Eval A `res=0.80` Pure Sng | Eval A `res=0.80` Dbl $\ge 50\%$ / 25–50% | Eval A HTO-Neg / MT |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`GSE96583` Demuxlet** (14,619; 1,598 [11.5%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.929 [0.921–0.938] / 0.921 | 8/8 (100%) | 5/5 (100%) | 4/4 (100%) | 10/10 (100%) | 1/1 / 0/1 | N/A |
+| `GSE96583` Demuxlet | `scDblFinder` (Clust, 0.30) | 0.921 [0.913–0.930] | 8/8 (100%) | 5/5 (100%) | 4/4 (100%) | 9/10 (90.0%) | 1/1 / 0/1 | N/A |
+| `GSE96583` Demuxlet | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.864 [0.854–0.875] | 8/8 (100%) | 5/5 (100%) | 4/4 / 3/4 | 10/10 (100%) | 1/1 / 0/1 | N/A |
+| `GSE96583` Demuxlet | `scds-hybrid` (estNdbl, 0.50) | 0.906 [0.897–0.915] | 8/8 (100%) | 5/5 (100%) | 4/4 (100%) | 10/10 (100%) | 1/1 / 0/1 | N/A |
+| `GSE96583` Demuxlet | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | 7/8 (87.5%*) | **5/5 (100%)** | 1/4 (25.0%) | 7/10 (70.0%$^{\dagger}$) | **1/1** / 0/1 | N/A |
+| **`GSE108313` Cell Hashing** (14,195; 2,411 [19.6%]) | `scDblFinder` (Unsup / Clust, 0.50) | 0.805 [0.794–0.815] / 0.802 | 5/5 (100%) | 3/6 (50.0%) | 1/1 (100%) | 1/1 (100%) | 0/2 / 0/3 | 0/2 (0.0%) |
+| `GSE108313` Cell Hashing | `scDblFinder` (Clust, 0.30) | 0.802 [0.792–0.812] | 5/5 (100%) | 4/6 (66.7%) | 1/1 (100%) | 1/1 (100%) | 2/2 / 0/3 | 0/2 (0.0%) |
+| `GSE108313` Cell Hashing | `Scrublet` (Auto-thr / Rate-q06, 0.50) | 0.778 [0.767–0.789] | 5/5 (100%) | 0/6 / 2/6 | 0/1 (0.0%) | 1/1 (100%) | 0/2 / 0/3 (q06: 1/2) | 0/2 (0.0%) |
+| `GSE108313` Cell Hashing | `scds-hybrid` (estNdbl, 0.50) | 0.790 [0.779–0.800] | 5/5 (100%) | 1/6 (16.7%) | 1/1 (100%) | 1/1 (100%) | 0/2 / 0/3 | 0/2 (0.0%) |
+| `GSE108313` Cell Hashing | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | **5/5 (100%)** | **5/6 (83.3%)** | 0/1 (0.0%) | **1/1 (100%)** | **2/2** / 0/3 | **2/2 (100%)** |
+| **Pooled (`GSE96583` + `GSE108313`)** | `scDblFinder` (Clust, 0.50 / 0.30) | — | 13/13 (100%) | 8/11 (72.7%) / 9/11 | **5/5 (100%)** | 11/11 / 10/11 | 1/3 / 0/4 (0.30: 3/3) | 0/2 (0.0%) |
+| **Pooled (`GSE96583` + `GSE108313`)** | `Scrublet` (Auto / q06 / qemp) | — | 13/13 / 13/13 / 12/13 | 5/11 / 7/11 / 11/11 | 4/5 / 3/5 / 5/5 | 11/11 (100%) | 1/3 / 2/3 / 3/3 (0/4; qemp 1/4) | 0/2 (qemp 1/2) |
+| **Pooled (`GSE96583` + `GSE108313`)** | `scds-hybrid` (estNdbl / qemp) | — | 13/13 / 12/13 | 6/11 (54.5%) / 9/11 | **5/5 (100%)** | 11/11 (100%) | 1/3 / 3/3 (0/4; qemp 1/4) | 0/2 (0.0%) |
+| **Pooled (`GSE96583` + `GSE108313`)** | **Guardrail v2.2 (Frozen)** | Symbolic (Cluster) | 12/13 (92.3%) | **10/11 (90.9%)** | 1/5 (20.0%) | 8/11 (72.7%) | **3/3 (100%)** / 0/4 (0.0%) | **2/2 (100%)** |
 
-*\*Single `GSE96583` real-singlet false positive = mature `Dendritic cells` ($n=203$) co-expressing `IL7R`/`CCR7` + `LYZ`/`CD83`/`FCER1A`. 100% Real-Data Tool #5 Summary (`real_tool5_comprehensive_summary.json`): All 14 Stage-1 flagged real experimental doublet clusters vs. 24 real algorithmic coarse singlet mixtures (Louvain `res=0.001–0.15` & PCA $k$-means `k=2–4`) achieved **14/14 (100.0% [76.8%–100.0%])** doublet sensitivity (median `amb_cond_max = 0.8416`), **11/24 (45.8% [25.6%–67.2%])** specificity at frozen `0.40` (median `0.5000`; `T+Myeloid`/`Myeloid+NK` = `0.018–0.079`; `T+B` = `0.72–0.78` via naive B-cell `CCR7`/`SELL` expression), and threshold-free **AUROC = 0.9048 [95% DeLong CI 0.7904–1.0000]** (`GSE96583` alone: AUROC `1.0000`; `GSE108313` alone: AUROC `0.8947 [0.7530–1.0000]`). Raw GEO file SHA-256 prefixes: `GSM2560248_2.1.mtx.gz` (`32ADD28A0B33`), `GSM2560248_barcodes.tsv.gz` (`D58D8D55CBE4`), `GSE96583_batch2.genes.tsv.gz` (`93AA4E9B530E`), `GSE96583_batch2.total.tsne.df.tsv.gz` (`1D57E72E92CA`), `GSM2895282_Hashtag-RNA.umi.txt.gz` (`98A2BE289CE7`), `GSM2895283_Hashtag-HTO-count.csv.gz` (`68AB6CD85396`).*
-
+*\*Single `GSE96583` `Eval B` real-singlet false alert = mature `Dendritic cells` ($n=203$) co-expressing `IL7R`/`CCR7` + `LYZ`/`CD83`/`FCER1A`. {\dagger} `GSE96583` `Eval A` `res=0.80` pure-singlet false alerts = `C8` (`no_lineage_alert`, $n=616$), `C10` (`B+Myeloid`, $n=282$), and `C11` (`T+Myeloid`, $n=265$). Strictly Symmetric Zero-Label-Peeking Exploratory Tool #5 Audit (`scripts/33_v23_real_res08_and_tool5_audit.R`, `real_tool5_v23_symmetric_summary.json`; for manual review only, never automated deletion): (1) **Stage-1 gate coverage**: `doublet_conflict_alert` triggered on `13/14` real doublet clusters (`10/11` heterotypic pairs + `3/3` `res=0.80` $\ge 50\%$ clusters; plus `1/5` mixed Louvain clouds) vs. only `1/10` Jaccard-deduplicated (`1/24` total) real coarse singlet mixtures (`GSE96583` `louv_res0.150_C7`, `T+Platelet`), while `4/10` (`10/24`) triggered `no_lineage_alert` and `5/10` (`13/24`) passed as single-lineage; (2) **End-to-end Stage-1-flagged triage**: `13/13` (`95% CI 75.3%–100.0%`; `14/14` incl. Louvain cloud) real doublet sensitivity (median `amb_cond_max = 0.823–0.842`) vs. `0/1` (`0.0%`, `95% CI 0.0%–97.5%`) specificity on the sole Stage-1-flagged real coarse singlet mixture (`0.680`); (3) **Symmetric blind unconditional scoring** (identical blind top-2 compartment selection with zero label peeking, Jaccard $< 0.50$ deduplicated): `14/14` (`76.8%–100.0%`; `11/11` pairs) real doublets $\ge 0.40$ (median `0.851`) vs. `6/10` (`60.0%`, `95% CI 26.2%–87.8%`) deduplicated coarse singlet mixtures $< 0.40$ (median `0.058`; `4/10 [40.0%]` false-doublet flags driven by naive lymphoid `CCR7`/`SELL`, B-cell `CD83`, and `T+Platelet`; `15/24 [62.5%]` across all 24 un-deduplicated clusters, median `0.077`). An earlier label-informed exploratory pass (`11/24 = 45.8%` specificity; `AUROC 0.905`) used non-symmetric compartment selection across overlapping clusters and is superseded; DeLong CIs over overlapping clusters are not reported. Raw GEO file SHA-256 prefixes: `GSM2560248_2.1.mtx.gz` (`32ADD28A0B33`), `GSM2560248_barcodes.tsv.gz` (`D58D8D55CBE4`), `GSE96583_batch2.genes.tsv.gz` (`93AA4E9B530E`), `GSE96583_batch2.total.tsne.df.tsv.gz` (`1D57E72E92CA`), `GSM2895282_Hashtag-RNA.umi.txt.gz` (`98A2BE289CE7`), `GSM2895283_Hashtag-HTO-count.csv.gz` (`68AB6CD85396`).*
 ---
 
 ## Supplementary Figures

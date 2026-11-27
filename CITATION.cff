@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation"
+title: "Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"
 message: "If you use this benchmark, frozen lineage panel, or Pi Agent bioinformatics extension, please cite it using the metadata below."
 type: software
 authors:
@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 license: MIT
-version: "2.0.0"
+version: "2.3.0"
 date-released: "2026-11-27"
 keywords:
   - single-cell RNA-seq
@@ -20,13 +20,13 @@ keywords:
   - heterotypic doublet detection
   - bioinformatics benchmark
   - safe abstention
-abstract: "A strictly blinded 3-organ (Blood, Pancreas, strict zero-shot held-out Liver), 91-cluster scRNA-seq stress-test benchmark and zero-handcoded-gene neuro-symbolic active differential-diagnosis framework evaluated across 6 fast and flagship SOTA LLMs (2,184 runs), classical baselines, 6-model mLLMCelltype consensus, and scDblFinder."
+abstract: "A globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver), 91-cluster scRNA-seq stress-test benchmark and database-mined neuro-symbolic differential-diagnosis framework evaluated across 42 methods (6 fast and flagship LLMs x 4 architectures, 2,184 runs; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), alongside multi-detector comparisons (scDblFinder, Scrublet, scds), donor-stratified validation (10 donors), and zero-retuning external cluster-gating validation on 28,814 wet-lab Demuxlet and Cell Hashing PBMCs."
 preferred-citation:
   type: article
-  title: "Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation"
+  title: "Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"
   authors:
     - given-names: Yingkun
       family-names: Huang
       affiliation: Wenzhou Medical University
   year: 2026
-  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.0.0"
+  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.0"

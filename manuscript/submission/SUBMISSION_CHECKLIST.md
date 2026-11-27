@@ -1,4 +1,4 @@
-# Submission Package Guide (v2.2.0)
+# Submission Package Guide (v2.3.0)
 
 **Author:** Yingkun Huang  
 **Affiliation:** Wenzhou Medical University, Wenzhou, China  
