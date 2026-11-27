@@ -9,6 +9,7 @@ r_lib/
 # Large raw/intermediate bioinformatics datasets & binaries (all reproducible via scripts)
 data/
 logs/
+manuscript/submission/release_assets/
 *.rds
 *.sqlite
 *.sqlite-wal

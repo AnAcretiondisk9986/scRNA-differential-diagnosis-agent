@@ -142,7 +142,15 @@ python scripts/26_audit_rubric_kappa.py
 Rscript --vanilla scripts/24_plot_p1_robustness_figures.R
 Rscript --vanilla scripts/24b_plot_scdblfinder_comparison.R
 Rscript --vanilla scripts/25_plot_main_multitissue_figure.R
+python scripts/27_build_submission_package.py
 ```
+
+### Manuscript & Ready-to-Submit Packages
+* **Markdown Drafts**: `manuscript/manuscript_draft.md` & `manuscript/supplementary_materials.md`
+* **Elsevier LaTeX (`elsarticle`)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex`, `supplementary_elsarticle.tex`, `references.bib`, 300-DPI `figures/`)
+* **Elsevier Word (`.docx`)**: `manuscript/submission/word_elsevier/` (`Title_Page.docx`, `Highlights.docx`, `Manuscript_Elsevier.docx`, `Supplementary_Materials_Elsevier.docx`, `Cover_Letter_CBM.docx`)
+* **bioRxiv Preprint PDFs**: `manuscript/submission/biorxiv_preprint/` (`bioRxiv_Preprint_Manuscript.pdf`, `bioRxiv_Supplementary_Materials.pdf`)
+* **Pre-Upload Checklist**: `manuscript/submission/SUBMISSION_CHECKLIST.md`
 
 ---
 

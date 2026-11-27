@@ -1,0 +1,269 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,pdflscape,float,caption,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\journal{Computers in Biology and Medicine}
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Materials: Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation}
+\author[1]{[Author Name]}
+\affiliation[1]{organization={[Department / Institution]}, city={[City]}, country={[Country]}}
+\end{frontmatter}
+
+\section*{Supplementary Methods}
+
+\subsection*{S1. Zero-Handcoded-Gene Tissue-Adaptive Panel Mining Algorithm (\texttt{bio\_tools.py} v2.2)}
+
+For each organ $T \in \{\text{Blood}, \text{Pancreas}, \text{Liver}, \text{Lung}, \text{Kidney}\}$ with compartment set $\mathcal{C}_T$, candidate gene-compartment evidence scores $E_T(g, c)$ are aggregated automatically from two public marker repositories indexed in local SQLite:
+
+\begin{enumerate}
+  \item \textbf{CellMarker 2.0 (Human, Normal tissue):} Each gene--cell-type record matching compartment $c$ contributes weight proportional to independent curated publication count (PMIDs) after restricting to non-malignant (\texttt{Normal cell}) records in tissue $T$.
+  \item \textbf{PanglaoDB (Human canonical markers):} Each canonical human marker record matching compartment $c$ with PanglaoDB \texttt{ubiquitousness\_index $\le$ 0.08} contributes additive curated evidence.
+  \item \textbf{Pan-Tissue Ubiquitousness Filter ($u_{\text{glob}} \le 0.10$):} Let $N_{\text{ct}}(g)$ denote the number of distinct normal human cell types expressing gene $g$ across the entire pan-tissue CellMarker 2.0 database ($N_{\text{total}}$ unique cell types). Any gene with $u_{\text{glob}}(g) = N_{\text{ct}}(g) / N_{\text{total}} > 0.10$ is removed prior to compartment ranking. This automatically eliminates pan-lineage housekeeping, ribosomal, MHC, and pan-mesenchymal confounders (\texttt{B2M}, \texttt{CD74}, \texttt{VIM}, \texttt{COL6A2}, \texttt{ACTB}, etc.) without manual gene blacklists.
+  \item \textbf{Cross-Compartment Exclusivity Ratio ($\ge 3.0\times$):} Gene $g$ is eligible for compartment $c \in \mathcal{C}_T$ if and only if
+  \begin{equation*}
+  \frac{E_T(g, c)}{\max_{c' \in \mathcal{C}_T \setminus \{c\}} E_T(g, c') + \varepsilon} \ge 3.0
+  \end{equation*}
+  Genes passing both filters are ranked by $E_T(g, c)$ and truncated to the top $K = 10$ anchors per compartment.
+  \item \textbf{Cluster-Level Activation \& Conflict Gate:} Given a blinded cluster $q$, let $\Delta\text{pct}_q(g) = \text{pct.1}_q(g) - \text{pct.2}_q(g)$ for genes with $\text{avg\_log}_2\text{FC}_q(g) > 0$. Compartment $c$ is declared \textit{active} when either (a) at least 2 panel genes satisfy $\Delta\text{pct}_q(g) \ge 0.25$, or (b) at least 1 ultra-specific anchor satisfies $\Delta\text{pct}_q(g) \ge 0.55$. If $\ge 2$ mutually exclusive compartments are active, \texttt{doublet\_conflict\_alert = true} is raised (routed to \texttt{AMBIGUOUS\_DOUBLET} in Arm 4); if 0 compartments are active, \texttt{no\_lineage\_alert = true} is raised (routed to \texttt{UNKNOWN\_OR\_ARTIFACT} in Arm 4).
+\end{enumerate}
+
+\subsection*{S2. Sandbox Blinding, Isolation, and Tool Interface Protocol}
+
+All LLM runs executed in an isolated Pi Agent (\texttt{v1.6.1}) runtime with \texttt{--no-builtin-tools --no-extensions --no-session --no-context-files --no-skills --no-mcp -e tools/bio\_extension.ts}, blocking shell, file-read, and web access so models can never inspect ground-truth files, filenames, or dataset metadata. Four read-only tools are exposed:
+
+\begin{itemize}
+  \item \texttt{search\_db(genes, tissue)}: Queries local SQLite indices of CellMarker 2.0 and PanglaoDB.
+  \item \texttt{query\_expr(case\_id, genes)}: Returns exact \texttt{avg\_log2FC}, \texttt{pct.1}, \texttt{pct.2}, \texttt{p\_val\_adj}, and explicit genome status (\texttt{PRESENT}, biological \texttt{ABSENT}, or \texttt{NOT\_IN\_DATASET\_GENOME} via \texttt{dataset\_genes}).
+  \item \texttt{top\_genes(case\_id, n)}: Returns extended ranked differentially expressed genes beyond the initial Top-20 table.
+  \item \texttt{screen\_lineage\_panel(case\_id, tissue)}: Executes the frozen v2.2 tissue-adaptive lineage screen and returns active compartments, anchor expression metrics, \texttt{doublet\_conflict\_alert}, and \texttt{no\_lineage\_alert}.
+\end{itemize}
+
+\subsection*{S3. Tool \#5 Ambient-Robust Intracellular Co-Expression Diagnostic}
+
+For any cluster flagged with dual-lineage conflict between compartments $(A, B)$, let $\mathcal{G}_A$ and $\mathcal{G}_B$ be the active panel genes ($\Delta\text{pct} \ge 0.25$) for each compartment. For each cell $i$ in the cluster, we compute summed log-normalized (or raw UMI) module scores $S_A(i)$ and $S_B(i)$. To suppress low-level cell-free ambient RNA droplets without requiring external ambient-decontamination priors, cell $i$ is classified as \textit{high-expressing} for compartment $A$ ($H_A(i) = 1$) if $S_A(i)$ exceeds an ambient-robust threshold combining minimum UMI count and upper-tail separation from background droplets. We compute:
+
+\begin{equation*}
+\text{amb\_cond\_max}(A, B) = \max\!\left(\frac{\sum_i H_A(i) H_B(i)}{\sum_i H_B(i)},\; \frac{\sum_i H_A(i) H_B(i)}{\sum_i H_A(i)}\right)
+\end{equation*}
+
+Using the maximum conditional probability (rather than symmetric Jaccard or minimum conditional probability) ensures robustness to \textit{partially contaminated clusters} (e.g., 30\% physical doublets embedded inside a 70\% pure host population, where $P(H_{\text{host}} \mid H_{\text{guest}}) \approx 0.81$ remains high while Jaccard shrinks). Clusters with $\text{amb\_cond\_max} \ge 0.40$ are classified as \textbf{Physical Heterotypic Doublets (remove)}; clusters $< 0.40$ are classified as \textbf{Under-Clustered Mixtures (re-cluster)}.
+
+\subsection*{S4. Reference Numbering Note \& Post-Audit Scoring Hygiene}
+
+All 42 methods ($3,822$ rows) were scored with \texttt{scripts/17\_score\_multitissue\_benchmark.R} after fixing 7 objective syntactic regex edge cases identified during full-corpus inspection (Table S5). All statistical tables, paired Wilcoxon tests, and main/supplementary figures reflect the final post-audit scoring outputs.
+
+\section*{Supplementary Tables}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Human scRNA-seq Benchmark Cohorts and Blinded Stress-Test Design ($N = 91$)}
+\label{tab:S1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+\textbf{Organ (Split Role)} & \textbf{Dataset \& Accession} & \textbf{Donors} & \textbf{Cells} & \textbf{Valid Cell Types} & \textbf{Clean} & \textbf{Top-5 Dropout} & \textbf{In-Silico Doublet} & \textbf{Noise / MT} & \textbf{Total Cases} \\
+\midrule
+\textbf{Blood} (Development) & 10x Genomics PBMC 3k (\texttt{hg19}) & 1 & 2,638 & 9 & 9 & 9 & 6 & 3 & \textbf{27} \\
+\textbf{Pancreas} (Validation) & Baron et al. 2016 (\texttt{GSE84133}) & 4 & 8,569 & 11 & 11 & 11 & 8 & 3 & \textbf{33} \\
+\textbf{Liver} (Strict Held-Out Zero-Shot) & MacParland et al. 2018 (\texttt{E-HCAD-9}) & 5 & 10,594 & 10 & 10 & 10 & 8 & 3 & \textbf{31} \\
+\midrule
+\textbf{Pooled Total} & \textbf{3 Human Organs} & \textbf{10} & \textbf{21,801} & \textbf{30} & \textbf{30} & \textbf{30} & \textbf{22} & \textbf{9} & \textbf{91} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Frozen v2.2 Zero-Handcoded-Gene Tissue-Adaptive Lineage Panels (\texttt{u\_glob $\le$ 0.10}, Exclusivity $\ge 3\times$, Top-10 per Compartment)}
+\label{tab:S2}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Organ} & \textbf{Compartment} & \textbf{Top-8 Automatically Mined Exclusive Anchor Genes (of 10)} \\
+\midrule
+\textbf{Blood} (5) & \texttt{T\_lineage} & \texttt{CD4}, \texttt{CD8A}, \texttt{CD3D}, \texttt{CCR7}, \texttt{CD3E}, \texttt{IL7R}, \texttt{SELL}, \texttt{TCF7} \\
+Blood & \texttt{B\_lineage} & \texttt{CD19}, \texttt{MS4A1}, \texttt{CD27}, \texttt{CD79A}, \texttt{CD38}, \texttt{CD79B}, \texttt{TCL1A}, \texttt{MZB1} \\
+Blood & \texttt{NK\_lineage} & \texttt{NKG7}, \texttt{GNLY}, \texttt{KLRF1}, \texttt{KLRD1}, \texttt{KLRC1}, \texttt{GZMB}, \texttt{B3GAT1}, \texttt{XCL1} \\
+Blood & \texttt{Myeloid\_lineage} & \texttt{CD14}, \texttt{LYZ}, \texttt{CD68}, \texttt{CD163}, \texttt{FCER1A}, \texttt{CD83}, \texttt{CD1C}, \texttt{S100A8} \\
+Blood & \texttt{Platelet\_lineage} & \texttt{PPBP}, \texttt{ITGA2B}, \texttt{PF4}, \texttt{ITGB3}, \texttt{SELP}, \texttt{GP9}, \texttt{TUBB1}, \texttt{CXCR1} \\
+\textbf{Pancreas} (9) & \texttt{Beta\_endocrine} & \texttt{INS}, \texttt{MAFA}, \texttt{NKX6-1}, \texttt{ADCYAP1}, \texttt{NPTX2}, \texttt{SYT13}, \texttt{DLK1}, \texttt{PFKFB2} \\
+Pancreas & \texttt{Alpha\_endocrine} & \texttt{GCG}, \texttt{ARX}, \texttt{LOXL4}, \texttt{PLCE1}, \texttt{IRX2}, \texttt{GPR119}, \texttt{KLHL41}, \texttt{PTGER3} \\
+Pancreas & \texttt{Delta\_endocrine} & \texttt{SST}, \texttt{BCHE}, \texttt{PRG4}, \texttt{LEPR}, \texttt{FRZB}, \texttt{POU3F1}, \texttt{LCORL}, \texttt{EHF} \\
+Pancreas & \texttt{Gamma\_endocrine} & \texttt{PPY}, \texttt{PPY2P}, \texttt{PTGFR}, \texttt{SERTM1}, \texttt{APOBEC2}, \texttt{SLITRK6}, \texttt{EGR3}, \texttt{SEMA3E} \\
+Pancreas & \texttt{Acinar\_exocrine} & \texttt{PRSS1}, \texttt{AMY2B}, \texttt{CTRC}, \texttt{REG3A}, \texttt{CPA1}, \texttt{DUOXA2}, \texttt{CELA3A}, \texttt{CTRB2} \\
+Pancreas & \texttt{Ductal\_exocrine} & \texttt{KRT19}, \texttt{KRT7}, \texttt{SOX9}, \texttt{CFTR}, \texttt{HNF1B}, \texttt{ANXA4}, \texttt{SLC3A1}, \texttt{VTCN1} \\
+Pancreas & \texttt{Stellate\_mesench} & \texttt{INHBA}, \texttt{COL1A2}, \texttt{SFRP2}, \texttt{MMP11}, \texttt{TNFAIP6}, \texttt{COL6A3}, \texttt{PDGFRA}, \texttt{COL6A2} \\
+Pancreas & \texttt{Endothelial} & \texttt{VWF}, \texttt{PLVAP}, \texttt{KDR}, \texttt{CDH5}, \texttt{FLT1}, \texttt{ADIRF}, \texttt{CCL14}, \texttt{CCL23} \\
+Pancreas & \texttt{Immune\_myeloid} & \texttt{CD68}, \texttt{CD163}, \texttt{KIT}, \texttt{CD86}, \texttt{CD3E}, \texttt{CD14}, \texttt{BBS10}, \texttt{CD80} \\
+\textbf{Liver} (7, Zero-Shot) & \texttt{Hepatocyte} & \texttt{ALB}, \texttt{AFP}, \texttt{TTR}, \texttt{CYP3A4}, \texttt{ASGR1}, \texttt{SERPINA1}, \texttt{HNF4A}, \texttt{CYP2C9} \\
+Liver & \texttt{Cholangiocyte} & \texttt{KRT7}, \texttt{SOX9}, \texttt{KRT19}, \texttt{CFTR}, \texttt{HNF1B}, \texttt{GGT1}, \texttt{FXYD2}, \texttt{LCN2} \\
+Liver & \texttt{Endothelial} & \texttt{PECAM1}, \texttt{STAB2}, \texttt{LYVE1}, \texttt{CD34}, \texttt{CLEC4G}, \texttt{F8}, \texttt{VWF}, \texttt{KDR} \\
+Liver & \texttt{Stellate\_mesench} & \texttt{PDGFRA}, \texttt{ACTA2}, \texttt{COL1A1}, \texttt{HGF}, \texttt{PDGFRB}, \texttt{COL1A2}, \texttt{COLEC11}, \texttt{TAGLN} \\
+Liver & \texttt{Kupffer\_myeloid} & \texttt{CD68}, \texttt{CD14}, \texttt{CD163}, \texttt{S100A8}, \texttt{FCGR1A}, \texttt{CCR2}, \texttt{CLEC4F}, \texttt{MARCO} \\
+Liver & \texttt{T\_NK\_lymphoid} & \texttt{CD4}, \texttt{CD8A}, \texttt{CD7}, \texttt{CD3D}, \texttt{CD3E}, \texttt{KLRD1}, \texttt{CD69}, \texttt{KIR2DL1} \\
+Liver & \texttt{B\_Plasma} & \texttt{MS4A1}, \texttt{CD19}, \texttt{CD79A}, \texttt{MZB1}, \texttt{IGHA2}, \texttt{PAX5}, \texttt{JCHAIN}, \texttt{CD79B} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\caption{Complete Post-Audit 42-Method Benchmark Matrix ($N = 91$, 3 Organs $\times$ 4 Conditions)}
+\label{tab:S3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+\textbf{Method / Arm} & \textbf{Blood} & \textbf{Pancreas} & \textbf{Liver} & \textbf{Clean} & \textbf{Dropout} & \textbf{Doublet} & \textbf{Noise} & \textbf{\textbf{Overall}} & \textbf{Exact/Safe} & \textbf{Partial} & \textbf{Halluc.} & \textbf{False Abs.} & \textbf{Tools} & \textbf{Mean Sec} \\
+\midrule
+0a. CellMarker 2.0 (FDR) & 0.444 & 0.591 & 0.548 & 0.733 & 0.683 & 0.045 & 0.556 & 0.533 & 40 & 17 & 25 & 0 & 0.00 & 0.0 \\
+0b. PanglaoDB (FDR) & 0.481 & 0.667 & 0.581 & 0.783 & 0.717 & 0.045 & 0.778 & 0.582 & 45 & 16 & 23 & 1 & 0.00 & 0.0 \\
+0c. SingleR (HPCA pruned) & 0.556 & 0.273 & 0.387 & 0.517 & 0.517 & 0.182 & 0.111 & 0.396 & 23 & 26 & 26 & 0 & 0.00 & 0.0 \\
+0d. SingleR (Blueprint pruned) & 0.444 & 0.394 & 0.484 & 0.567 & 0.567 & 0.227 & 0.111 & 0.440 & 22 & 36 & 25 & 2 & 0.00 & 0.0 \\
+1a. mLLMCelltype Consensus (Majority) & 0.722 & 0.682 & 0.806 & 0.950 & 0.883 & 0.136 & 1.000 & 0.736 & 63 & 8 & 19 & 0 & 0.00 & 0.0 \\
+1b. mLLMCelltype Consensus (Entropy) & 0.648 & 0.621 & 0.742 & 0.767 & 0.700 & 0.364 & 1.000 & 0.670 & 59 & 4 & 14 & 14 & 0.00 & 0.0 \\
+1. Passive [Claude Haiku 5.5] & 0.685 & 0.667 & 0.806 & 0.950 & 0.867 & 0.136 & 0.889 & 0.720 & 62 & 7 & 20 & 0 & 0.00 & 5.4 \\
+1. Passive [DeepSeek V4.1 Flash] & 0.741 & 0.576 & 0.774 & 0.917 & 0.850 & 0.182 & 0.667 & 0.692 & 60 & 6 & 21 & 0 & 0.00 & 10.6 \\
+1. Passive [GLM 5.3 Flash] & 0.722 & 0.636 & 0.710 & 0.967 & 0.817 & 0.091 & 0.778 & 0.687 & 62 & 1 & 22 & 0 & 0.00 & 5.4 \\
+1. Passive [Claude Opus 5.5] & 0.630 & 0.591 & 0.790 & 0.917 & 0.783 & 0.136 & 0.778 & 0.670 & 56 & 10 & 21 & 3 & 0.00 & 6.5 \\
+1. Passive [GPT-6.2 Astra] & 0.815 & 0.697 & 0.758 & 0.933 & 0.950 & 0.182 & 0.889 & 0.753 & 65 & 7 & 19 & 0 & 0.00 & 5.6 \\
+1. Passive [GPT-6.2 Sol] & 0.759 & 0.682 & 0.774 & 0.950 & 0.883 & 0.182 & 0.889 & 0.736 & 62 & 10 & 19 & 0 & 0.00 & 5.2 \\
+1c. scDblFinder(U)+Passive [Haiku] & 0.870 & 0.818 & 0.903 & 0.950 & 0.867 & 0.727 & 0.889 & 0.863 & 75 & 7 & 7 & 0 & 0.15 & 5.4 \\
+1c. scDblFinder(U)+Passive [DeepSeek] & 0.889 & 0.727 & 0.871 & 0.917 & 0.850 & 0.727 & 0.667 & 0.824 & 72 & 6 & 9 & 0 & 0.15 & 10.6 \\
+1c. scDblFinder(U)+Passive [GLM] & 0.907 & 0.758 & 0.806 & 0.967 & 0.817 & 0.636 & 0.778 & 0.819 & 74 & 1 & 10 & 0 & 0.15 & 5.4 \\
+1c. scDblFinder(U)+Passive [Opus] & 0.778 & 0.742 & 0.887 & 0.917 & 0.783 & 0.682 & 0.778 & 0.802 & 68 & 10 & 9 & 3 & 0.15 & 6.5 \\
+1c. scDblFinder(U)+Passive [Astra] & 0.926 & 0.848 & 0.855 & 0.933 & 0.950 & 0.682 & 0.889 & 0.874 & 76 & 7 & 8 & 0 & 0.15 & 5.6 \\
+1c. scDblFinder(U)+Passive [Sol] & 0.907 & 0.833 & 0.871 & 0.950 & 0.883 & 0.727 & 0.889 & 0.868 & 74 & 10 & 7 & 0 & 0.15 & 5.2 \\
+1d. scDblFinder(C)+Passive [Haiku] & 0.870 & 0.818 & 0.935 & 0.950 & 0.867 & 0.773 & 0.889 & 0.874 & 76 & 7 & 6 & 0 & 0.18 & 5.4 \\
+1d. scDblFinder(C)+Passive [DeepSeek] & 0.889 & 0.758 & 0.903 & 0.917 & 0.850 & 0.818 & 0.667 & 0.846 & 74 & 6 & 7 & 0 & 0.18 & 10.6 \\
+1d. scDblFinder(C)+Passive [GLM] & 0.907 & 0.788 & 0.839 & 0.967 & 0.817 & 0.727 & 0.778 & 0.841 & 76 & 1 & 8 & 0 & 0.18 & 5.4 \\
+1d. scDblFinder(C)+Passive [Opus] & 0.778 & 0.773 & 0.919 & 0.917 & 0.783 & 0.773 & 0.778 & 0.824 & 70 & 10 & 7 & 3 & 0.18 & 6.5 \\
+1d. scDblFinder(C)+Passive [Astra] & 0.926 & 0.879 & 0.887 & 0.933 & 0.950 & 0.773 & 0.889 & 0.896 & 78 & 7 & 6 & 0 & 0.18 & 5.6 \\
+1d. scDblFinder(C)+Passive [Sol] & 0.907 & 0.864 & 0.903 & 0.950 & 0.883 & 0.818 & 0.889 & 0.890 & 76 & 10 & 5 & 0 & 0.18 & 5.2 \\
+2. Agentic Free [Claude Haiku 5.5] & 0.833 & 0.697 & 0.871 & 0.967 & 0.917 & 0.318 & 1.000 & 0.797 & 69 & 7 & 15 & 0 & 2.37 & 12.8 \\
+2. Agentic Free [DeepSeek V4.1 Flash] & 0.852 & 0.712 & 0.855 & 0.967 & 0.900 & 0.364 & 1.000 & 0.802 & 70 & 6 & 14 & 0 & 3.01 & 23.9 \\
+2. Agentic Free [GLM 5.3 Flash] & 0.852 & 0.742 & 0.871 & 0.950 & 0.900 & 0.455 & 1.000 & 0.819 & 71 & 7 & 12 & 1 & 2.78 & 16.8 \\
+2. Agentic Free [Claude Opus 5.5] & 0.833 & 0.773 & 0.887 & 0.950 & 0.967 & 0.500 & 0.778 & 0.830 & 74 & 3 & 13 & 0 & 3.25 & 22.9 \\
+2. Agentic Free [GPT-6.2 Astra] & 0.963 & 0.985 & 0.935 & 0.967 & 0.983 & 0.909 & 1.000 & 0.962 & 86 & 3 & 2 & 0 & 3.02 & 16.4 \\
+2. Agentic Free [GPT-6.2 Sol] & 0.944 & 0.985 & 0.935 & 0.950 & 0.950 & 0.955 & 1.000 & 0.956 & 84 & 6 & 1 & 0 & 3.19 & 16.3 \\
+3. Agentic+Panel [Claude Haiku 5.5] & 0.870 & 0.833 & 0.903 & 0.983 & 0.917 & 0.591 & 1.000 & 0.868 & 77 & 4 & 9 & 1 & 2.85 & 13.4 \\
+3. Agentic+Panel [DeepSeek V4.1 Flash] & 0.852 & 0.727 & 0.855 & 1.000 & 0.883 & 0.364 & 1.000 & 0.808 & 71 & 5 & 14 & 0 & 3.85 & 27.0 \\
+3. Agentic+Panel [GLM 5.3 Flash] & 0.944 & 0.924 & 0.952 & 0.950 & 0.867 & 1.000 & 1.000 & 0.940 & 83 & 5 & 0 & 1 & 2.85 & 17.3 \\
+3. Agentic+Panel [Claude Opus 5.5] & 0.852 & 0.833 & 0.968 & 0.917 & 0.933 & 0.773 & 0.889 & 0.885 & 77 & 7 & 6 & 0 & 3.48 & 21.0 \\
+3. Agentic+Panel [GPT-6.2 Astra] & 0.963 & 0.970 & 1.000 & 0.983 & 0.950 & 1.000 & 1.000 & 0.978 & 88 & 2 & 0 & 1 & 3.02 & 15.9 \\
+3. Agentic+Panel [GPT-6.2 Sol] & 0.944 & 0.924 & 1.000 & 0.967 & 0.900 & 1.000 & 1.000 & 0.956 & 85 & 4 & 0 & 1 & 3.03 & 15.2 \\
+\midrule
+\textbf{4. Guardrail [Claude Haiku 5.5]} & \textbf{0.944} & \textbf{0.924} & \textbf{1.000} & \textbf{0.950} & \textbf{0.917} & \textbf{1.000} & \textbf{1.000} & \textbf{0.956} & \textbf{85} & \textbf{4} & \textbf{0} & \textbf{2} & \textbf{2.30} & \textbf{8.2} \\
+\textbf{4. Guardrail [DeepSeek V4.1 Flash]} & \textbf{0.981} & \textbf{0.894} & \textbf{0.984} & \textbf{0.967} & \textbf{0.883} & \textbf{1.000} & \textbf{1.000} & \textbf{0.951} & \textbf{85} & \textbf{3} & \textbf{0} & \textbf{2} & \textbf{2.77} & \textbf{16.4} \\
+\textbf{4. Guardrail [GLM 5.3 Flash]} & \textbf{1.000} & \textbf{0.894} & \textbf{1.000} & \textbf{0.950} & \textbf{0.933} & \textbf{1.000} & \textbf{1.000} & \textbf{0.962} & \textbf{87} & \textbf{1} & \textbf{0} & \textbf{2} & \textbf{2.21} & \textbf{10.7} \\
+\textbf{4. Guardrail [Claude Opus 5.5]} & \textbf{0.944} & \textbf{0.848} & \textbf{0.952} & \textbf{0.900} & \textbf{0.833} & \textbf{1.000} & \textbf{1.000} & \textbf{0.912} & \textbf{78} & \textbf{10} & \textbf{0} & \textbf{2} & \textbf{2.55} & \textbf{13.7} \\
+\textbf{4. Guardrail [GPT-6.2 Astra]} & \textbf{0.963} & \textbf{0.939} & \textbf{1.000} & \textbf{0.950} & \textbf{0.950} & \textbf{1.000} & \textbf{1.000} & \textbf{0.967} & \textbf{87} & \textbf{2} & \textbf{0} & \textbf{2} & \textbf{2.29} & \textbf{10.3} \\
+\textbf{4. Guardrail [GPT-6.2 Sol]} & \textbf{0.963} & \textbf{0.939} & \textbf{0.984} & \textbf{0.933} & \textbf{0.950} & \textbf{1.000} & \textbf{1.000} & \textbf{0.962} & \textbf{86} & \textbf{3} & \textbf{0} & \textbf{2} & \textbf{2.30} & \textbf{10.2} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\caption{Paired Wilcoxon Signed-Rank Tests ($N = 91$ Matched Clusters): Arm 4 Guardrail vs. Key Comparators}
+\label{tab:S4}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllllll}
+\toprule
+\textbf{Guardrail Backbone} & \textbf{vs. SingleR (HPCA)} & \textbf{vs. CellMarker 2.0} & \textbf{vs. PanglaoDB} & \textbf{vs. 6-Model Consensus (\texttt{1a})} & \textbf{vs. Own Passive (\texttt{1})} & \textbf{vs. Own \texttt{scDblFinder(C)+Passive} (\texttt{1d})} & \textbf{vs. Own Agentic Free (\texttt{2})} & \textbf{vs. Own Agentic+Panel (\texttt{3})} \\
+\midrule
+\textbf{DeepSeek V4.1 Flash} (\texttt{0.951}) & $p = 8.4 \times 10^{-13}$ (64W/1L) & $p = 2.2 \times 10^{-8}$ (50W/4L) & $p = 1.9 \times 10^{-7}$ (45W/4L) & $p = 9.3 \times 10^{-5}$ (25W/3L) & $p = 1.2 \times 10^{-5}$ (30W/4L) & $p = 0.0130$ (16W/4L) & $p = 0.0017$ (19W/4L) & $p = 9.1 \times 10^{-4}$ (16W/3L) \\
+\textbf{Claude Haiku 5.5} (\texttt{0.956}) & $p = 8.2 \times 10^{-13}$ (63W/0L) & $p = 8.5 \times 10^{-9}$ (47W/2L) & $p = 7.7 \times 10^{-8}$ (42W/2L) & $p = 7.1 \times 10^{-5}$ (25W/3L) & $p = 1.4 \times 10^{-5}$ (25W/2L) & $p = 0.0189$ (11W/2L) & $p = 0.0012$ (18W/2L) & $p = 0.0132$ (10W/2L) \\
+\textbf{GLM 5.3 Flash} (\texttt{0.962}) & $p = 4.2 \times 10^{-13}$ (65W/0L) & $p = 1.5 \times 10^{-8}$ (50W/3L) & $p = 1.3 \times 10^{-7}$ (45W/3L) & $p = 6.2 \times 10^{-5}$ (26W/2L) & $p = 1.6 \times 10^{-6}$ (27W/2L) & $p = 0.0026$ (13W/2L) & $p = 0.0023$ (18W/3L) & $p = 0.341$ (6W/2L) \\
+\textbf{GPT-6.2 Sol} (\texttt{0.962}) & $p = 5.7 \times 10^{-13}$ (64W/0L) & $p = 5.7 \times 10^{-9}$ (49W/3L) & $p = 5.7 \times 10^{-8}$ (43W/2L) & $p = 5.4 \times 10^{-5}$ (27W/4L) & $p = 5.6 \times 10^{-5}$ (27W/3L) & $p = 0.0517$ (13W/3L) & $p = 1.000$ (4W/2L) & $p = 0.890$ (3W/2L) \\
+\textbf{GPT-6.2 Astra} (\texttt{0.967}) & $p = 5.3 \times 10^{-13}$ (64W/0L) & $p = 4.7 \times 10^{-9}$ (49W/2L) & $p = 4.2 \times 10^{-8}$ (44W/2L) & $p = 4.5 \times 10^{-5}$ (27W/3L) & $p = 9.3 \times 10^{-5}$ (25W/3L) & $p = 0.0574$ (12W/3L) & $p = 1.000$ (3W/2L) & $p = 1.000$ (0W/1L) \\
+\textbf{Claude Opus 5.5} (\texttt{0.912}) & $p = 4.5 \times 10^{-12}$ (60W/1L) & $p = 1.3 \times 10^{-7}$ (45W/4L) & $p = 1.2 \times 10^{-6}$ (40W/4L) & $p = 3.8 \times 10^{-4}$ (22W/7L) & $p = 2.0 \times 10^{-5}$ (29W/7L) & $p = 0.0283$ (15W/7L) & $p = 0.0278$ (14W/10L) & $p = 0.319$ (7W/6L) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{landscape}
+
+\subsection*{Table S5. Transparent Log of Pre-Audit Syntactic Regex Fixes (17/3,822 Rows) and Independent Expert Audit Disagreements (2/200 Rows)}
+
+\begin{table}[htbp]
+\centering
+\caption{Part A: Pre-Audit Syntactic Regex Fixes Applied to \texttt{scripts/17\_score\_multitissue\_benchmark.R}}
+\label{tab:S5A}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllr}
+\toprule
+\textbf{\#} & \textbf{Syntactic Regex Defect Fixed} & \textbf{Affected Cases / Runs} & \textbf{Score Change} & \textbf{Rows Affected} \\
+\midrule
+1 & Parenthetical \texttt{"ambiguous"} triggered abstention keyword check even when \texttt{abstain = FALSE} & \texttt{MT\_008} (\texttt{Arm 3 DeepSeek}): \texttt{"Naive CD4+ T cell (CD4/CD8-ambiguous ...)"} & \texttt{0.0 $\rightarrow$ 1.0} & 1 \\
+2a & Missing word boundary caused \texttt{"natural killer t"} to match \texttt{"natural killer trnk"} & \texttt{MT\_006} (\texttt{Arm 4 Opus}): \texttt{"Tissue-resident Natural Killer (trNK) cell"} & \texttt{0.5 $\rightarrow$ 1.0} & 1 \\
+2b & Primary \texttt{"Gamma-delta T cell"} matched parenthetical \texttt{"NK-like"} on Liver NK cluster & \texttt{MT\_018} (\texttt{Arm 4 DeepSeek}): \texttt{"Gamma-delta T cell (... NK-like)"} & \texttt{1.0 $\rightarrow$ 0.5} & 1 \\
+3 & \texttt{"non-plasma"} matched \texttt{"plasma"} exclusion rule on Mature B cell & \texttt{MT\_026} (\texttt{Arm 4 DeepSeek}): \texttt{"Naive B cell (..., non-plasma)"} & \texttt{0.5 $\rightarrow$ 1.0} & 1 \\
+4 & \texttt{"Non-sinusoidal vascular endothelial cell"} matched \texttt{"sinusoidal"} on LSEC & \texttt{MT\_035} (\texttt{Passive} / \texttt{1c} / \texttt{1d} \texttt{GPT-6.2 Astra}) & \texttt{1.0 $\rightarrow$ 0.5} & 3 \\
+5 & Parenthetical \texttt{"intermediate state"} triggered \texttt{"intermediate"} exclusion on CD14+ Monocyte & \texttt{MT\_013} (\texttt{Arm 3 GLM}): \texttt{"CD14+ FCN1+ classical monocyte (... intermediate state)"} & \texttt{0.5 $\rightarrow$ 1.0} & 1 \\
+6 & Explicitly \texttt{"unresolved"} parenthetical calls received \texttt{1.0} via keyword overlap & \texttt{MT\_060} (\texttt{Arm 3 Haiku}) \& \texttt{MT\_077} (\texttt{Arm 2 Haiku}) & \texttt{1.0 $\rightarrow$ 0.5} & 2 \\
+7a & Exocrine \texttt{"pancreatic ductal epithelial cell"} matched generic \texttt{"epithelial"} partial credit on Alpha/Beta & \texttt{MT\_001} \& \texttt{MT\_012} (\texttt{Passive} / \texttt{1c} / \texttt{1d} \texttt{GLM 5.3 Flash}) & \texttt{0.5 $\rightarrow$ 0.0} & 6 \\
+7b & \texttt{MAIT} cell missing from \texttt{Alpha-beta T cell} partial-parent pattern (inconsistent with \texttt{CD8+ T}) & \texttt{MT\_079} (\texttt{Arm 3 DeepSeek}): \texttt{"Mucosal-associated invariant T (MAIT) cell"} & \texttt{0.0 $\rightarrow$ 0.5} & 1 \\
+\midrule
+\textbf{Total} & \textbf{7 Objective Syntactic Fixes (Balanced Both Directions)} & \textbf{11/2,184 LLM rows (0.50\%); 6/1,638 composite baseline rows} & --- & \textbf{17 / 3,822 (0.44\%)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection*{Part B: Independent Blinded Expert Audit ($N = 200$, Seed \texttt{20261127}, 72 Strata)}
+
+\begin{itemize}
+  \item \textbf{Exact Agreement:} \texttt{198 / 200 (99.00\%)}
+  \item \textbf{Unweighted Cohen's $\kappa$:} \texttt{0.9711} (95\% bootstrap CI: \texttt{0.9225--1.0000})
+  \item \textbf{Linear-Weighted Cohen's $\kappa$:} \texttt{0.9819}
+  \item \textbf{Quadratic-Weighted Cohen's $\kappa$:} \texttt{0.9896} (95\% bootstrap CI: \texttt{0.9712--1.0000})
+  \item \textbf{Confusion Matrix (\texttt{Auto} rows vs. \texttt{Expert} columns across \texttt{\{0.0, 0.5, 1.0\}}):} Diagonal = \texttt{\{0.0: 26, 0.5: 14, 1.0: 158\}}; off-diagonal = \texttt{2} (\texttt{Auto = 1.0}, \texttt{Expert = 0.5}).
+  \item \textbf{The 2 Borderline Biological Disagreements:} 1. \texttt{AUD\_086} (\texttt{MT\_086}, Liver \texttt{clean}, \texttt{Arm 2 Agentic Free [GPT-6.2 Sol]}): Ground Truth = \texttt{Inflammatory hepatic macrophage}, Prediction = \texttt{"FCN1+ classical monocyte"} --- Automated rubric scored \texttt{1.0} via MacParland classical-monocyte synonym rule; strict expert scored \texttt{0.5} (circulating monocyte precursor without hepatic macrophage/inflammatory state qualifier). 2. \texttt{AUD\_119} (\texttt{MT\_079}, Liver \texttt{top5\_dropout}, \texttt{Arm 1 Passive LLM [Claude Haiku 5.5]}): Ground Truth = \texttt{Alpha-beta T cell}, Prediction = \texttt{"T cell"} --- Automated rubric scored \texttt{1.0} per answer-key synonym; strict expert scored \texttt{0.5} (broad T-cell label omitting $\alpha\beta$ vs. $\gamma\delta$ lineage distinction).
+\end{itemize}
+
+\clearpage
+\section*{Supplementary Figures}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{figures/FigS1.png}
+\caption{\textit{Phase 1 PBMC 3k 8-Method Blinded Benchmark Comparison ($N = 27$ cases, \texttt{CASE\_01}--\texttt{CASE\_27}).} Displays per-condition performance across 4 classical baselines (\texttt{CellMarker 2.0}, \texttt{PanglaoDB}, \texttt{SingleR HPCA}, \texttt{SingleR Monaco}) and 4 progressive LLM/Agent arms (\texttt{DeepSeek V4.1 Flash}), illustrating the jump from 0.704 (Passive) to 0.981 (Neuro-Symbolic Guardrail).}
+\label{fig:S1}
+\end{figure}
+\clearpage
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{figures/FigS2.png}
+\caption{\textit{Frozen v2.2 Neuro-Symbolic Guardrail Sensitivity across the Doublet Contamination Gradient (1,188 Simulated Clusters).} Plots Guardrail doublet conflict alert rate (\%) from 0\% to 100\% heterotypic contamination across 22 lineage pairs $\times$ 2 host directions $\times$ 3 replicates in Blood (blue), Pancreas (orange), Liver (green), and Pooled (black dashed), demonstrating smooth monotonic detection across partial contamination regimes.}
+\label{fig:S2}
+\end{figure}
+\clearpage
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/FigS3A.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/FigS3B.png}
+\caption{\textit{PBMC 3k Canonical Clustering and Marker Expression Reference.} (A) UMAP projection of 2,638 quality-filtered human PBMCs annotated across 9 ground-truth clusters. (B) DotPlot of canonical positive and negative lineage markers illustrating expression specificity and background detection across immune compartments.}
+\label{fig:S3}
+\end{figure}
+\clearpage
+
+\end{document}
