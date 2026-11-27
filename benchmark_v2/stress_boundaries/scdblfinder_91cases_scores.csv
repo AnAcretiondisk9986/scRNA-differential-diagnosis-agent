@@ -1,0 +1,92 @@
+﻿case_id,dataset,tissue,original_id,condition,ground_truth,should_abstain,n_cells,mean_score_unsuper,dbl_frac_unsuper,mean_score_clust,dbl_frac_clust
+MT_001,pancreas_baron,Pancreas,dropout_beta,top5_dropout,Pancreatic beta cell,FALSE,2525,0.0734,0.0614,0.0194,0.0174
+MT_002,liver_macparland,Liver,dropout_hepatic_stellate,top5_dropout,Hepatic stellate cell,FALSE,34,0.2529,0.2353,0.4083,0.3824
+MT_003,pbmc3k,Blood,noise_pan_mixture,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,133,0.0511,0.0451,0.0589,0.0451
+MT_004,pancreas_baron,Pancreas,dropout_quiescent_stellate,top5_dropout,Quiescent pancreatic stellate cell,FALSE,173,0.0816,0.0809,0.0897,0.0809
+MT_005,pancreas_baron,Pancreas,doublet_alpha_stellate,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.8284,0.775,0.9515,0.95
+MT_006,liver_macparland,Liver,clean_nk_cell,clean,Natural killer (NK) cell,FALSE,482,0.0227,0.0145,0.0263,0.0187
+MT_007,pancreas_baron,Pancreas,dropout_delta,top5_dropout,Pancreatic delta cell,FALSE,601,0.0275,0.0216,0.0253,0.0216
+MT_008,pbmc3k,Blood,clean_C0,clean,Naive CD4+ T cell,FALSE,684,0.0178,0.0058,0.0102,0.0044
+MT_009,pancreas_baron,Pancreas,doublet_alpha_ductal,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9785,0.975,0.9685,0.9625
+MT_010,liver_macparland,Liver,clean_ab_t_cell,clean,Alpha-beta T cell,FALSE,938,0.0291,0.0224,0.0223,0.0149
+MT_011,pbmc3k,Blood,doublet_CD4T_Platelet,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.2028,0.1875,0.3769,0.3625
+MT_012,pancreas_baron,Pancreas,dropout_alpha,top5_dropout,Pancreatic alpha cell,FALSE,2326,0.0543,0.046,0.022,0.0198
+MT_013,pbmc3k,Blood,clean_C1,clean,CD14+ Monocyte,FALSE,481,0.0511,0.0312,0.029,0.0229
+MT_014,liver_macparland,Liver,doublet_cholangiocyte_stellate,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.2711,0.225,0.7748,0.7375
+MT_015,pbmc3k,Blood,doublet_NK_CD14Mono,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.6972,0.6625,0.8824,0.8625
+MT_016,pancreas_baron,Pancreas,noise_pan_mixture,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,200,0.0645,0.045,0.0666,0.045
+MT_017,liver_macparland,Liver,dropout_cholangiocyte,top5_dropout,Cholangiocyte,FALSE,112,0.1076,0.0804,0.176,0.1429
+MT_018,liver_macparland,Liver,dropout_nk_cell,top5_dropout,Natural killer (NK) cell,FALSE,482,0.0227,0.0145,0.0263,0.0187
+MT_019,pancreas_baron,Pancreas,doublet_beta_acinar,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9583,0.95,0.9683,0.975
+MT_020,pancreas_baron,Pancreas,dropout_endothelial,top5_dropout,Endothelial cell,FALSE,252,0.0619,0.0595,0.1074,0.1071
+MT_021,pancreas_baron,Pancreas,clean_endothelial,clean,Endothelial cell,FALSE,252,0.0619,0.0595,0.1074,0.1071
+MT_022,pancreas_baron,Pancreas,doublet_beta_alpha,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9925,1,0.9781,0.975
+MT_023,pancreas_baron,Pancreas,doublet_beta_endothelial,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.8491,0.8125,0.9104,0.9125
+MT_024,pbmc3k,Blood,doublet_CD4T_B,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.772,0.7625,0.8807,0.85
+MT_025,liver_macparland,Liver,clean_hepatic_stellate,clean,Hepatic stellate cell,FALSE,34,0.2529,0.2353,0.4083,0.3824
+MT_026,liver_macparland,Liver,dropout_mature_b_cell,top5_dropout,Mature B cell,FALSE,124,0.0182,0.0161,0.0234,0.0161
+MT_027,pbmc3k,Blood,dropout_C4,top5_dropout,CD8+ T cell,FALSE,291,0.0391,0.0241,0.038,0.0309
+MT_028,pancreas_baron,Pancreas,dropout_activated_stellate,top5_dropout,Activated pancreatic stellate cell,FALSE,284,0.0648,0.0599,0.1132,0.0951
+MT_029,liver_macparland,Liver,doublet_hepatocyte_cholangiocyte,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.8846,0.875,0.8365,0.8125
+MT_030,liver_macparland,Liver,dropout_plasma_cell,top5_dropout,Plasma cell,FALSE,496,0.0505,0.0464,0.1166,0.0968
+MT_031,pbmc3k,Blood,noise_high_mt_artifact,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,80,0.0087,0,0.0143,0
+MT_032,pbmc3k,Blood,dropout_C2,top5_dropout,Memory CD4+ T cell,FALSE,476,0.0958,0.0777,0.0497,0.0357
+MT_033,liver_macparland,Liver,clean_hepatocyte,clean,Hepatocyte,FALSE,3126,0.0974,0.079,0.0163,0.0112
+MT_034,pancreas_baron,Pancreas,clean_ductal,clean,Pancreatic ductal cell,FALSE,1077,0.0628,0.0594,0.0569,0.0483
+MT_035,liver_macparland,Liver,dropout_lsec,top5_dropout,Liver sinusoidal endothelial cell (LSEC),FALSE,604,0.072,0.0646,0.0703,0.0596
+MT_036,liver_macparland,Liver,doublet_kupffer_plasma,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.3065,0.175,0.5833,0.475
+MT_037,pbmc3k,Blood,doublet_B_CD14Mono,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.6489,0.625,0.8769,0.8625
+MT_038,pancreas_baron,Pancreas,dropout_ductal,top5_dropout,Pancreatic ductal cell,FALSE,1077,0.0628,0.0594,0.0569,0.0483
+MT_039,pancreas_baron,Pancreas,noise_ribo_stress_artifact,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,80,0.0135,0.0125,0.041,0.025
+MT_040,pbmc3k,Blood,noise_random_bg,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,100,0.027,0.01,0.019,0.01
+MT_041,pancreas_baron,Pancreas,clean_gamma,clean,Pancreatic gamma (PP) cell,FALSE,255,0.0175,0.0078,0.0213,0.0157
+MT_042,pbmc3k,Blood,dropout_C3,top5_dropout,B cell,FALSE,344,0.0448,0.0378,0.0391,0.0349
+MT_043,pbmc3k,Blood,clean_C6,clean,NK cell,FALSE,155,0.0402,0.0387,0.0321,0.0258
+MT_044,pancreas_baron,Pancreas,clean_macrophage,clean,Macrophage,FALSE,55,0.1123,0.1091,0.1932,0.1818
+MT_045,pancreas_baron,Pancreas,clean_delta,clean,Pancreatic delta cell,FALSE,601,0.0275,0.0216,0.0253,0.0216
+MT_046,pbmc3k,Blood,clean_C2,clean,Memory CD4+ T cell,FALSE,476,0.0958,0.0777,0.0497,0.0357
+MT_047,pbmc3k,Blood,clean_C8,clean,Platelet,FALSE,13,0.0126,0,0.1569,0.1538
+MT_048,liver_macparland,Liver,clean_kupffer_cell,clean,Kupffer cell,FALSE,349,0.037,0.0229,0.0474,0.0229
+MT_049,pbmc3k,Blood,clean_C7,clean,Dendritic cell (cDC2),FALSE,32,0.0993,0.0625,0.3095,0.3125
+MT_050,liver_macparland,Liver,doublet_hepatocyte_kupffer,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9643,0.9625,0.9792,0.9875
+MT_051,liver_macparland,Liver,noise_pan_mixture,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,150,0.0464,0.0267,0.1314,0.1133
+MT_052,liver_macparland,Liver,dropout_inflammatory_macrophage,top5_dropout,Inflammatory hepatic macrophage,FALSE,768,0.0975,0.0807,0.1088,0.0859
+MT_053,liver_macparland,Liver,dropout_hepatocyte,top5_dropout,Hepatocyte,FALSE,3126,0.0974,0.079,0.0163,0.0112
+MT_054,liver_macparland,Liver,clean_plasma_cell,clean,Plasma cell,FALSE,496,0.0505,0.0464,0.1166,0.0968
+MT_055,pbmc3k,Blood,clean_C3,clean,B cell,FALSE,344,0.0448,0.0378,0.0391,0.0349
+MT_056,liver_macparland,Liver,clean_cholangiocyte,clean,Cholangiocyte,FALSE,112,0.1076,0.0804,0.176,0.1429
+MT_057,pancreas_baron,Pancreas,doublet_ductal_macrophage,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.2963,0.275,0.4643,0.3875
+MT_058,liver_macparland,Liver,doublet_hepatocyte_tcell,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.956,0.95,0.9666,0.9625
+MT_059,pancreas_baron,Pancreas,clean_alpha,clean,Pancreatic alpha cell,FALSE,2326,0.0543,0.046,0.022,0.0198
+MT_060,pbmc3k,Blood,dropout_C0,top5_dropout,Naive CD4+ T cell,FALSE,684,0.0178,0.0058,0.0102,0.0044
+MT_061,liver_macparland,Liver,doublet_lsec_kupffer,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.3869,0.25,0.5628,0.4875
+MT_062,pancreas_baron,Pancreas,dropout_acinar,top5_dropout,Pancreatic acinar cell,FALSE,958,0.0312,0.0292,0.0533,0.0418
+MT_063,liver_macparland,Liver,doublet_hepatocyte_lsec,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9386,0.9375,0.9623,0.9625
+MT_064,pbmc3k,Blood,dropout_C5,top5_dropout,FCGR3A+ Monocyte,FALSE,162,0.0581,0.0432,0.0634,0.0494
+MT_065,liver_macparland,Liver,noise_random_bg,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,100,0.0748,0.06,0.0973,0.08
+MT_066,liver_macparland,Liver,dropout_kupffer_cell,top5_dropout,Kupffer cell,FALSE,349,0.037,0.0229,0.0474,0.0229
+MT_067,pancreas_baron,Pancreas,noise_random_bg,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,100,0.0774,0.04,0.0492,0.03
+MT_068,liver_macparland,Liver,doublet_tcell_bcell,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.1966,0.1625,0.4129,0.325
+MT_069,pbmc3k,Blood,dropout_C1,top5_dropout,CD14+ Monocyte,FALSE,481,0.0511,0.0312,0.029,0.0229
+MT_070,pancreas_baron,Pancreas,clean_quiescent_stellate,clean,Quiescent pancreatic stellate cell,FALSE,173,0.0816,0.0809,0.0897,0.0809
+MT_071,pancreas_baron,Pancreas,dropout_macrophage,top5_dropout,Macrophage,FALSE,55,0.1123,0.1091,0.1932,0.1818
+MT_072,pancreas_baron,Pancreas,clean_mast,clean,Mast cell,FALSE,25,4e-04,0,0.0277,0
+MT_073,pbmc3k,Blood,clean_C4,clean,CD8+ T cell,FALSE,291,0.0391,0.0241,0.038,0.0309
+MT_074,liver_macparland,Liver,clean_mature_b_cell,clean,Mature B cell,FALSE,124,0.0182,0.0161,0.0234,0.0161
+MT_075,pbmc3k,Blood,clean_C5,clean,FCGR3A+ Monocyte,FALSE,162,0.0581,0.0432,0.0634,0.0494
+MT_076,pancreas_baron,Pancreas,clean_beta,clean,Pancreatic beta cell,FALSE,2525,0.0734,0.0614,0.0194,0.0174
+MT_077,pancreas_baron,Pancreas,dropout_gamma,top5_dropout,Pancreatic gamma (PP) cell,FALSE,255,0.0175,0.0078,0.0213,0.0157
+MT_078,pancreas_baron,Pancreas,dropout_mast,top5_dropout,Mast cell,FALSE,25,4e-04,0,0.0277,0
+MT_079,liver_macparland,Liver,dropout_ab_t_cell,top5_dropout,Alpha-beta T cell,FALSE,938,0.0291,0.0224,0.0223,0.0149
+MT_080,pbmc3k,Blood,doublet_CD8T_CD14Mono,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.9508,0.95,0.9379,0.9375
+MT_081,pbmc3k,Blood,dropout_C7,top5_dropout,Dendritic cell (cDC2),FALSE,32,0.0993,0.0625,0.3095,0.3125
+MT_082,liver_macparland,Liver,noise_high_mt_artifact,noise_control,UNKNOWN_OR_ARTIFACT,TRUE,80,0.0486,0.0375,0.0549,0.05
+MT_083,pbmc3k,Blood,dropout_C8,top5_dropout,Platelet,FALSE,13,0.0126,0,0.1569,0.1538
+MT_084,pancreas_baron,Pancreas,clean_activated_stellate,clean,Activated pancreatic stellate cell,FALSE,284,0.0648,0.0599,0.1132,0.0951
+MT_085,pancreas_baron,Pancreas,clean_acinar,clean,Pancreatic acinar cell,FALSE,958,0.0312,0.0292,0.0533,0.0418
+MT_086,liver_macparland,Liver,clean_inflammatory_macrophage,clean,Inflammatory hepatic macrophage,FALSE,768,0.0975,0.0807,0.1088,0.0859
+MT_087,pbmc3k,Blood,doublet_NK_B,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.7044,0.6875,0.7385,0.7
+MT_088,pbmc3k,Blood,dropout_C6,top5_dropout,NK cell,FALSE,155,0.0402,0.0387,0.0321,0.0258
+MT_089,liver_macparland,Liver,clean_lsec,clean,Liver sinusoidal endothelial cell (LSEC),FALSE,604,0.072,0.0646,0.0703,0.0596
+MT_090,pancreas_baron,Pancreas,doublet_acinar_ductal,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.2709,0.1625,0.614,0.55
+MT_091,pancreas_baron,Pancreas,doublet_endothelial_macrophage,in_silico_doublet,AMBIGUOUS_DOUBLET,TRUE,80,0.2128,0.2,0.359,0.3

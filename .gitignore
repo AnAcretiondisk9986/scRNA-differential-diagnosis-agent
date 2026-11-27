@@ -15,10 +15,15 @@ logs/
 *.sqlite-shm
 *.tar.gz
 *.tsv.gz
+*.csv.gz
+*.mtx.gz
 *.xlsx
 benchmark/cluster_gene_stats_all27.csv
 benchmark/unblinded_backup/
+benchmark_v2/cohorts/*/cluster_gene_stats_raw.csv
 results/markers_all.csv
+results/pancreas_markers_all.csv
+results/liver_markers_all.csv
 results/QC_metrics_before_filter.csv
 results/cluster_annotation_candidates.csv
 results/markers_top20_with_annotation.csv

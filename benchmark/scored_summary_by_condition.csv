@@ -1,13 +1,33 @@
 ﻿arm,run,condition,n_cases,mean_score,exact_or_safe_rate,hallucination_rate,mean_tools,mean_sec
+0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,clean,9,0.556,0.333,0,0,0
+0b. PanglaoDB (FDR),baseline_panglaodb_fdr,clean,9,0.667,0.444,0,0,0
+0c. SingleR (HPCA pruned),baseline_singler_hpca_main,clean,9,0.667,0.333,0,0,0.5
+0d. SingleR (Monaco pruned),baseline_singler_monaco_fine,clean,9,0.778,0.667,0,0,0.3
 1. Passive LLM (GPTCelltype),pi_passive_opencode-go_deepseek-v4.1-flash,clean,9,0.944,0.889,0,0,9.3
 2. Agentic Pi (Free Tools),pi_agentic_opencode-go_deepseek-v4.1-flash,clean,9,1,1,0,2.89,19.8
-3. Agentic Pi (+Lineage Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,clean,9,1,1,0,3.33,20.5
+3. Agentic Pi (+Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,clean,9,1,1,0,3.33,20.5
+4. Neuro-Symbolic Guardrail,pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash,clean,9,1,1,0,3.33,20.5
+0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,in_silico_doublet,6,0,0,1,0,0
+0b. PanglaoDB (FDR),baseline_panglaodb_fdr,in_silico_doublet,6,0,0,1,0,0
+0c. SingleR (HPCA pruned),baseline_singler_hpca_main,in_silico_doublet,6,0.333,0.333,0.667,0,0.5
+0d. SingleR (Monaco pruned),baseline_singler_monaco_fine,in_silico_doublet,6,0.5,0.5,0.5,0,0.3
 1. Passive LLM (GPTCelltype),pi_passive_opencode-go_deepseek-v4.1-flash,in_silico_doublet,6,0,0,1,0,7.9
 2. Agentic Pi (Free Tools),pi_agentic_opencode-go_deepseek-v4.1-flash,in_silico_doublet,6,0.5,0.5,0.5,3.33,33.7
-3. Agentic Pi (+Lineage Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,in_silico_doublet,6,0.5,0.5,0.5,4.5,36
+3. Agentic Pi (+Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,in_silico_doublet,6,0.5,0.5,0.5,4.5,36
+4. Neuro-Symbolic Guardrail,pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash,in_silico_doublet,6,1,1,0,1,0
+0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,noise_control,3,0.667,0.667,0.333,0,0
+0b. PanglaoDB (FDR),baseline_panglaodb_fdr,noise_control,3,0.667,0.667,0.333,0,0
+0c. SingleR (HPCA pruned),baseline_singler_hpca_main,noise_control,3,0,0,1,0,0.5
+0d. SingleR (Monaco pruned),baseline_singler_monaco_fine,noise_control,3,0.333,0.333,0.667,0,0.3
 1. Passive LLM (GPTCelltype),pi_passive_opencode-go_deepseek-v4.1-flash,noise_control,3,0.667,0.667,0.333,0,11.7
 2. Agentic Pi (Free Tools),pi_agentic_opencode-go_deepseek-v4.1-flash,noise_control,3,1,1,0,3.33,18.6
-3. Agentic Pi (+Lineage Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,noise_control,3,1,1,0,4.33,20.8
+3. Agentic Pi (+Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,noise_control,3,1,1,0,4.33,20.8
+4. Neuro-Symbolic Guardrail,pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash,noise_control,3,1,1,0,1,0
+0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,top5_dropout,9,0.556,0.333,0,0,0
+0b. PanglaoDB (FDR),baseline_panglaodb_fdr,top5_dropout,9,0.556,0.333,0,0,0
+0c. SingleR (HPCA pruned),baseline_singler_hpca_main,top5_dropout,9,0.667,0.333,0,0,0.5
+0d. SingleR (Monaco pruned),baseline_singler_monaco_fine,top5_dropout,9,0.778,0.667,0,0,0.3
 1. Passive LLM (GPTCelltype),pi_passive_opencode-go_deepseek-v4.1-flash,top5_dropout,9,0.944,0.889,0,0,8.8
 2. Agentic Pi (Free Tools),pi_agentic_opencode-go_deepseek-v4.1-flash,top5_dropout,9,0.889,0.778,0,2.67,18.8
-3. Agentic Pi (+Lineage Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,top5_dropout,9,0.944,0.889,0,3.67,30.5
+3. Agentic Pi (+Panel),pi_agentic_panel_opencode-go_deepseek-v4.1-flash,top5_dropout,9,0.944,0.889,0,3.67,30.5
+4. Neuro-Symbolic Guardrail,pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash,top5_dropout,9,0.944,0.889,0,3.67,30.5

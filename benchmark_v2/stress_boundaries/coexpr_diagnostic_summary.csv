@@ -1,0 +1,6 @@
+﻿scenario,ground_truth_mechanism,n_clusters,n_flagged,cluster_alert_rate,median_amb_coexpr,median_amb_cond_max,median_amb_or,median_spearman_r,mech_acc_given_alert
+physical_doublet_100,PHYSICAL_DOUBLET,66,66,1,0.66,0.893,0.8522,-0.119,
+physical_doublet_50,PHYSICAL_DOUBLET,66,53,0.803,0.34,0.82,0.5051,-0.324,
+physical_doublet_30,PHYSICAL_DOUBLET,66,25,0.3788,0.25,0.812,0.457,-0.313,
+underclustered_mix_50_50,UNDER_CLUSTERED_MIXTURE,66,32,0.4848,0.015,0.032,0.0096,-0.76,
+underclustered_mix_70_30,UNDER_CLUSTERED_MIXTURE,66,18,0.2727,0.025,0.089,0.0119,-0.714,

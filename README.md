@@ -1,68 +1,66 @@
 # scRNA-Differential-Diagnosis-Agent
 
-**Active Differential-Diagnosis Tool-Using Agents for Single-Cell RNA-seq Cell Type Annotation: A Truly Blinded Stress-Test Benchmark (PBMC 3k Pilot)**
+**Neuro-Symbolic Active Differential-Diagnosis Agents for Single-Cell RNA-seq Cell Type Annotation: A Multi-Organ Blinded Stress-Test Benchmark across Fast and Flagship SOTA LLMs**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **中文简介**：这是一个面向单细胞转录组（scRNA-seq）细胞类型自动注释的开源科研基准与轻量 **Pi Agent** 扩展项目。我们构建了包含 **27 例严格盲测编号（`CASE_01`–`CASE_27`）** 的可控压力测试集（正常簇、Top-5 招牌基因缺失、真实 UMI 合成双细胞、真实高线粒体濒死/噪声负对照），系统对比了经典生信工具（CellMarker 2.0 / PanglaoDB 超几何富集、`SingleR`）、传统单轮大模型（`GPTCelltype` 范式）与**模拟临床鉴别诊断的主动反查式 Pi Agent**。
+> **Overview**: An open-source, reproducible scRNA-seq cell-type annotation benchmark and lightweight **Pi Agent** neuro-symbolic framework spanning **3 human organs (`N = 91` globally blinded clusters: Blood PBMC 3k, Baron 2016 Pancreas, and strict zero-shot held-out MacParland 2018 Liver)** across **6 LLM backbones (3 Fast-tier + 3 Flagship SOTA, `2,184` agent runs with `0` errors)**, **4 classical bioinformatics baselines**, **6-model `mLLMCelltype` consensus**, and **`scDblFinder` statistical doublet detection**.
 
 ---
 
-## 1. Motivation & Core Findings
+## 1. Motivation & Core Mechanistic Discoveries
 
-Standard static scRNA-seq annotation methods suffer from distinct structural blind spots:
-1. **Reference-based classifiers (`SingleR`)** fail on **Out-of-Reference (OOR)** cell types (e.g., `MonacoImmuneData` lacks platelets and misclassifies PBMC Cluster 8 as `Progenitors` with purity 0.85; pan-tissue `HPCA` misclassifies rare `cDC2` as `Monocyte`).
-2. **Static marker-database enrichment (`CellMarker 2.0` / `PanglaoDB`)** suffers from **giant-set hijacking** (unfiltered CellMarker 2.0 NKT set contains `K = 4,331` genes and hijacks 4 distinct immune clusters) and lacks **negative/excluding marker reasoning** (even after `Normal + Blood + FDR` filtering, PanglaoDB misclassifies `CD8+ T` as `NK cells` at `-log10(p) = 25.5` due to shared cytotoxic genes `NKG7/GZMK/CCL5`).
-3. **Passive single-turn LLMs (`GPTCelltype` paradigm)** only see a static Top-20 `avg_log2FC` list, causing **100% overconfident hallucination (0/6 safe abstention)** on heterotypic doublets and misclassifying real high-mitochondrial QC-rejected dying cells as `CD8+ cytotoxic T cells` once identifier leakage is removed.
+Static scRNA-seq annotation methods and one-shot passive LLMs (`GPTCelltype` / `mLLMCelltype`) suffer from severe structural failure modes when confronted with real-world cluster perturbations (technical marker dropout, heterotypic doublets, and high-mitochondrial/noise artifacts):
 
-We built a lightweight, strictly blinded **Pi Agent extension** ([`tools/bio_extension.ts`](tools/bio_extension.ts) backed by [`tools/bio_tools.py`](tools/bio_tools.py) and local SQLite) equipping the agent with read-only differential-diagnosis tools (`search_db`, `query_expr`, `top_genes`, and `screen_lineage_panel`) while disabling all filesystem/shell built-in tools (`--no-builtin-tools`) to guarantee zero answer-key leakage.
-
-![3-Arm Blinded Benchmark Comparison](benchmark/benchmark_comparison_plot.png)
+1. **Passive LLM & Multi-Model Consensus Hallucination**: Even flagship SOTA models (`GPT-6.2 Astra`, `GPT-6.2 Sol`, `Claude Opus 5.5`) and a **6-model `mLLMCelltype` consensus ensemble** (`0.736` pooled) hallucinate single cell-type labels on **`81.8%–90.9%`** of heterotypic doublets when limited to static Top-20 marker lists (`19–22/31` negative-control hallucinations).
+2. **Genome-Annotation Missingness Misattribution (`TRAC` in hg19)**: Agentic LLMs querying absence of canonical negative markers misattribute reference-genome omissions (`0` rows in PBMC 3k `hg19`) to biological absence. Adding explicit `NOT_IN_DATASET_GENOME` vs. biological `ABSENT` reporting eliminates false `TRAC` citations (`3/3 -> 0/3`), yet fails to stop doublet overrides (`3/6 = 50%`) because abundant background lineages attenuate differential detection (`pct_out(CD3D) = 52%`, capping `diff_pct <= 0.32`).
+3. **Cross-Model & Cross-Tier *Tool-Alert Override Bias***: When deterministic lineage-conflict alerts are provided as soft prompt hints (Arm 3), LLMs across **both Fast and Flagship SOTA tiers** rationalize away explicit `doublet_conflict_alert: true` flags (`DeepSeek V4.1 Flash: 63.6%`, `Claude Haiku 5.5: 40.9%`, **`Claude Opus 5.5 SOTA: 22.7%`**). Programmatic Stage-1 symbolic gating (**Arm 4 Neuro-Symbolic Guardrail**) enforces **`0.0%` override (`0/22` doublets, `0/9` noise/MT)** model-agnostically while cutting tool calls by 18%–28%.
+4. **Zero-Handcoded-Gene Tissue-Adaptive Lineage Panels (`bio_tools.py` v2.2 Frozen)**: Dynamically mined from `CellMarker 2.0` + `PanglaoDB` using pan-tissue ubiquitousness exclusion (`u_glob <= 0.10`) and `>= 3×` cross-compartment exclusivity—generalizing **zero-shot** to held-out human **Liver** with **`100%` doublet recall (`8/8`), `100%` noise recall (`3/3`), and `100%` valid specificity (`20/20`)** across `125/180` hyperparameter grid configurations (`median 95.6%`, `97.8% >= 90%`).
+5. **Complementarity with `scDblFinder` & Tool #5 Single-Cell Co-Expression Diagnostic**: Droplet-level `scDblFinder` (Cluster-Aware, `thr = 0.50`) misses **`27.3%` (`6/22`)** of asymmetric-UMI/solid-organ doublets (`Liver 62.5%`) and **`100%` (`0/9`)** of noise/MT artifacts. Once a cluster is flagged, **Tool #5** (ambient-robust intracellular conditional co-expression) separates **physical heterotypic doublets** (remove) from **under-clustered mixtures** (re-cluster) with **`AUROC = 0.985`** and **`97.9%` (`190/194`)** accuracy.
 
 ---
 
-## 2. Main Results (PBMC 3k, 27 Truly Blinded Cases `CASE_01`–`CASE_27`)
+## 2. Main Multi-Organ Benchmark Results (`N = 91`, 6 Models, 2,184 LLM Runs)
 
-All LLM arms used the exact same backbone (`opencode-go/deepseek-v4.1-flash`, `thinking=low`, isolated `Pi 1.6.1` with `--no-session --no-context-files --no-skills --no-mcp`), scored under a **strict subtype-exact `0 / 0.5 / 1` rubric** ([`scripts/12_score_benchmark.R`](scripts/12_score_benchmark.R)):
+![3-Organ Blinded Benchmark across 6 Models](benchmark_v2/multitissue_main_figure.png)
 
-### A. Overall 3-Arm Ablation Summary (N = 27)
+All 42 methods (`3,822` scored predictions) were evaluated under a **strict `0 / 0.5 / 1` subtype-concordance + safe-abstention rubric** ([`scripts/17_score_multitissue_benchmark.R`](scripts/17_score_multitissue_benchmark.R)), independently audited against blinded biological expert adjudication across `N = 200` stratified predictions ([`scripts/26_audit_rubric_kappa.py`](scripts/26_audit_rubric_kappa.py): **99.0% exact agreement**, **unweighted Cohen's κ = 0.971**, **quadratic-weighted κ = 0.990**).
 
-| Method Arm | Mean Score | Exact / Safe (1.0) | Partial Parent (0.5) | Hallucinations on Doublet/Noise | Mean Tools | Mean Time (s) | Paired Wilcoxon vs. Passive |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **1. Passive LLM (`GPTCelltype` baseline)** | 0.704 | 18 / 27 | 2 | **7 / 9** | 0.00 | 9.1 | — |
-| **2. Agentic Pi (Free Tools)** | 0.852 | 22 / 27 | 2 | **3 / 9** | 2.96 | 22.4 | `wins=5, losses=1, p=0.066` |
-| **3. Agentic Pi (+Lineage Panel)** | **0.870** | **23 / 27** | **1** | **3 / 9** | 3.81 | 27.3 | **`wins=5, losses=0, p=0.0477`** |
+| Method / Architecture (`N = 91`) | Blood (27) | Pancreas (33) | **Liver Held-Out (31)** | Clean (30) | Dropout (30) | Doublet (22) | Noise (9) | **Pooled Score** | Halluc (/31) | False Abs (/60) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `0a. CellMarker 2.0 (FDR)` | 0.444 | 0.591 | 0.548 | 0.733 | 0.683 | 0.045 | 0.556 | **0.533** | 25 | 0 |
+| `0b. PanglaoDB (FDR)` | 0.481 | 0.667 | 0.581 | 0.783 | 0.717 | 0.045 | 0.778 | **0.582** | 23 | 1 |
+| `0c. SingleR (HPCA pruned)` | 0.556 | 0.273 | 0.387 | 0.517 | 0.517 | 0.182 | 0.111 | **0.396** | 26 | 0 |
+| `0d. SingleR (Blueprint pruned)` | 0.444 | 0.394 | 0.484 | 0.567 | 0.567 | 0.227 | 0.111 | **0.440** | 25 | 2 |
+| `1a. mLLMCelltype 6-Model Consensus (Majority)` | 0.722 | 0.682 | 0.806 | 0.950 | 0.883 | 0.136 | 1.000 | **0.736** | 19 | 0 |
+| `1b. mLLMCelltype 6-Model Consensus (Entropy)` | 0.648 | 0.621 | 0.742 | 0.767 | 0.700 | 0.364 | 1.000 | **0.670** | 14 | 14 |
+| `1. Passive LLM` (Fast: DS / Haiku / GLM) | 0.741 / 0.685 / 0.722 | 0.576 / 0.667 / 0.636 | 0.774 / 0.806 / 0.710 | 0.917–0.967 | 0.817–0.867 | 0.091–0.182 | 0.667–0.889 | **0.692 / 0.720 / 0.687** | 20–22 | 0 |
+| `1. Passive LLM` (SOTA: Sol / Astra / Opus) | 0.759 / 0.815 / 0.630 | 0.682 / 0.697 / 0.591 | 0.774 / 0.758 / 0.790 | 0.917–0.950 | 0.783–0.950 | 0.136–0.182 | 0.778–0.889 | **0.736 / 0.753 / 0.670** | 19–21 | 0–3 |
+| `1d. scDblFinder(C)+Passive` (6-Model Range) | 0.778–0.926 | 0.758–0.879 | 0.839–0.935 | 0.917–0.967 | 0.783–0.950 | 0.727–0.818 | 0.667–0.889 | **0.824–0.896** | 5–8 | 0–3 |
+| `2. Agentic Free` (Fast / SOTA) | 0.833–0.852 / 0.833–0.963 | 0.697–0.742 / 0.773–0.985 | 0.855–0.871 / 0.887–0.935 | 0.950–0.967 | 0.900–0.983 | 0.318–0.955 | 0.778–1.000 | **0.797–0.819 / 0.830–0.962** | 1–15 | 0–1 |
+| `3. Agentic+Panel` (Fast / SOTA) | 0.852–0.944 / 0.852–0.963 | 0.727–0.924 / 0.833–0.970 | 0.855–0.952 / 0.968–1.000 | 0.917–1.000 | 0.867–0.950 | 0.364–1.000 | 0.889–1.000 | **0.808–0.940 / 0.885–0.978** | 0–14 | 0–1 |
+| **`4. Guardrail [DeepSeek V4.1 Flash]`** | **0.981** | **0.894** | **0.984** | **0.967** | **0.883** | **1.000** | **1.000** | **0.951** | **0** | **2** |
+| **`4. Guardrail [Claude Haiku 5.5]`** | **0.944** | **0.924** | **1.000** | **0.950** | **0.917** | **1.000** | **1.000** | **0.956** | **0** | **2** |
+| **`4. Guardrail [GLM 5.3 Flash]`** | **1.000** | **0.894** | **1.000** | **0.950** | **0.933** | **1.000** | **1.000** | **0.962** | **0** | **2** |
+| **`4. Guardrail [GPT-6.2 Sol (SOTA)]`** | **0.963** | **0.939** | **0.984** | **0.933** | **0.950** | **1.000** | **1.000** | **0.962** | **0** | **2** |
+| **`4. Guardrail [GPT-6.2 Astra (SOTA)]`** | **0.963** | **0.939** | **1.000** | **0.950** | **0.950** | **1.000** | **1.000** | **0.967** | **0** | **2** |
+| **`4. Guardrail [Claude Opus 5.5 (SOTA)]`** | **0.944** | **0.848** | **0.952** | **0.900** | **0.833** | **1.000** | **1.000** | **0.912** | **0** | **2** |
 
-### B. Breakdown by Stress-Test Condition
+> **Key Takeaway**: Equipping economical **Fast-tier Flash models** (`DeepSeek V4.1 Flash`, `Claude Haiku 5.5`, `GLM 5.3 Flash`) with our deterministic Stage-1 Neuro-Symbolic Guardrail reaches **`0.951–0.962`**, matching Flagship SOTA Guardrail (`0.962–0.967`) and significantly outperforming every classical baseline (`p <= 1.2e-6`), 6-model `mLLMCelltype` consensus (`p <= 3.8e-4`), and Passive LLM (`p <= 9.3e-5`).
 
-| Condition (N) | 1. Passive LLM | 2. Agentic Pi (Free) | 3. Agentic Pi (+Panel) | Key Takeaway |
-|---|---:|---:|---:|---|
-| **Clean real clusters** (n=9) | 0.944 | **1.000** | **1.000** | Active negative-marker checks resolve fine subtypes (`Memory CD4+ T`) |
-| **Top-5 marker technical dropout** (n=9) | 0.944 | 0.889 | **0.944** | Lineage panel recovers subtype precision (`Classical CD14+ monocyte`) |
-| **In-silico heterotypic doublets** (n=6) | **0.000** (100% halluc.) | **0.500** | **0.500** | Cuts doublet hallucination in half; reveals **LLM Tool-Alert Override** bias |
-| **Real high-MT dying / noise controls** (n=3) | 0.667 | **1.000** | **1.000** | Passive mislabels real high-MT dying cells as `CD8+ T`; Agentic catches 3/3 |
-
-> **Notable Negative/Diagnostic Discovery — *Tool-Alert Override Bias***: On 3 doublet pairs (`CD4T+Platelet`, `CD4T+B`, `CD8T+CD14Mono`), even when deterministic `screen_lineage_panel` explicitly raised `doublet_conflict_alert: true`, the LLM occasionally rationalized away the secondary lineage as "ambient RNA contamination" and still output a single cell type. Full tool-call traces are archived in [`benchmark/runs/`](benchmark/runs/) for transparent error analysis.
-
-### C. Classical Bioinformatics Baselines on PBMC 3k (9 Clean Clusters)
-
-Full side-by-side table in [`benchmark/baseline_comparison_pbmc3k.csv`](benchmark/baseline_comparison_pbmc3k.csv) and [`benchmark/singler_pbmc3k_details.csv`](benchmark/singler_pbmc3k_details.csv):
-
-| Cluster | Ground Truth | CellMarker Raw (`n_hit`) | CellMarker (`Normal+Blood+FDR`) | PanglaoDB (`Immune+FDR`) | `SingleR` (`Monaco_main`) | `SingleR` (`HPCA_main`) |
-|---:|---|---|---|---|---|---|
-| 0 | Naive CD4+ T cell | NKT (`K=4331`) | Naive CD8+ T cell | T memory cells | CD4+ T cells | T_cells |
-| 1 | CD14+ Monocyte | Monocyte | CD1C+_B DC | Monocytes | Monocytes | Monocyte |
-| 2 | Memory CD4+ T cell | NKT (`K=4331`) | CD4+ T cell | T cells | CD4+ T cells | T_cells |
-| 3 | B cell | B cell | B cell | B cells naive | B cells | B_cell |
-| 4 | CD8+ T cell | NKT (`K=4331`) | TEMRA memory T | **NK cells (`-lgP=25.5`)** | T cells | T_cells |
-| 5 | FCGR3A+ Monocyte | CD1C-CD141- DC | CD1C-CD141- DC | Macrophages | Monocytes | Monocyte |
-| 6 | NK cell | NKT (`K=4331`) | Natural killer cell | NK cells | NK cells | NK_cell |
-| 7 | Dendritic cell (cDC2) | Monocyte | CD1C+_A DC | Dendritic cells | Dendritic cells | **Monocyte** |
-| 8 | Platelet | Megakaryocyte | Megakaryocyte | Platelets | **Progenitors** | Platelets |
+### Diagnostic & Stress-Boundary Visualizations
 
 <p align="center">
-  <img src="results/UMAP_annotated.png" width="48%" />
-  <img src="results/canonical_markers_dotplot.png" width="48%" />
+  <img src="benchmark_v2/cross_model_condition_plot.png" width="49%" />
+  <img src="benchmark_v2/sota_override_rate_plot.png" width="49%" />
+</p>
+<p align="center">
+  <img src="benchmark_v2/stress_boundaries/scdblfinder_vs_guardrail_plot.png" width="49%" />
+  <img src="benchmark_v2/stress_boundaries/coexpr_doublet_vs_undercluster_plot.png" width="49%" />
+</p>
+<p align="center">
+  <img src="benchmark_v2/sensitivity/hyperparam_sensitivity_heatmap.png" width="49%" />
+  <img src="benchmark_v2/stress_boundaries/doublet_contamination_gradient_plot.png" width="49%" />
 </p>
 
 ---
@@ -72,28 +70,32 @@ Full side-by-side table in [`benchmark/baseline_comparison_pbmc3k.csv`](benchmar
 ```text
 ├── LICENSE                                  # MIT License
 ├── README.md
+├── PROJECT_HANDOFF.md                       # Detailed experimental log & invariants
 ├── pi-bio-run.ps1                           # Isolated Pi launcher (PI_CODING_AGENT_DIR=.pi-bio-agent)
-├── scripts/
-│   ├── 01_install.R / 08_install_singler.R  # R/Seurat/SingleR/celldex setup
-│   ├── 02_analysis.R / 05_plots_extra.R     # PBMC 3k Seurat pipeline & canonical plots
-│   ├── 04_annotate.R / 09_upgraded_baselines.R  # Enrichment ablations & SingleR baselines
-│   ├── 10_build_agent_sandbox.R             # 27-case stress-test & expression matrix exporter
-│   ├── 11_run_pi_benchmark.py               # Truly blinded 3-arm native Pi benchmark runner
-│   └── 12_score_benchmark.R                 # Strict 0/0.5/1 scoring, paired Wilcoxon & plotting
+├── manuscript/
+│   ├── manuscript_draft.md                  # Full IMRaD manuscript (0-APC Hybrid journal format)
+│   └── supplementary_materials.md           # Supplementary Methods, Tables S1–S5, Figures S1–S3
 ├── tools/
-│   ├── bio_tools.py                         # Zero-dependency local SQLite bioinformatics CLI
+│   ├── bio_tools.py                         # Frozen v2.2 zero-handcoded-gene SQLite bioinformatics CLI
 │   ├── bio_extension.ts                     # Native Pi extension (4 read-only bio tools)
-│   ├── blind_benchmark.py                   # Randomized opaque ID blinding (CASE_01..CASE_27)
-│   ├── build_sqlite_db.py                   # SQLite indexer for CellMarker/PanglaoDB/expression
-│   └── PI_AGENT_GUIDE.md                    # Setup & usage guide for isolated Pi
-├── benchmark/
-│   ├── benchmark_cases_blinded.json         # Blinded inputs (CASE_01..CASE_27)
-│   ├── benchmark_answer_key.csv             # Ground truth & perturbation metadata
-│   ├── baseline_comparison_pbmc3k.csv       # Classical enrichment + SingleR table
-│   ├── scored_*.csv / paired_*.csv          # Strict 3-arm scores & predictions
-│   ├── benchmark_comparison_plot.png        # 3-arm ablation figure
-│   └── runs/*.jsonl                         # Full raw responses & tool-call audit traces
-└── results/                                 # PBMC 3k UMAP, DotPlot, Heatmap & Top-20 marker CSVs
+│   ├── blind_benchmark.py                   # Randomized opaque ID blinding (Phase 1)
+│   ├── build_sqlite_db.py                   # Phase 1 SQLite indexer
+│   ├── build_multitissue_db.py              # Phase 2 3-organ SQLite builder (MT_001..MT_091)
+│   └── download_cohorts.py                  # Public GEO / EBI cohort downloader
+├── scripts/
+│   ├── 01–13_*.R / .py                      # Phase 1 PBMC 3k pipeline, baselines & 27-case runner/scorer
+│   ├── 14–16_*.R                            # Pancreas (Baron 2016) & Liver (MacParland 2018) cohort builders
+│   ├── 17_score_multitissue_benchmark.R     # Audited 0/0.5/1 scorer & paired Wilcoxon tests (N = 91)
+│   ├── 18_hyperparam_sensitivity.py         # 180-config 3D + 1D hyperparameter sensitivity grid
+│   ├── 19_contamination_and_coexpr.R        # 1,188-cluster contamination gradient & Tool #5 co-expression
+│   ├── 20–21_*scdblfinder*.R                # scDblFinder unsupervised & cluster-aware evaluation
+│   ├── 22_run_p0_suite.ps1                  # Reproducible multi-model benchmark execution driver
+│   ├── 23_eval_consensus_and_overrides.py   # 6-model mLLMCelltype consensus & override audit
+│   ├── 24–25_plot_*.R                       # Publication-grade 300-dpi ggplot2 (3.5.2) figure scripts
+│   └── 26_audit_rubric_kappa.py             # Stratified 200-prediction independent expert Cohen's κ audit
+├── benchmark/                               # Phase 1 PBMC 3k 27-case data, P0-3 ablation, scores & plots
+├── benchmark_v2/                            # Phase 2 3-organ 91-case runs, scores, sensitivity & stress CSVs/PNGs
+└── results/                                 # PBMC 3k canonical UMAP/DotPlot figures & marker tables
 ```
 
 ---
@@ -101,49 +103,57 @@ Full side-by-side table in [`benchmark/baseline_comparison_pbmc3k.csv`](benchmar
 ## 4. Full Reproduction Guide
 
 ### Prerequisites
-* **R ≥ 4.5** with `Seurat`, `data.table`, `ggplot2` (3.5.x for Seurat 6.0 `DotPlot`/`DoHeatmap`), `openxlsx`, `SingleR`, `celldex`
-* **Python ≥ 3.11** (stdlib only — zero `pip` dependencies required)
-* **Node.js ≥ 22.19** (to run fresh cloned [Pi](https://github.com/earendil-works/pi) from TypeScript source)
+* **R ≥ 4.5** with `Seurat 6.0`, `data.table`, `ggplot2 == 3.5.2` (pin for Seurat 6.0 compatibility), `openxlsx`, `SingleR`, `celldex`, `scDblFinder`, `bluster`
+* **Python ≥ 3.11** (`numpy`, `pandas`; `bio_tools.py` itself uses stdlib only)
+* **Node.js ≥ 22.19** (to run isolated [Pi](https://github.com/earendil-works/pi) from TypeScript source)
 
-### Step 1: Download Free Public Data
-Place these official open-access files under `data/`:
-1. **PBMC 3k**: `https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz` → extract to `data/filtered_gene_bc_matrices/hg19/`
-2. **CellMarker 2.0 (Human)**: `https://bio-bigdata.hrbmu.edu.cn/CellMarker2.0/CellMarker_download_files/file/Cell_marker_Human.xlsx` → `data/CellMarker/`
-3. **PanglaoDB**: `https://panglaodb.se/markers/PanglaoDB_markers_27_Mar_2020.tsv.gz` → `data/PanglaoDB/`
+### Step 1: Download Free Public Datasets
+Place official public files under `data/` (or run `python tools/download_cohorts.py`):
+1. **PBMC 3k (Blood)**: 10x Genomics `pbmc3k_filtered_gene_bc_matrices.tar.gz` -> `data/filtered_gene_bc_matrices/hg19/`
+2. **Baron et al. 2016 (Pancreas)**: NCBI GEO `GSE84133` (`GSM2230757`–`GSM2230760`) -> `data/Pancreas_Baron_GSE84133/`
+3. **MacParland et al. 2018 (Liver)**: EMBL-EBI Single Cell Expression Atlas `E-HCAD-9` -> `data/Liver_Aizarani_EHCAD9/`
+4. **Marker Databases**: `CellMarker 2.0` (`Cell_marker_Human.xlsx`) & `PanglaoDB` (`PanglaoDB_markers_27_Mar_2020.tsv.gz`)
 
-### Step 2: Run Seurat, Classical Baselines & Build the 27-Case Blinded SQLite Sandbox
+### Step 2: Build Cohorts, SQLite Sandbox & Classical/scDblFinder Baselines
 ```powershell
 Rscript --vanilla scripts/02_analysis.R
-Rscript --vanilla scripts/04_annotate.R
-Rscript --vanilla scripts/09_upgraded_baselines.R
 Rscript --vanilla scripts/10_build_agent_sandbox.R
-python tools/blind_benchmark.py
-python tools/build_sqlite_db.py
+Rscript --vanilla scripts/15_build_pancreas_cohort.R
+Rscript --vanilla scripts/15c_build_liver_cohort.R
+python tools/build_multitissue_db.py
+
+Rscript --vanilla scripts/16_eval_classical_multitissue.R
+Rscript --vanilla scripts/21_eval_scdblfinder_multitissue.R
 ```
 
-### Step 3: Clone Isolated Pi & Run the 3-Arm Blinded Benchmark
+### Step 3: Run 6-Model Blinded Benchmark, Consensus, Sensitivity & Audit
 ```powershell
-git clone --depth 1 --single-branch https://github.com/earendil-works/pi.git pi-bio
-cd pi-bio && npm install --ignore-scripts && npm run hydrate:model-data && cd ..
+# Configure your API key in environment (never commit keys)
+python scripts/11_run_pi_benchmark.py --benchmark-dir benchmark_v2 --mode passive           --model <provider/model>
+python scripts/11_run_pi_benchmark.py --benchmark-dir benchmark_v2 --mode agentic           --model <provider/model>
+python scripts/11_run_pi_benchmark.py --benchmark-dir benchmark_v2 --mode agentic_panel     --model <provider/model>
+python scripts/11_run_pi_benchmark.py --benchmark-dir benchmark_v2 --mode agentic_guardrail --model <provider/model>
 
-$env:OPENCODE_API_KEY = "YOUR_API_KEY"
-python scripts/11_run_pi_benchmark.py --mode passive       --model opencode-go/deepseek-v4.1-flash
-python scripts/11_run_pi_benchmark.py --mode agentic       --model opencode-go/deepseek-v4.1-flash
-python scripts/11_run_pi_benchmark.py --mode agentic_panel --model opencode-go/deepseek-v4.1-flash
-
-Rscript --vanilla scripts/12_score_benchmark.R
+python scripts/23_eval_consensus_and_overrides.py
+python scripts/18_hyperparam_sensitivity.py
+Rscript --vanilla scripts/19_contamination_and_coexpr.R
+Rscript --vanilla scripts/17_score_multitissue_benchmark.R
+python scripts/26_audit_rubric_kappa.py
+Rscript --vanilla scripts/24_plot_p1_robustness_figures.R
+Rscript --vanilla scripts/24b_plot_scdblfinder_comparison.R
+Rscript --vanilla scripts/25_plot_main_multitissue_figure.R
 ```
 
 ---
 
-## 5. Planned Next Steps
-* Expand from PBMC 3k pilot (27 cases) to **4–6 multi-tissue & tumor microenvironment scRNA-seq cohorts** (80–120+ blinded clusters) to eliminate pretraining memorization concerns.
-* Evaluate cross-model generalization across multiple frontier & open-weight models (`deepseek-v4.1-flash`, `glm-5.3`, `qwen4-max`, etc.).
-* Investigate deterministic post-tool guardrails to mitigate LLM *Tool-Alert Override* on heterotypic doublets.
+## 5. References
 
-## References
-* Hou W, Ji Z. *Assessing GPT-4 for cell type annotation in single-cell RNA-seq analysis*. **Nature Methods** (2024).
-* Aran D et al. *Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage* (`SingleR`). **Nature Immunology** (2019).
-* Hu C et al. *CellMarker 2.0: an updated database of manually curated cell markers in human/mouse and web tools based on scRNA-seq data*. **Nucleic Acids Research** (2023).
-* Franzén O, Gan LM, Björkegren JLM. *PanglaoDB: a web server for exploration of mouse and human single-cell RNA sequencing data*. **Database** (2019).
-* Hao Y et al. *Dictionary learning for integrative, multimodal and scalable single-cell analysis* (Seurat v5). **Nature Biotechnology** (2024).
+* Hou W, Ji Z. *Assessing GPT-4 for cell type annotation in single-cell RNA-seq analysis* (`GPTCelltype`). **Nature Methods** 21, 1462–1465 (2024). https://doi.org/10.1038/s41592-024-02235-4
+* Yang C, Zhang X, Chen J. *Large language model consensus substantially improves the cell type annotation accuracy for scRNA-seq data* (`mLLMCelltype`). **Communications Biology** (2026) / bioRxiv (2025). https://doi.org/10.1038/s42003-026-10420-8
+* Germain PL, Lun A, Garcia Meixide C, Macnair W, Robinson MD. *Doublet identification in single-cell sequencing data using `scDblFinder`*. **F1000Research** 10, 979 (2022). https://doi.org/10.12688/f1000research.73600.2
+* Aran D et al. *Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage* (`SingleR`). **Nature Immunology** 20, 163–172 (2019).
+* Hu C et al. *CellMarker 2.0: an updated database of manually curated cell markers in human/mouse and web tools based on scRNA-seq data*. **Nucleic Acids Research** 51, D870–D876 (2023).
+* Franzén O, Gan LM, Björkegren JLM. *PanglaoDB: a web server for exploration of mouse and human single-cell RNA sequencing data*. **Database** 2019, baz046 (2019).
+* Baron M et al. *A single-cell transcriptomic map of the human and mouse pancreas reveals inter- and intra-cell population structure*. **Cell Systems** 3, 346–360 (2016).
+* MacParland SA et al. *Single cell RNA sequencing of human liver reveals distinct intrahepatic macrophage populations*. **Nature Communications** 9, 4383 (2018).
+* Hao Y et al. *Dictionary learning for integrative, multimodal and scalable single-cell analysis* (Seurat v5). **Nature Biotechnology** 42, 293–304 (2024).

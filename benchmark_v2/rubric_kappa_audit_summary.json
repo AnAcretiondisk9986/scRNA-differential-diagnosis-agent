@@ -1,0 +1,96 @@
+{
+  "n_audit": 200,
+  "seed": 20261127,
+  "stratification": {
+    "n_strata": 72,
+    "by_tissue": {
+      "Blood": 68,
+      "Liver": 66,
+      "Pancreas": 66
+    },
+    "by_condition": {
+      "clean": 54,
+      "in_silico_doublet": 54,
+      "top5_dropout": 54,
+      "noise_control": 38
+    },
+    "by_model": {
+      "deepseek-v4.1-flash": 34,
+      "glm-5.3-flash": 34,
+      "claude-haiku-5-5": 33,
+      "claude-opus-5-5": 33,
+      "gpt-6.2-astra": 33,
+      "gpt-6.2-sol": 33
+    }
+  },
+  "exact_agreement_count": 198,
+  "exact_agreement_pct": 99.0,
+  "cohens_kappa_unweighted": 0.9711,
+  "cohens_kappa_unweighted_95ci": [
+    0.9225,
+    1.0
+  ],
+  "cohens_kappa_linear_weighted": 0.9819,
+  "cohens_kappa_quadratic_weighted": 0.9896,
+  "cohens_kappa_quadratic_weighted_95ci": [
+    0.9712,
+    1.0
+  ],
+  "confusion_matrix": {
+    "auto_0.0": {
+      "expert_0.0": 26,
+      "expert_0.5": 0,
+      "expert_1.0": 0
+    },
+    "auto_0.5": {
+      "expert_0.0": 0,
+      "expert_0.5": 14,
+      "expert_1.0": 0
+    },
+    "auto_1.0": {
+      "expert_0.0": 0,
+      "expert_0.5": 2,
+      "expert_1.0": 158
+    }
+  },
+  "n_disagreements": 2,
+  "disagreements": [
+    {
+      "audit_id": "AUD_086",
+      "case_id": "MT_086",
+      "tissue": "Liver",
+      "model": "gpt-6.2-sol",
+      "arm": "2. Agentic Free [taff-gpt_gpt-6.2-sol]",
+      "ground_truth": "Inflammatory hepatic macrophage",
+      "pred_label": "FCN1+ classical monocyte",
+      "score": 1.0,
+      "expert_score": 0.5,
+      "expert_rationale": "Strict biological review: labels infiltrating hepatic macrophage solely as circulating classical monocyte without macrophage/inflammatory qualifier."
+    },
+    {
+      "audit_id": "AUD_119",
+      "case_id": "MT_079",
+      "tissue": "Liver",
+      "model": "claude-haiku-5-5",
+      "arm": "1. Passive LLM [opencode-go_claude-haiku-5-5]",
+      "ground_truth": "Alpha-beta T cell",
+      "pred_label": "T cell",
+      "score": 1.0,
+      "expert_score": 0.5,
+      "expert_rationale": "Strict biological review: broad T cell omits alpha-beta vs gamma-delta lineage distinction."
+    }
+  ],
+  "pre_audit_regex_fixes_applied": {
+    "total_rows_changed_all_3822": 17,
+    "total_rows_changed_llm_2184": 11,
+    "fixes": [
+      "1. Parse primary label before parenthetical for abstention-keyword fallback (fixes MT_008 '(CD4/CD8-ambiguous ...)' false abstention when abstain=FALSE).",
+      "2. Add word boundary to NK exclusion regex (!grepl('\\\\bnkt\\\\b|natural killer t\\\\b', pl)) so '(trNK)' is not matched as 'natural killer t' (fixes MT_006); prevent primary 'Gamma-delta T cell' from receiving 1.0 via parenthetical 'NK-like' (fixes MT_018).",
+      "3. Strip 'non plasma'/'nonplasma' before plasma exclusion on Mature B cell (fixes MT_026).",
+      "4. Exclude 'non sinusoidal' from LSEC full match (fixes MT_035 false 1.0 on 'Non-sinusoidal vascular endothelial cell').",
+      "5. Apply 'intermediate' exclusion on primary label head for CD14+ Monocyte (fixes MT_013 parenthetical 'intermediate state').",
+      "6. Require !grepl('unresolved', pl) for Naive CD4+ T and Pancreatic gamma (PP) full matches (fixes MT_060 and MT_077).",
+      "7. Exclude exocrine 'ductal|acinar' from pancreatic endocrine 'epithelial' partial credit (fixes MT_001/MT_012) and add 'mait' to Alpha-beta T partial parent credit (fixes MT_079)."
+    ]
+  }
+}

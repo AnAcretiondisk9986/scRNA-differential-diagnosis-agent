@@ -1,0 +1,281 @@
+[
+  {
+    "case_id": "clean_hepatocyte",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 3126,
+    "markers_top20_by_log2fc": ["CYP2D6", "UGT1A8", "CYP4A22", "SLC22A7", "SLCO1B3", "CYP8B1", "APOC4-APOC2", "APOC3", "SLC25A47", "F9", "ABCC2", "RDH16", "CYP1A2", "SAA4", "IGFBP1", "AFM", "TTR", "MBL2", "PRODH2", "LOC101929829"],
+    "markers_top10_by_log2fc": ["CYP2D6", "UGT1A8", "CYP4A22", "SLC22A7", "SLCO1B3", "CYP8B1", "APOC4-APOC2", "APOC3", "SLC25A47", "F9"],
+    "markers_top20_by_specificity": ["TAT", "SAA4", "RARRES2", "CYP2E1", "HSD17B6", "PLG", "ALDOB", "C4B", "C1S", "C4A", "C9", "LEAP2", "VTN", "APCS", "AZGP1", "ANG", "APOB", "MGST1", "AGXT", "C3"]
+  },
+  {
+    "case_id": "dropout_hepatocyte",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 3126,
+    "markers_top20_by_log2fc": ["CYP8B1", "APOC4-APOC2", "APOC3", "SLC25A47", "F9", "ABCC2", "RDH16", "CYP1A2", "SAA4", "IGFBP1", "AFM", "TTR", "MBL2", "PRODH2", "LOC101929829", "APOA2", "LEAP2", "CYP3A4", "PRAP1", "APOA5"],
+    "markers_top10_by_log2fc": ["CYP8B1", "APOC4-APOC2", "APOC3", "SLC25A47", "F9", "ABCC2", "RDH16", "CYP1A2", "SAA4", "IGFBP1"],
+    "markers_top20_by_specificity": ["TAT", "SAA4", "RARRES2", "CYP2E1", "HSD17B6", "PLG", "ALDOB", "C4B", "C1S", "C4A", "C9", "LEAP2", "VTN", "APCS", "AZGP1", "ANG", "APOB", "MGST1", "AGXT", "C3"]
+  },
+  {
+    "case_id": "clean_cholangiocyte",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 112,
+    "markers_top20_by_log2fc": ["SYT8", "TFF1", "SMIM22", "SLC5A1", "SLC6A19", "FXYD3", "AGR2", "TACSTD2", "MUC5B", "CXCL6", "FXYD2", "CLDN4", "MMP7", "CHST4", "PRR15L", "CLDN10", "B3GNT3", "SFRP5", "KRT7", "RAB25"],
+    "markers_top10_by_log2fc": ["SYT8", "TFF1", "SMIM22", "SLC5A1", "SLC6A19", "FXYD3", "AGR2", "TACSTD2", "MUC5B", "CXCL6"],
+    "markers_top20_by_specificity": ["FXYD2", "ANXA4", "SPP1", "CD24", "KRT7", "LGALS4", "TM4SF4", "KRT8", "ELF3", "KRT18", "KRT19", "SH3YL1", "TACSTD2", "CLDN10", "SLPI", "SPINT2", "ATP1A1", "DEFB1", "CA2", "CLDN7"]
+  },
+  {
+    "case_id": "dropout_cholangiocyte",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 112,
+    "markers_top20_by_log2fc": ["FXYD3", "AGR2", "TACSTD2", "MUC5B", "CXCL6", "FXYD2", "CLDN4", "MMP7", "CHST4", "PRR15L", "CLDN10", "B3GNT3", "SFRP5", "KRT7", "RAB25", "KCNJ16", "EPCAM", "ANXA13", "PPAP2C", "KRT19"],
+    "markers_top10_by_log2fc": ["FXYD3", "AGR2", "TACSTD2", "MUC5B", "CXCL6", "FXYD2", "CLDN4", "MMP7", "CHST4", "PRR15L"],
+    "markers_top20_by_specificity": ["FXYD2", "ANXA4", "SPP1", "CD24", "KRT7", "LGALS4", "TM4SF4", "KRT8", "ELF3", "KRT18", "KRT19", "SH3YL1", "TACSTD2", "CLDN10", "SLPI", "SPINT2", "ATP1A1", "DEFB1", "CA2", "CLDN7"]
+  },
+  {
+    "case_id": "clean_lsec",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 604,
+    "markers_top20_by_log2fc": ["BMX", "CLEC14A", "FAM107A", "MGP", "SNCG", "PCDH17", "VWF", "CLDN5", "SPARCL1", "SOX18", "ECSCR", "NOTCH4", "EMCN", "EFNB2", "SLCO2A1", "MYCT1", "CCL14", "PTPRB", "ESAM", "NOSTRIN"],
+    "markers_top10_by_log2fc": ["BMX", "CLEC14A", "FAM107A", "MGP", "SNCG", "PCDH17", "VWF", "CLDN5", "SPARCL1", "SOX18"],
+    "markers_top20_by_specificity": ["GNG11", "IGFBP7", "CCL14", "TM4SF1", "ID3", "LIFR", "IFI27", "CLDN5", "ID1", "TIMP1", "EGFL7", "PTPRB", "CLEC3B", "HSPG2", "IL33", "TIMP3", "SDPR", "RAMP3", "NPDC1", "DNASE1L3"]
+  },
+  {
+    "case_id": "dropout_lsec",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 604,
+    "markers_top20_by_log2fc": ["PCDH17", "VWF", "CLDN5", "SPARCL1", "SOX18", "ECSCR", "NOTCH4", "EMCN", "EFNB2", "SLCO2A1", "MYCT1", "CCL14", "PTPRB", "ESAM", "NOSTRIN", "MMRN2", "TFPI2", "RAMP2", "BMPER", "RUNX1T1"],
+    "markers_top10_by_log2fc": ["PCDH17", "VWF", "CLDN5", "SPARCL1", "SOX18", "ECSCR", "NOTCH4", "EMCN", "EFNB2", "SLCO2A1"],
+    "markers_top20_by_specificity": ["GNG11", "IGFBP7", "CCL14", "TM4SF1", "ID3", "LIFR", "IFI27", "CLDN5", "ID1", "TIMP1", "EGFL7", "PTPRB", "CLEC3B", "HSPG2", "IL33", "TIMP3", "SDPR", "RAMP3", "NPDC1", "DNASE1L3"]
+  },
+  {
+    "case_id": "clean_hepatic_stellate",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 34,
+    "markers_top20_by_log2fc": ["DPT", "ACTG2", "CNN1", "SMOC2", "COL1A1", "LUM", "COL14A1", "THBS2", "MFAP4", "PODN", "COL3A1", "COL1A2", "CPZ", "GPR78", "TNC", "NGF", "DCN", "LMOD1", "HAND2", "HSPB6"],
+    "markers_top10_by_log2fc": ["DPT", "ACTG2", "CNN1", "SMOC2", "COL1A1", "LUM", "COL14A1", "THBS2", "MFAP4", "PODN"],
+    "markers_top20_by_specificity": ["MYL9", "TAGLN", "DCN", "COL3A1", "IGFBP7", "BGN", "COL1A2", "ACTA2", "COLEC11", "SPARC", "PPP1R14A", "PRKCDBP", "QSOX1", "TPM2", "CTGF", "COL6A2", "RBP1", "COL4A2", "IGFBP6", "COL4A1"]
+  },
+  {
+    "case_id": "dropout_hepatic_stellate",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 34,
+    "markers_top20_by_log2fc": ["LUM", "COL14A1", "THBS2", "MFAP4", "PODN", "COL3A1", "COL1A2", "CPZ", "GPR78", "TNC", "NGF", "DCN", "LMOD1", "HAND2", "HSPB6", "FBLN1", "GEM", "ANO3", "LOXL1", "HSPB2"],
+    "markers_top10_by_log2fc": ["LUM", "COL14A1", "THBS2", "MFAP4", "PODN", "COL3A1", "COL1A2", "CPZ", "GPR78", "TNC"],
+    "markers_top20_by_specificity": ["MYL9", "TAGLN", "DCN", "COL3A1", "IGFBP7", "BGN", "COL1A2", "ACTA2", "COLEC11", "SPARC", "PPP1R14A", "PRKCDBP", "QSOX1", "TPM2", "CTGF", "COL6A2", "RBP1", "COL4A2", "IGFBP6", "COL4A1"]
+  },
+  {
+    "case_id": "clean_kupffer_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 349,
+    "markers_top20_by_log2fc": ["NDST3", "CD5L", "MARCO", "SIGLEC1", "VCAM1", "TIMD4", "SDC3", "HMOX1", "TNFRSF21", "CXCR2P1", "FOLR2", "AXL", "CXCL12", "CR1", "MS4A7", "LILRB5", "ITLN1", "ADORA3", "FCGR3A", "C1QB"],
+    "markers_top10_by_log2fc": ["NDST3", "CD5L", "MARCO", "SIGLEC1", "VCAM1", "TIMD4", "SDC3", "HMOX1", "TNFRSF21", "CXCR2P1"],
+    "markers_top20_by_specificity": ["C1QB", "C1QA", "MARCO", "MS4A7", "AIF1", "C1QC", "CD5L", "CD163", "FCGR3A", "FCER1G", "TYROBP", "HMOX1", "MS4A6A", "RBP7", "LIPA", "CTSS", "LY96", "C1ORF162", "VCAM1", "LST1"]
+  },
+  {
+    "case_id": "dropout_kupffer_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 349,
+    "markers_top20_by_log2fc": ["TIMD4", "SDC3", "HMOX1", "TNFRSF21", "CXCR2P1", "FOLR2", "AXL", "CXCL12", "CR1", "MS4A7", "LILRB5", "ITLN1", "ADORA3", "FCGR3A", "C1QB", "RBP7", "CCDC151", "P2RY13", "CETP", "EBI3"],
+    "markers_top10_by_log2fc": ["TIMD4", "SDC3", "HMOX1", "TNFRSF21", "CXCR2P1", "FOLR2", "AXL", "CXCL12", "CR1", "MS4A7"],
+    "markers_top20_by_specificity": ["C1QB", "C1QA", "MS4A7", "AIF1", "C1QC", "CD163", "FCGR3A", "FCER1G", "TYROBP", "HMOX1", "MS4A6A", "RBP7", "LIPA", "CTSS", "LY96", "C1ORF162", "LST1", "SLC40A1", "MS4A4A", "HCLS1"]
+  },
+  {
+    "case_id": "clean_inflammatory_macrophage",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 768,
+    "markers_top20_by_log2fc": ["S100A12", "MNDA", "VCAN", "S100A8", "RNASE2", "S100A9", "LYZ", "FCN1", "CLEC4A", "IL8", "CSF3R", "PLAUR", "PLBD1", "IL1R2", "SLC11A1", "PRAM1", "FPR1", "C19ORF38", "CLEC4E", "ITGAM"],
+    "markers_top10_by_log2fc": ["S100A12", "MNDA", "VCAN", "S100A8", "RNASE2", "S100A9", "LYZ", "FCN1", "CLEC4A", "IL8"],
+    "markers_top20_by_specificity": ["LYZ", "AIF1", "TYROBP", "S100A9", "FCER1G", "S100A11", "C1ORF162", "CTSS", "S100A6", "S100A4", "LST1", "IFI30", "S100A8", "CD163", "MS4A6A", "CSTA", "VIM", "MNDA", "LAPTM5", "COTL1"]
+  },
+  {
+    "case_id": "dropout_inflammatory_macrophage",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 768,
+    "markers_top20_by_log2fc": ["S100A9", "LYZ", "FCN1", "CLEC4A", "IL8", "CSF3R", "PLAUR", "PLBD1", "IL1R2", "SLC11A1", "PRAM1", "FPR1", "C19ORF38", "CLEC4E", "ITGAM", "C5AR1", "CAPG", "FCGR2A", "PILRA", "FCGR1A"],
+    "markers_top10_by_log2fc": ["S100A9", "LYZ", "FCN1", "CLEC4A", "IL8", "CSF3R", "PLAUR", "PLBD1", "IL1R2", "SLC11A1"],
+    "markers_top20_by_specificity": ["LYZ", "AIF1", "TYROBP", "S100A9", "FCER1G", "S100A11", "C1ORF162", "CTSS", "S100A6", "S100A4", "LST1", "IFI30", "CD163", "MS4A6A", "CSTA", "VIM", "LAPTM5", "COTL1", "RNASE6", "PYCARD"]
+  },
+  {
+    "case_id": "clean_ab_t_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 938,
+    "markers_top20_by_log2fc": ["CD3G", "CD3D", "CD8A", "IL7R", "CD8B", "TRAC", "TRGC2", "GPR171", "CD6", "BCL11B", "KLRG1", "TRAT1", "CD2", "CD3E", "GZMH", "SIT1", "TRBC2", "LCK", "SPOCK2", "TC2N"],
+    "markers_top10_by_log2fc": ["CD3G", "CD3D", "CD8A", "IL7R", "CD8B", "TRAC", "TRGC2", "GPR171", "CD6", "BCL11B"],
+    "markers_top20_by_specificity": ["CD3D", "TRAC", "IL32", "CD3E", "GZMA", "CORO1B", "HCST", "S100A4", "CXCR4", "CD2", "CORO1A", "PTPRCAP", "NKG7", "CCL5", "TRBC2", "CD52", "CD69", "CST7", "IFITM1", "S100A6"]
+  },
+  {
+    "case_id": "dropout_ab_t_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 938,
+    "markers_top20_by_log2fc": ["TRAC", "TRGC2", "GPR171", "CD6", "BCL11B", "KLRG1", "TRAT1", "CD2", "CD3E", "GZMH", "SIT1", "TRBC2", "LCK", "SPOCK2", "TC2N", "LYAR", "LTB", "HOPX", "IL32", "LAT"],
+    "markers_top10_by_log2fc": ["TRAC", "TRGC2", "GPR171", "CD6", "BCL11B", "KLRG1", "TRAT1", "CD2", "CD3E", "GZMH"],
+    "markers_top20_by_specificity": ["TRAC", "IL32", "CD3E", "GZMA", "CORO1B", "HCST", "S100A4", "CXCR4", "CD2", "CORO1A", "PTPRCAP", "NKG7", "CCL5", "TRBC2", "CD52", "CD69", "CST7", "IFITM1", "S100A6", "ACAP1"]
+  },
+  {
+    "case_id": "clean_nk_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 482,
+    "markers_top20_by_log2fc": ["SH2D1B", "KLRC1", "KLRF1", "CLIC3", "TXK", "XCL1", "IL2RB", "XCL2", "TMIGD2", "CD160", "NKG2-E", "CD7", "KLRC3", "P2RY11", "TRDC", "CMC1", "CD247", "PTGDR", "NKG7", "SPON2"],
+    "markers_top10_by_log2fc": ["SH2D1B", "KLRC1", "KLRF1", "CLIC3", "TXK", "XCL1", "IL2RB", "XCL2", "TMIGD2", "CD160"],
+    "markers_top20_by_specificity": ["KLRB1", "KLRF1", "CD7", "KLRD1", "NKG7", "CMC1", "XCL2", "TYROBP", "KLRC1", "FCER1G", "PTPRCAP", "GZMA", "CCL4", "CCL3", "HCST", "IL2RB", "CD160", "GZMK", "CORO1B", "CD247"]
+  },
+  {
+    "case_id": "dropout_nk_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 482,
+    "markers_top20_by_log2fc": ["XCL1", "IL2RB", "XCL2", "TMIGD2", "CD160", "NKG2-E", "CD7", "KLRC3", "P2RY11", "TRDC", "CMC1", "CD247", "PTGDR", "NKG7", "SPON2", "TOX", "KLRD1", "EOMES", "MATK", "KLRK1"],
+    "markers_top10_by_log2fc": ["XCL1", "IL2RB", "XCL2", "TMIGD2", "CD160", "NKG2-E", "CD7", "KLRC3", "P2RY11", "TRDC"],
+    "markers_top20_by_specificity": ["KLRB1", "CD7", "KLRD1", "NKG7", "CMC1", "XCL2", "TYROBP", "FCER1G", "PTPRCAP", "GZMA", "CCL4", "CCL3", "HCST", "IL2RB", "CD160", "GZMK", "CORO1B", "CD247", "IFITM1", "CST7"]
+  },
+  {
+    "case_id": "clean_mature_b_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 124,
+    "markers_top20_by_log2fc": ["IGHD", "TCL1A", "MS4A1", "TNFRSF13C", "VPREB3", "FAM129C", "BANK1", "FCRLA", "CD22", "BLK", "CD79A", "AFF3", "BCL11A", "CD79B", "ADAM28", "ARHGAP24", "BIRC3", "P2RX5", "NAPSB", "LTB"],
+    "markers_top10_by_log2fc": ["IGHD", "TCL1A", "MS4A1", "TNFRSF13C", "VPREB3", "FAM129C", "BANK1", "FCRLA", "CD22", "BLK"],
+    "markers_top20_by_specificity": ["CD79A", "CD79B", "CD37", "CD52", "LTB", "HLA-DPA1", "CD74", "MS4A1", "CXCR4", "HLA-DRA", "HLA-DQB1", "BIRC3", "PTPRCAP", "KLF2", "LAPTM5", "RPL29P4", "TSC22D3", "IGHD", "RPL29P11", "JUNB"]
+  },
+  {
+    "case_id": "dropout_mature_b_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 124,
+    "markers_top20_by_log2fc": ["FAM129C", "BANK1", "FCRLA", "CD22", "BLK", "CD79A", "AFF3", "BCL11A", "CD79B", "ADAM28", "ARHGAP24", "BIRC3", "P2RX5", "NAPSB", "LTB", "CD37", "SELL", "IRF8", "HLA-DQB1", "CD52"],
+    "markers_top10_by_log2fc": ["FAM129C", "BANK1", "FCRLA", "CD22", "BLK", "CD79A", "AFF3", "BCL11A", "CD79B", "ADAM28"],
+    "markers_top20_by_specificity": ["CD79A", "CD79B", "CD37", "CD52", "LTB", "HLA-DPA1", "CD74", "CXCR4", "HLA-DRA", "HLA-DQB1", "BIRC3", "PTPRCAP", "KLF2", "LAPTM5", "RPL29P4", "TSC22D3", "RPL29P11", "JUNB", "IRF8", "TXNIP"]
+  },
+  {
+    "case_id": "clean_plasma_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 496,
+    "markers_top20_by_log2fc": ["IGHGP", "TNFRSF17", "IGLC3", "IGHG2", "IGHG4", "IGHM", "IGHG1", "MZB1", "IGHG3", "IGKC", "IGLL5", "IGJ", "MYBL2", "IGLC2", "IGHA1", "DERL3", "IGHA2", "TNFRSF13B", "RRM2", "FCRL5"],
+    "markers_top10_by_log2fc": ["IGHGP", "TNFRSF17", "IGLC3", "IGHG2", "IGHG4", "IGHM", "IGHG1", "MZB1", "IGHG3", "IGKC"],
+    "markers_top20_by_specificity": ["MZB1", "IGJ", "IGLL5", "TXNDC5", "BLOC1S5-TXNDC5", "IGLC1", "ISG20", "FKBP11", "PIM2", "TNFRSF17", "IGKC", "ITM2C", "SEC11C", "DERL3", "IGHM", "CYBA", "SDF2L1", "SSR3", "UBE2J1", "POU2AF1"]
+  },
+  {
+    "case_id": "dropout_plasma_cell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 496,
+    "markers_top20_by_log2fc": ["IGHM", "IGHG1", "MZB1", "IGHG3", "IGKC", "IGLL5", "IGJ", "MYBL2", "IGLC2", "IGHA1", "DERL3", "IGHA2", "TNFRSF13B", "RRM2", "FCRL5", "POU2AF1", "ABCB9", "PNOC", "TXNDC5", "MKI67"],
+    "markers_top10_by_log2fc": ["IGHM", "IGHG1", "MZB1", "IGHG3", "IGKC", "IGLL5", "IGJ", "MYBL2", "IGLC2", "IGHA1"],
+    "markers_top20_by_specificity": ["MZB1", "IGJ", "IGLL5", "TXNDC5", "BLOC1S5-TXNDC5", "IGLC1", "ISG20", "FKBP11", "PIM2", "IGKC", "ITM2C", "SEC11C", "DERL3", "IGHM", "CYBA", "SDF2L1", "SSR3", "UBE2J1", "POU2AF1", "RPL22L1"]
+  },
+  {
+    "case_id": "doublet_hepatocyte_cholangiocyte",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["DCDC2", "ANXA13", "RAB25", "SOX9", "PRR15L", "SCGN", "CLDN10", "SEZ6L2", "KRT7", "KRT19", "TACSTD2", "PPAP2C", "CLDN4", "PDZK1IP1", "EHF", "FXYD2", "CHST4", "EPCAM", "SLC5A1", "SMIM22"],
+    "markers_top10_by_log2fc": ["DCDC2", "ANXA13", "RAB25", "SOX9", "PRR15L", "SCGN", "CLDN10", "SEZ6L2", "KRT7", "KRT19"],
+    "markers_top20_by_specificity": ["FXYD2", "ANXA4", "SPP1", "KRT7", "CD24", "LGALS4", "ELF3", "KRT8", "TM4SF4", "KRT18", "TACSTD2", "SLPI", "KRT19", "SH3YL1", "DEFB1", "CLDN7", "ATP1B1", "CLDN10", "CA2", "FGGY"]
+  },
+  {
+    "case_id": "doublet_hepatocyte_kupffer",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["NDST3", "CD5L", "CR1", "MARCO", "CCDC151", "VCAM1", "ITLN1", "AXL", "SDC3", "FOLR2", "SIGLEC1", "ADORA3", "RBP7", "LILRB5", "EPB41L2", "TNFRSF21", "ME1", "CXCL12", "TIMD4", "GPNMB"],
+    "markers_top10_by_log2fc": ["NDST3", "CD5L", "CR1", "MARCO", "CCDC151", "VCAM1", "ITLN1", "AXL", "SDC3", "FOLR2"],
+    "markers_top20_by_specificity": ["MARCO", "C1QB", "C1QA", "AIF1", "CD5L", "CD163", "MS4A7", "C1QC", "FCER1G", "MS4A6A", "RBP7", "TYROBP", "CD68", "LIPA", "FCGR3A", "CTSS", "SLC40A1", "LY96", "VCAM1", "HMOX1"]
+  },
+  {
+    "case_id": "doublet_hepatocyte_lsec",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["MGP", "FAM107A", "EFNB2", "C1QTNF5", "MFRP", "BMPER", "CYYR1", "BTNL9", "CLEC3B", "CLEC14A", "CNTNAP3B", "C11ORF96", "MDK", "FAM167B", "MMRN2", "ECSCR", "NUAK1", "PRSS23", "NPY1R", "TEK"],
+    "markers_top10_by_log2fc": ["MGP", "FAM107A", "EFNB2", "C1QTNF5", "MFRP", "BMPER", "CYYR1", "BTNL9", "CLEC3B", "CLEC14A"],
+    "markers_top20_by_specificity": ["TM4SF1", "CCL14", "LIFR", "IGFBP7", "GNG11", "ID1", "ID3", "CLDN5", "IFI27", "HSPG2", "TIMP3", "DNASE1L3", "TIMP1", "PRSS23", "GPX3", "TFPI", "CLEC3B", "NPDC1", "IL6ST", "FCN3"]
+  },
+  {
+    "case_id": "doublet_hepatocyte_tcell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["IL7R", "SPOCK2", "LTB", "GSTA2", "UGT1A6", "FAM134B", "KLRG1", "SPP2", "CPN2", "CD2", "AGXT2", "FAM20C", "C1ORF53", "AKAP7", "UGT2B15", "LCK", "ANXA10", "MARC2", "AKR1D1", "HSD17B2"],
+    "markers_top10_by_log2fc": ["IL7R", "SPOCK2", "LTB", "GSTA2", "UGT1A6", "FAM134B", "KLRG1", "SPP2", "CPN2", "CD2"],
+    "markers_top20_by_specificity": ["CD3D", "IL32", "TRAC", "CORO1B", "PTPRCAP", "CXCR4", "CD3E", "LOC128125822", "PTP4A1", "ALDOB", "GZMA", "CD2", "CPB2", "MAT1A", "C3P1", "ADH1B", "AZGP1", "HSD17B6", "AGXT", "TAT"]
+  },
+  {
+    "case_id": "doublet_cholangiocyte_stellate",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["FBLN1", "PODN", "WISP2", "DPT", "MXRA8", "SMOC2", "PDE1A", "COL14A1", "LUM", "LOXL1", "COL1A2", "COL1A1", "MMP2", "CREB3L1", "DCN", "COL3A1", "PTN", "HSPB2", "CTHRC1", "COL5A1"],
+    "markers_top10_by_log2fc": ["FBLN1", "PODN", "WISP2", "DPT", "MXRA8", "SMOC2", "PDE1A", "COL14A1", "LUM", "LOXL1"],
+    "markers_top20_by_specificity": ["MYL9", "FXYD2", "DCN", "TAGLN", "COL3A1", "ANXA4", "IGFBP7", "CD24", "BGN", "SPP1", "COL1A2", "SPARC", "PRKCDBP", "ACTA2", "LGALS3BP", "TPM2", "PPP1R14A", "LGALS4", "KRT7", "QSOX1"]
+  },
+  {
+    "case_id": "doublet_lsec_kupffer",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["NDST3", "GPR85", "BMX", "MGP", "FAM107A", "CLEC14A", "CD5L", "SHE", "MARCO", "VCAM1", "CR1", "LXN", "SOX18", "NOTCH4", "MECOM", "SDC3", "ACVRL1", "JAM2", "HECW2", "AQP1"],
+    "markers_top10_by_log2fc": ["NDST3", "GPR85", "BMX", "MGP", "FAM107A", "CLEC14A", "CD5L", "SHE", "MARCO", "VCAM1"],
+    "markers_top20_by_specificity": ["C1QB", "C1QA", "MARCO", "CD5L", "IFI27", "MS4A6A", "GNG11", "CCL14", "IGFBP7", "AIF1", "LIFR", "TM4SF1", "ID3", "MS4A7", "RBP7", "CLDN5", "PTPRB", "MRC1", "LYVE1", "CD163"]
+  },
+  {
+    "case_id": "doublet_tcell_bcell",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["TCL1A", "IGHD", "TNFRSF13C", "MS4A1", "BLK", "VPREB3", "CD22", "CD79A", "BANK1", "AFF3", "ARHGAP24", "LTB", "CD79B", "BIRC3", "ADAM28", "P2RY10", "P2RX5", "CD37", "CD52", "HVCN1"],
+    "markers_top10_by_log2fc": ["TCL1A", "IGHD", "TNFRSF13C", "MS4A1", "BLK", "VPREB3", "CD22", "CD79A", "BANK1", "AFF3"],
+    "markers_top20_by_specificity": ["CD79A", "CD37", "LTB", "CD52", "CD79B", "PTPRCAP", "CD3D", "HLA-DPA1", "CXCR4", "CORO1B", "CD69", "CD3E", "HLA-DQB1", "TRAC", "CORO1A", "IL32", "CD48", "S100A4", "HLA-DRA", "MS4A1"]
+  },
+  {
+    "case_id": "doublet_kupffer_plasma",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["IGHG2", "IGLC3", "CD5L", "CXCR2P1", "MARCO", "FOLR2", "UBE2C", "IGHGP", "SDC3", "ADORA3", "TIMD4", "EPB41L2", "TNFRSF13B", "TYMS", "DERL3", "IGHG1", "VCAM1", "MZB1", "SIGLEC1", "CR1"],
+    "markers_top10_by_log2fc": ["IGHG2", "IGLC3", "CD5L", "CXCR2P1", "MARCO", "FOLR2", "UBE2C", "IGHGP", "SDC3", "ADORA3"],
+    "markers_top20_by_specificity": ["MZB1", "C1QB", "C1QA", "IGJ", "MARCO", "C1QC", "MS4A7", "IGLL5", "AIF1", "CD163", "FCER1G", "CD5L", "TYROBP", "LIPA", "TXNDC5", "RBP7", "MS4A6A", "FCGR3A", "HLA-DPA1", "HMOX1"]
+  },
+  {
+    "case_id": "noise_high_mt_artifact",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 100,
+    "markers_top20_by_log2fc": ["MTRNR2L1", "MTRNR2L6", "ENSG00000282017", "MTND1P23", "MT-ND3", "MTRNR2L8", "MTRNR2L12", "MT-ND2", "MTCO1P12", "MT-CYB", "MTATP6P1", "MT-ATP8", "MTND2P28", "MT-CO1", "MT-ND4", "MT-CO3", "MT-ATP6", "MT-ND1", "TAPBP", "MT-ND5"],
+    "markers_top10_by_log2fc": ["MTRNR2L1", "MTRNR2L6", "ENSG00000282017", "MTND1P23", "MT-ND3", "MTRNR2L8", "MTRNR2L12", "MT-ND2", "MTCO1P12", "MT-CYB"],
+    "markers_top20_by_specificity": ["MTRNR2L8", "MTCO1P12", "RPL9", "MTND1P23", "MTND2P28", "PTPRCAP", "CD74", "RPL3P4", "ENSG00000196656", "RPS4Y1", "RP11-152F13.10", "KMT2E", "RPL21P16", "CYBA", "CCL14", "TXNIP", "HSPA4L", "CERCAM", "CRX", "ODF2L"]
+  },
+  {
+    "case_id": "noise_pan_mixture",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 150,
+    "markers_top20_by_log2fc": ["MT-CO1", "MT-CO3", "MT-CO2", "MT-ND4", "MT-ATP6", "RPL41", "MT-CYB", "MT-ND3", "MT-ND2", "RPS27", "MT-ND1", "FTL", "RPLP1", "RPL10", "TMSB4X", "RPL34", "RPL13", "RPL13A", "RPL21", "RPL39"],
+    "markers_top10_by_log2fc": ["MT-CO1", "MT-CO3", "MT-CO2", "MT-ND4", "MT-ATP6", "RPL41", "MT-CYB", "MT-ND3", "MT-ND2", "RPS27"],
+    "markers_top20_by_specificity": ["GSTP1", "VIM", "CYBA", "S100A11", "S100A6", "JUNB", "CD74", "FOS", "ATL1", "HNRNPA1", "TSC22D3", "TMSB10", "ACTG1", "SH3BGRL", "FOSB", "HLA-DRA", "HLA-A", "LOC112694756", "ALDOA", "PABPC1"]
+  },
+  {
+    "case_id": "noise_random_bg",
+    "dataset": "liver_macparland",
+    "tissue": "Human liver (adult hepatic parenchyma, biliary, sinusoidal & immune compartments)",
+    "n_cells": 120,
+    "markers_top20_by_log2fc": ["ZNF576", "NUTF2", "KIAA1715", "PSIP1", "C2ORF74", "CHTOP", "SLCO2B1", "ERCC5", "EPB41L5", "PARP14", "CFL2", "BIVM-ERCC5", "CAPNS1", "STARD3", "PIGT", "UBL7", "DDX39B", "ETV6", "DPM1", "SMN2"],
+    "markers_top10_by_log2fc": ["ZNF576", "NUTF2", "KIAA1715", "PSIP1", "C2ORF74", "CHTOP", "SLCO2B1", "ERCC5", "EPB41L5", "PARP14"],
+    "markers_top20_by_specificity": ["ZNF576", "NUTF2", "KIAA1715", "PSIP1", "C2ORF74", "CHTOP", "SLCO2B1", "ERCC5", "EPB41L5", "PARP14", "CFL2", "BIVM-ERCC5", "CAPNS1", "STARD3", "PIGT", "UBL7", "DDX39B", "ETV6", "DPM1", "SMN2"]
+  }
+]

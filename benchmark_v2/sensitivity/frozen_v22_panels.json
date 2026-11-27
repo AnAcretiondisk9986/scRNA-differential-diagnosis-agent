@@ -1,0 +1,260 @@
+{
+  "Blood": {
+    "T_lineage": [
+      "CD4",
+      "CD8A",
+      "CD3D",
+      "CCR7",
+      "CD3E",
+      "IL7R",
+      "SELL",
+      "TCF7",
+      "CD8B",
+      "CD3G"
+    ],
+    "B_lineage": [
+      "CD19",
+      "MS4A1",
+      "CD27",
+      "CD79A",
+      "CD38",
+      "CD79B",
+      "TCL1A",
+      "MZB1",
+      "SDC1",
+      "JCHAIN"
+    ],
+    "NK_lineage": [
+      "NKG7",
+      "GNLY",
+      "KLRF1",
+      "KLRD1",
+      "KLRC1",
+      "GZMB",
+      "B3GAT1",
+      "XCL1",
+      "KLRK1",
+      "NCR3"
+    ],
+    "Myeloid_lineage": [
+      "CD14",
+      "LYZ",
+      "CD68",
+      "CD163",
+      "FCER1A",
+      "CD83",
+      "CD1C",
+      "S100A8",
+      "IL3RA",
+      "FCGR1A"
+    ],
+    "Platelet_lineage": [
+      "PPBP",
+      "ITGA2B",
+      "PF4",
+      "ITGB3",
+      "SELP",
+      "GP9",
+      "TUBB1",
+      "CXCR1",
+      "CCR3",
+      "CD226"
+    ]
+  },
+  "Pancreas": {
+    "Beta_endocrine": [
+      "INS",
+      "MAFA",
+      "NKX6-1",
+      "ADCYAP1",
+      "NPTX2",
+      "SYT13",
+      "DLK1",
+      "PFKFB2",
+      "BMP5",
+      "SMAD9"
+    ],
+    "Alpha_endocrine": [
+      "GCG",
+      "ARX",
+      "LOXL4",
+      "PLCE1",
+      "IRX2",
+      "GPR119",
+      "KLHL41",
+      "PTGER3",
+      "RFX6",
+      "FEV"
+    ],
+    "Delta_endocrine": [
+      "SST",
+      "BCHE",
+      "PRG4",
+      "LEPR",
+      "FRZB",
+      "POU3F1",
+      "LCORL",
+      "EHF",
+      "GABRG2",
+      "BHLHE41"
+    ],
+    "Gamma_endocrine": [
+      "PPY",
+      "PPY2P",
+      "PTGFR",
+      "SERTM1",
+      "APOBEC2",
+      "SLITRK6",
+      "EGR3",
+      "SEMA3E",
+      "ZNF503",
+      "CARTPT"
+    ],
+    "Acinar_exocrine": [
+      "PRSS1",
+      "AMY2B",
+      "CTRC",
+      "REG3A",
+      "CPA1",
+      "DUOXA2",
+      "CELA3A",
+      "CTRB2",
+      "CEL",
+      "REG1B"
+    ],
+    "Ductal_exocrine": [
+      "KRT19",
+      "KRT7",
+      "SOX9",
+      "CFTR",
+      "HNF1B",
+      "ANXA4",
+      "SLC3A1",
+      "VTCN1",
+      "TFF2",
+      "DCDC2"
+    ],
+    "Stellate_mesench": [
+      "INHBA",
+      "COL1A2",
+      "SFRP2",
+      "MMP11",
+      "TNFAIP6",
+      "COL6A3",
+      "PDGFRA",
+      "COL6A2",
+      "COL6A1",
+      "GPC6"
+    ],
+    "Endothelial": [
+      "VWF",
+      "PLVAP",
+      "KDR",
+      "CDH5",
+      "FLT1",
+      "ADIRF",
+      "CCL14",
+      "CCL23",
+      "FCN2",
+      "MYF6"
+    ],
+    "Immune_myeloid": [
+      "CD68",
+      "CD163",
+      "KIT",
+      "CD86",
+      "CD3E",
+      "CD14",
+      "BBS10",
+      "CD80",
+      "ESYT3",
+      "GP1BA"
+    ]
+  },
+  "Liver": {
+    "Hepatocyte": [
+      "ALB",
+      "AFP",
+      "TTR",
+      "CYP3A4",
+      "ASGR1",
+      "SERPINA1",
+      "HNF4A",
+      "CYP2C9",
+      "TAT",
+      "ARG1"
+    ],
+    "Cholangiocyte": [
+      "KRT7",
+      "SOX9",
+      "KRT19",
+      "CFTR",
+      "HNF1B",
+      "GGT1",
+      "FXYD2",
+      "LCN2",
+      "ELF3",
+      "SPP1"
+    ],
+    "Endothelial": [
+      "PECAM1",
+      "STAB2",
+      "LYVE1",
+      "CD34",
+      "CLEC4G",
+      "F8",
+      "VWF",
+      "KDR",
+      "FCN2",
+      "OIT3"
+    ],
+    "Stellate_mesench": [
+      "PDGFRA",
+      "ACTA2",
+      "COL1A1",
+      "HGF",
+      "PDGFRB",
+      "COL1A2",
+      "COLEC11",
+      "TAGLN",
+      "IGFBP3",
+      "IGFBP6"
+    ],
+    "Kupffer_myeloid": [
+      "CD68",
+      "CD14",
+      "CD163",
+      "S100A8",
+      "FCGR1A",
+      "CCR2",
+      "CLEC4F",
+      "MARCO",
+      "CD5L",
+      "VSIG4"
+    ],
+    "T_NK_lymphoid": [
+      "CD4",
+      "CD8A",
+      "CD7",
+      "CD3D",
+      "CD3E",
+      "KLRD1",
+      "CD69",
+      "KIR2DL1",
+      "CD244",
+      "KLRC2"
+    ],
+    "B_Plasma": [
+      "MS4A1",
+      "CD19",
+      "CD79A",
+      "MZB1",
+      "IGHA2",
+      "PAX5",
+      "JCHAIN",
+      "CD79B",
+      "SDC1",
+      "IGKC"
+    ]
+  }
+}

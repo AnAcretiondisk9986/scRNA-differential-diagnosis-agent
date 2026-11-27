@@ -1,0 +1,4 @@
+﻿tissue,dbl_rec_u,dbl_rec_c,val_spec_u,val_spec_c,noise_flag_u,mean_dbl_frac_on_doublets_u,mean_dbl_frac_on_doublets_c
+Pancreas,0.625,0.75,1,1,0,0.644,0.752
+Liver,0.5,0.625,1,1,0,0.567,0.719
+Blood,0.833,0.833,1,1,0,0.646,0.762

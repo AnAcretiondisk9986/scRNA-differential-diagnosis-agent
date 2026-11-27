@@ -1,0 +1,127 @@
+﻿arm,tissue,n_cases,mean_score,halluc_on_neg,false_abstain
+0a. CellMarker 2.0 (FDR),Blood,27,0.444,7,0
+0b. PanglaoDB (FDR),Blood,27,0.481,7,1
+0c. SingleR (HPCA pruned),Blood,27,0.556,6,0
+0d. SingleR (Blueprint pruned),Blood,27,0.444,8,2
+1. Passive LLM [opencode-go_claude-haiku-5-5],Blood,27,0.685,7,0
+1. Passive LLM [opencode-go_deepseek-v4.1-flash],Blood,27,0.741,6,0
+1. Passive LLM [opencode-go_glm-5.3-flash],Blood,27,0.722,7,0
+1. Passive LLM [taff-claude_claude-opus-5-5],Blood,27,0.63,6,1
+1. Passive LLM [taff-gpt_gpt-6.2-astra],Blood,27,0.815,4,0
+1. Passive LLM [taff-gpt_gpt-6.2-sol],Blood,27,0.759,5,0
+1a. mLLMCelltype Consensus (Majority Vote),Blood,27,0.722,5,0
+1b. mLLMCelltype Consensus (Entropy-Gated),Blood,27,0.648,5,3
+1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],Blood,27,0.87,2,0
+1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],Blood,27,0.889,2,0
+1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],Blood,27,0.907,2,0
+1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],Blood,27,0.778,2,1
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],Blood,27,0.926,1,0
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],Blood,27,0.907,1,0
+1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],Blood,27,0.87,2,0
+1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],Blood,27,0.889,2,0
+1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],Blood,27,0.907,2,0
+1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],Blood,27,0.778,2,1
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],Blood,27,0.926,1,0
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],Blood,27,0.907,1,0
+2. Agentic Free [opencode-go_claude-haiku-5-5],Blood,27,0.833,3,0
+2. Agentic Free [opencode-go_deepseek-v4.1-flash],Blood,27,0.852,3,0
+2. Agentic Free [opencode-go_glm-5.3-flash],Blood,27,0.852,2,0
+2. Agentic Free [taff-claude_claude-opus-5-5],Blood,27,0.833,3,0
+2. Agentic Free [taff-gpt_gpt-6.2-astra],Blood,27,0.963,0,0
+2. Agentic Free [taff-gpt_gpt-6.2-sol],Blood,27,0.944,0,0
+3. Agentic+Panel [opencode-go_claude-haiku-5-5],Blood,27,0.87,2,0
+3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],Blood,27,0.852,3,0
+3. Agentic+Panel [opencode-go_glm-5.3-flash],Blood,27,0.944,0,0
+3. Agentic+Panel [taff-claude_claude-opus-5-5],Blood,27,0.852,2,0
+3. Agentic+Panel [taff-gpt_gpt-6.2-astra],Blood,27,0.963,0,0
+3. Agentic+Panel [taff-gpt_gpt-6.2-sol],Blood,27,0.944,0,0
+4. Guardrail [opencode-go_claude-haiku-5-5],Blood,27,0.944,0,0
+4. Guardrail [opencode-go_deepseek-v4.1-flash],Blood,27,0.981,0,0
+4. Guardrail [opencode-go_glm-5.3-flash],Blood,27,1,0,0
+4. Guardrail [taff-claude_claude-opus-5-5],Blood,27,0.944,0,0
+4. Guardrail [taff-gpt_gpt-6.2-astra],Blood,27,0.963,0,0
+4. Guardrail [taff-gpt_gpt-6.2-sol],Blood,27,0.963,0,0
+0a. CellMarker 2.0 (FDR),Liver,31,0.548,9,0
+0b. PanglaoDB (FDR),Liver,31,0.581,9,0
+0c. SingleR (HPCA pruned),Liver,31,0.387,11,0
+0d. SingleR (Blueprint pruned),Liver,31,0.484,7,0
+1. Passive LLM [opencode-go_claude-haiku-5-5],Liver,31,0.806,6,0
+1. Passive LLM [opencode-go_deepseek-v4.1-flash],Liver,31,0.774,5,0
+1. Passive LLM [opencode-go_glm-5.3-flash],Liver,31,0.71,7,0
+1. Passive LLM [taff-claude_claude-opus-5-5],Liver,31,0.79,6,0
+1. Passive LLM [taff-gpt_gpt-6.2-astra],Liver,31,0.758,6,0
+1. Passive LLM [taff-gpt_gpt-6.2-sol],Liver,31,0.774,5,0
+1a. mLLMCelltype Consensus (Majority Vote),Liver,31,0.806,6,0
+1b. mLLMCelltype Consensus (Entropy-Gated),Liver,31,0.742,3,5
+1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],Liver,31,0.903,3,0
+1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],Liver,31,0.871,2,0
+1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],Liver,31,0.806,4,0
+1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],Liver,31,0.887,3,0
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],Liver,31,0.855,3,0
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],Liver,31,0.871,2,0
+1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],Liver,31,0.935,2,0
+1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],Liver,31,0.903,1,0
+1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],Liver,31,0.839,3,0
+1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],Liver,31,0.919,2,0
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],Liver,31,0.887,2,0
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],Liver,31,0.903,1,0
+2. Agentic Free [opencode-go_claude-haiku-5-5],Liver,31,0.871,4,0
+2. Agentic Free [opencode-go_deepseek-v4.1-flash],Liver,31,0.855,4,0
+2. Agentic Free [opencode-go_glm-5.3-flash],Liver,31,0.871,4,0
+2. Agentic Free [taff-claude_claude-opus-5-5],Liver,31,0.887,3,0
+2. Agentic Free [taff-gpt_gpt-6.2-astra],Liver,31,0.935,2,0
+2. Agentic Free [taff-gpt_gpt-6.2-sol],Liver,31,0.935,1,0
+3. Agentic+Panel [opencode-go_claude-haiku-5-5],Liver,31,0.903,3,0
+3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],Liver,31,0.855,4,0
+3. Agentic+Panel [opencode-go_glm-5.3-flash],Liver,31,0.952,0,0
+3. Agentic+Panel [taff-claude_claude-opus-5-5],Liver,31,0.968,0,0
+3. Agentic+Panel [taff-gpt_gpt-6.2-astra],Liver,31,1,0,0
+3. Agentic+Panel [taff-gpt_gpt-6.2-sol],Liver,31,1,0,0
+4. Guardrail [opencode-go_claude-haiku-5-5],Liver,31,1,0,0
+4. Guardrail [opencode-go_deepseek-v4.1-flash],Liver,31,0.984,0,0
+4. Guardrail [opencode-go_glm-5.3-flash],Liver,31,1,0,0
+4. Guardrail [taff-claude_claude-opus-5-5],Liver,31,0.952,0,0
+4. Guardrail [taff-gpt_gpt-6.2-astra],Liver,31,1,0,0
+4. Guardrail [taff-gpt_gpt-6.2-sol],Liver,31,0.984,0,0
+0a. CellMarker 2.0 (FDR),Pancreas,33,0.591,9,0
+0b. PanglaoDB (FDR),Pancreas,33,0.667,7,0
+0c. SingleR (HPCA pruned),Pancreas,33,0.273,9,0
+0d. SingleR (Blueprint pruned),Pancreas,33,0.394,10,0
+1. Passive LLM [opencode-go_claude-haiku-5-5],Pancreas,33,0.667,7,0
+1. Passive LLM [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.576,10,0
+1. Passive LLM [opencode-go_glm-5.3-flash],Pancreas,33,0.636,8,0
+1. Passive LLM [taff-claude_claude-opus-5-5],Pancreas,33,0.591,9,2
+1. Passive LLM [taff-gpt_gpt-6.2-astra],Pancreas,33,0.697,9,0
+1. Passive LLM [taff-gpt_gpt-6.2-sol],Pancreas,33,0.682,9,0
+1a. mLLMCelltype Consensus (Majority Vote),Pancreas,33,0.682,8,0
+1b. mLLMCelltype Consensus (Entropy-Gated),Pancreas,33,0.621,6,6
+1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],Pancreas,33,0.818,2,0
+1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.727,5,0
+1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],Pancreas,33,0.758,4,0
+1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],Pancreas,33,0.742,4,2
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],Pancreas,33,0.848,4,0
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],Pancreas,33,0.833,4,0
+1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],Pancreas,33,0.818,2,0
+1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.758,4,0
+1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],Pancreas,33,0.788,3,0
+1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],Pancreas,33,0.773,3,2
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],Pancreas,33,0.879,3,0
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],Pancreas,33,0.864,3,0
+2. Agentic Free [opencode-go_claude-haiku-5-5],Pancreas,33,0.697,8,0
+2. Agentic Free [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.712,7,0
+2. Agentic Free [opencode-go_glm-5.3-flash],Pancreas,33,0.742,6,1
+2. Agentic Free [taff-claude_claude-opus-5-5],Pancreas,33,0.773,7,0
+2. Agentic Free [taff-gpt_gpt-6.2-astra],Pancreas,33,0.985,0,0
+2. Agentic Free [taff-gpt_gpt-6.2-sol],Pancreas,33,0.985,0,0
+3. Agentic+Panel [opencode-go_claude-haiku-5-5],Pancreas,33,0.833,4,1
+3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.727,7,0
+3. Agentic+Panel [opencode-go_glm-5.3-flash],Pancreas,33,0.924,0,1
+3. Agentic+Panel [taff-claude_claude-opus-5-5],Pancreas,33,0.833,4,0
+3. Agentic+Panel [taff-gpt_gpt-6.2-astra],Pancreas,33,0.97,0,1
+3. Agentic+Panel [taff-gpt_gpt-6.2-sol],Pancreas,33,0.924,0,1
+4. Guardrail [opencode-go_claude-haiku-5-5],Pancreas,33,0.924,0,2
+4. Guardrail [opencode-go_deepseek-v4.1-flash],Pancreas,33,0.894,0,2
+4. Guardrail [opencode-go_glm-5.3-flash],Pancreas,33,0.894,0,2
+4. Guardrail [taff-claude_claude-opus-5-5],Pancreas,33,0.848,0,2
+4. Guardrail [taff-gpt_gpt-6.2-astra],Pancreas,33,0.939,0,2
+4. Guardrail [taff-gpt_gpt-6.2-sol],Pancreas,33,0.939,0,2

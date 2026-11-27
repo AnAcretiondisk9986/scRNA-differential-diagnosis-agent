@@ -1,0 +1,985 @@
+﻿scope,n_paired,guardrail_arm,comparator_arm,mean_guardrail,mean_comparator,delta,wins,ties,losses,wilcoxon_p
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],0a. CellMarker 2.0 (FDR),0.956,0.533,0.4231,47,42,2,8.491e-09
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],0a. CellMarker 2.0 (FDR),0.9444,0.4444,0.5,16,11,0,0.0002733
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],0a. CellMarker 2.0 (FDR),0.9242,0.5909,0.3333,14,17,2,0.006449
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],0a. CellMarker 2.0 (FDR),1,0.5484,0.4516,17,14,0,0.0001888
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],0b. PanglaoDB (FDR),0.956,0.5824,0.3736,42,47,2,7.65e-08
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],0b. PanglaoDB (FDR),0.9444,0.4815,0.463,15,12,0,0.0004432
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],0b. PanglaoDB (FDR),0.9242,0.6667,0.2576,11,20,2,0.02102
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],0b. PanglaoDB (FDR),1,0.5806,0.4194,16,15,0,0.0003025
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],0c. SingleR (HPCA pruned),0.956,0.3956,0.5604,63,28,0,8.213e-13
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],0c. SingleR (HPCA pruned),0.9444,0.5556,0.3889,15,12,0,0.0004827
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],0c. SingleR (HPCA pruned),0.9242,0.2727,0.6515,25,8,0,4.732e-06
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],0c. SingleR (HPCA pruned),1,0.3871,0.6129,23,8,0,1.38e-05
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],0d. SingleR (Blueprint pruned),0.956,0.4396,0.5165,63,26,2,2.433e-12
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],0d. SingleR (Blueprint pruned),0.9444,0.4444,0.5,17,10,0,0.0002036
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],0d. SingleR (Blueprint pruned),0.9242,0.3939,0.5303,25,6,2,1.895e-05
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],0d. SingleR (Blueprint pruned),1,0.4839,0.5161,21,10,0,3.811e-05
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.956,0.7198,0.2363,25,64,2,1.355e-05
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9444,0.6852,0.2593,8,18,1,0.01047
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9242,0.6667,0.2576,11,21,1,0.01188
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.956,0.6923,0.2637,29,58,4,7.862e-06
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9444,0.7407,0.2037,7,18,2,0.02715
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9242,0.5758,0.3485,14,17,2,0.004525
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],1,0.7742,0.2258,8,23,0,0.01028
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.956,0.6868,0.2692,27,60,4,1.334e-06
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.9444,0.7222,0.2222,7,18,2,0.01766
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.9242,0.6364,0.2879,11,20,2,0.00499
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],1,0.7097,0.2903,9,22,0,0.003353
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.956,0.6703,0.2857,32,56,3,3.742e-06
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.9444,0.6296,0.3148,10,17,0,0.004157
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.9242,0.5909,0.3333,15,15,3,0.006013
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],1,0.7903,0.2097,7,24,0,0.01471
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.956,0.7527,0.2033,23,65,3,0.000143
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9444,0.8148,0.1296,4,22,1,0.08969
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9242,0.697,0.2273,10,21,2,0.03498
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],1,0.7581,0.2419,9,22,0,0.006927
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.956,0.7363,0.2198,25,64,2,8.059e-05
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9444,0.7593,0.1852,5,22,0,0.03689
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9242,0.6818,0.2424,11,20,2,0.02933
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],1,0.7742,0.2258,9,22,0,0.007412
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.956,0.7363,0.2198,25,63,3,7.057e-05
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.9444,0.7222,0.2222,8,18,1,0.01762
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.9242,0.6818,0.2424,11,20,2,0.02933
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1a. mLLMCelltype Consensus (Majority Vote),1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.956,0.6703,0.2857,30,60,1,1.659e-06
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.9444,0.6481,0.2963,11,16,0,0.002964
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.9242,0.6212,0.303,11,21,1,0.004478
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),1,0.7419,0.2581,8,23,0,0.005962
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.956,0.8626,0.0934,12,77,2,0.01117
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9242,0.8182,0.1061,6,26,1,0.1653
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.956,0.8242,0.1319,17,70,4,0.003561
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9444,0.8889,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9242,0.7273,0.197,9,22,2,0.05808
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],1,0.871,0.129,5,26,0,0.05334
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.956,0.8187,0.1374,15,72,4,0.0008427
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9444,0.9074,0.037,2,23,2,0.5775
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9242,0.7576,0.1667,7,24,2,0.04674
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.956,0.8022,0.1538,20,68,3,0.001408
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9444,0.7778,0.1667,6,21,0,0.03201
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9242,0.7424,0.1818,10,20,3,0.07435
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.956,0.8736,0.0824,12,76,3,0.03609
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9444,0.9259,0.0185,1,25,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9242,0.8485,0.0758,5,26,2,0.4161
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],1,0.8548,0.1452,6,25,0,0.03201
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.956,0.8681,0.0879,13,76,2,0.02783
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9444,0.9074,0.037,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9242,0.8333,0.0909,6,25,2,0.3405
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],1,0.871,0.129,6,25,0,0.03054
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.956,0.8736,0.0824,11,78,2,0.01892
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9242,0.8182,0.1061,6,26,1,0.1653
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.956,0.8462,0.1099,15,72,4,0.009842
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9444,0.8889,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9242,0.7576,0.1667,8,23,2,0.09609
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],1,0.9032,0.0968,4,27,0,0.09467
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.956,0.8407,0.1154,13,74,4,0.002551
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9444,0.9074,0.037,2,23,2,0.5775
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9242,0.7879,0.1364,6,25,2,0.08297
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],1,0.8387,0.1613,5,26,0,0.03689
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.956,0.8242,0.1319,18,70,3,0.003759
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9444,0.7778,0.1667,6,21,0,0.03201
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9242,0.7727,0.1515,9,21,3,0.1217
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],1,0.9194,0.0806,3,28,0,0.1736
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.956,0.8956,0.0604,10,78,3,0.09672
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9444,0.9259,0.0185,1,25,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9242,0.8788,0.0455,4,27,2,0.6567
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],1,0.8871,0.1129,5,26,0,0.05334
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.956,0.8901,0.0659,11,78,2,0.07221
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9444,0.9074,0.037,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9242,0.8636,0.0606,5,26,2,0.5385
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],1,0.9032,0.0968,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.956,0.7967,0.1593,18,71,2,0.00117
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9444,0.8333,0.1111,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9242,0.697,0.2273,11,20,2,0.0388
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.956,0.8022,0.1538,18,70,3,0.0006155
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9444,0.8519,0.0926,4,21,2,0.1983
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9242,0.7121,0.2121,9,23,1,0.02673
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.956,0.8187,0.1374,17,71,3,0.002951
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.9444,0.8519,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.9242,0.7424,0.1818,9,22,2,0.0796
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.956,0.8297,0.1264,16,70,5,0.003689
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.9444,0.8333,0.1111,4,21,2,0.13
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.9242,0.7727,0.1515,8,22,3,0.1072
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.956,0.9615,-0.0055,3,84,4,0.9309
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9242,0.9848,-0.0606,1,29,3,0.2652
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.956,0.956,0,5,82,4,1
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9444,0.9444,0,1,25,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9242,0.9848,-0.0606,1,29,3,0.2652
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],1,0.9355,0.0645,3,28,0,0.1736
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.956,0.8681,0.0879,10,79,2,0.01322
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9242,0.8333,0.0909,5,26,2,0.2186
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.956,0.8077,0.1484,17,70,4,0.0006744
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9444,0.8519,0.0926,3,23,1,0.1859
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9242,0.7273,0.197,9,21,3,0.02884
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.956,0.9396,0.0165,6,81,4,0.5242
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9444,0.9444,0,2,23,2,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9242,0.9242,0,2,29,2,1
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],1,0.9516,0.0484,2,29,0,0.3711
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.956,0.8846,0.0714,13,73,5,0.05963
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9444,0.8519,0.0926,5,19,3,0.2199
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9242,0.8333,0.0909,6,25,2,0.3405
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],1,0.9677,0.0323,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.956,0.978,-0.022,0,88,3,0.1736
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9242,0.9697,-0.0455,0,31,2,0.3711
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.956,0.956,0,2,87,2,1
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9444,0.9444,0,0,27,0,
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9242,0.9242,0,2,29,2,1
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.956,0.9505,0.0055,3,85,3,0.8241
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9444,0.9815,-0.037,0,25,2,0.3458
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9242,0.8939,0.0303,2,30,1,0.5862
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.956,0.9615,-0.0055,2,85,4,0.8241
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.9444,1,-0.0556,0,24,3,0.1489
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.9242,0.8939,0.0303,2,30,1,0.5862
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [opencode-go_glm-5.3-flash],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-claude_claude-opus-5-5],0.956,0.9121,0.044,9,80,2,0.03666
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-claude_claude-opus-5-5],0.9444,0.9444,0,2,23,2,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-claude_claude-opus-5-5],0.9242,0.8485,0.0758,4,29,0,0.08897
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-claude_claude-opus-5-5],1,0.9516,0.0484,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.956,0.967,-0.011,0,89,2,0.3458
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9242,0.9394,-0.0152,0,32,1,1
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.956,0.9615,-0.0055,1,88,2,0.7728
+Blood,27,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9444,0.963,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9242,0.9394,-0.0152,0,32,1,1
+Liver,31,4. Guardrail [opencode-go_claude-haiku-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],0a. CellMarker 2.0 (FDR),0.9505,0.533,0.4176,50,37,4,2.2e-08
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],0a. CellMarker 2.0 (FDR),0.9815,0.4444,0.537,18,9,0,0.0001286
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],0a. CellMarker 2.0 (FDR),0.8939,0.5909,0.303,15,15,3,0.01972
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],0a. CellMarker 2.0 (FDR),0.9839,0.5484,0.4355,17,13,1,0.0002633
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],0b. PanglaoDB (FDR),0.9505,0.5824,0.3681,45,42,4,1.946e-07
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],0b. PanglaoDB (FDR),0.9815,0.4815,0.5,17,10,0,0.0002036
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],0b. PanglaoDB (FDR),0.8939,0.6667,0.2273,12,18,3,0.06098
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],0b. PanglaoDB (FDR),0.9839,0.5806,0.4032,16,14,1,0.0004332
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],0c. SingleR (HPCA pruned),0.9505,0.3956,0.5549,64,26,1,8.36e-13
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],0c. SingleR (HPCA pruned),0.9815,0.5556,0.4259,17,10,0,0.0001888
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],0c. SingleR (HPCA pruned),0.8939,0.2727,0.6212,24,9,0,7.635e-06
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],0c. SingleR (HPCA pruned),0.9839,0.3871,0.5968,23,7,1,1.871e-05
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],0d. SingleR (Blueprint pruned),0.9505,0.4396,0.511,64,23,4,3.911e-12
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],0d. SingleR (Blueprint pruned),0.9815,0.4444,0.537,19,8,0,8.945e-05
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],0d. SingleR (Blueprint pruned),0.8939,0.3939,0.5,24,6,3,4.532e-05
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],0d. SingleR (Blueprint pruned),0.9839,0.4839,0.5,21,9,1,5.971e-05
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9505,0.7198,0.2308,25,64,2,1.81e-05
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9815,0.6852,0.2963,9,18,0,0.006008
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.8939,0.6667,0.2273,10,22,1,0.02001
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9505,0.6923,0.2582,30,57,4,1.2e-05
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9815,0.7407,0.2407,8,18,1,0.01409
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.8939,0.5758,0.3182,14,17,2,0.008722
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9839,0.7742,0.2097,8,22,1,0.01409
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.9505,0.6868,0.2637,27,60,4,2.134e-06
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.9815,0.7222,0.2593,8,18,1,0.01047
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.8939,0.6364,0.2576,10,21,2,0.008664
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.9839,0.7097,0.2742,9,21,1,0.003921
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.9505,0.6703,0.2802,32,56,3,4.831e-06
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.9815,0.6296,0.3519,12,15,0,0.001855
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.8939,0.5909,0.303,13,18,2,0.0107
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.9839,0.7903,0.1935,7,23,1,0.01896
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9505,0.7527,0.1978,26,59,6,0.0003614
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9815,0.8148,0.1667,6,20,1,0.04611
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.8939,0.697,0.197,11,18,4,0.07964
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9839,0.7581,0.2258,9,21,1,0.01006
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9505,0.7363,0.2143,27,59,5,8.793e-05
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9815,0.7593,0.2222,7,20,0,0.01766
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.8939,0.6818,0.2121,11,18,4,0.03967
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9839,0.7742,0.2097,9,21,1,0.01199
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1a. mLLMCelltype Consensus (Majority Vote),0.9505,0.7363,0.2143,25,63,3,9.306e-05
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1a. mLLMCelltype Consensus (Majority Vote),0.9815,0.7222,0.2593,9,18,0,0.007412
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1a. mLLMCelltype Consensus (Majority Vote),0.8939,0.6818,0.2121,10,21,2,0.0484
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1a. mLLMCelltype Consensus (Majority Vote),0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.9505,0.6703,0.2802,30,59,2,1.904e-06
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.9815,0.6481,0.3333,11,16,0,0.002802
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.8939,0.6212,0.2727,11,21,1,0.009221
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.9839,0.7419,0.2419,8,22,1,0.007054
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9505,0.8626,0.0879,12,77,2,0.01395
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9815,0.8704,0.1111,4,23,0,0.09467
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.8939,0.8182,0.0758,5,27,1,0.2837
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9839,0.9032,0.0806,3,27,1,0.1859
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9505,0.8242,0.1264,18,69,4,0.004825
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9815,0.8889,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.8939,0.7273,0.1667,9,22,2,0.1035
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9839,0.871,0.1129,5,25,1,0.08628
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9505,0.8187,0.1319,15,72,4,0.001332
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9815,0.9074,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.8939,0.7576,0.1364,6,25,2,0.08297
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9505,0.8022,0.1484,20,68,3,0.001735
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9815,0.7778,0.2037,8,19,0,0.01154
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.8939,0.7424,0.1515,8,23,2,0.1303
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9839,0.8871,0.0968,4,26,1,0.129
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9505,0.8736,0.0769,15,70,6,0.07051
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9815,0.9259,0.0556,3,23,1,0.3447
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.8939,0.8485,0.0455,6,23,4,0.6711
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9839,0.8548,0.129,6,24,1,0.05644
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9505,0.8681,0.0824,15,71,5,0.03593
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9815,0.9074,0.0741,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.8939,0.8333,0.0606,6,23,4,0.4621
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9839,0.871,0.1129,6,24,1,0.06498
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9505,0.8736,0.0769,11,78,2,0.0235
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9815,0.8704,0.1111,4,23,0,0.09467
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.8939,0.8182,0.0758,5,27,1,0.2837
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9839,0.9355,0.0484,2,28,1,0.4142
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9505,0.8462,0.1044,16,71,4,0.01304
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9815,0.8889,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.8939,0.7576,0.1364,8,23,2,0.1676
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9839,0.9032,0.0806,4,26,1,0.1675
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9505,0.8407,0.1099,13,74,4,0.004017
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9815,0.9074,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.8939,0.7879,0.1061,5,26,2,0.1483
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9839,0.8387,0.1452,5,25,1,0.0455
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9505,0.8242,0.1264,18,70,3,0.004595
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9815,0.7778,0.2037,8,19,0,0.01154
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.8939,0.7727,0.1212,7,24,2,0.2117
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9839,0.9194,0.0645,3,27,1,0.2652
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9505,0.8956,0.0549,13,72,6,0.1713
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9815,0.9259,0.0556,3,23,1,0.3447
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.8939,0.8788,0.0152,5,24,4,0.9511
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9839,0.8871,0.0968,5,25,1,0.1048
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9505,0.8901,0.0604,13,73,5,0.09555
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9815,0.9074,0.0741,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.8939,0.8636,0.0303,5,24,4,0.715
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9839,0.9032,0.0806,5,25,1,0.1198
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9505,0.7967,0.1538,20,66,5,0.001307
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9815,0.8333,0.1481,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.8939,0.697,0.197,11,18,4,0.05501
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9839,0.871,0.1129,4,26,1,0.08969
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9505,0.8022,0.1484,19,68,4,0.001736
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9815,0.8519,0.1296,5,21,1,0.08628
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.8939,0.7121,0.1818,9,22,2,0.0796
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9839,0.8548,0.129,5,25,1,0.06599
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.9505,0.8187,0.1319,18,68,5,0.003631
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.9815,0.8519,0.1296,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.8939,0.7424,0.1515,9,20,4,0.1091
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.9839,0.871,0.1129,4,26,1,0.08969
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.9505,0.8297,0.1209,16,70,5,0.008345
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.9815,0.8333,0.1481,4,23,0,0.07186
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.8939,0.7727,0.1212,8,21,4,0.2233
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.9839,0.8871,0.0968,4,26,1,0.129
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9505,0.9615,-0.011,4,82,5,0.715
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9815,0.963,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.8939,0.9848,-0.0909,1,28,4,0.129
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9839,0.9355,0.0484,2,28,1,0.4142
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9505,0.956,-0.0055,6,80,5,0.7826
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9815,0.9444,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.8939,0.9848,-0.0909,1,28,4,0.129
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9839,0.9355,0.0484,3,27,1,0.3447
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9505,0.8681,0.0824,11,77,3,0.03319
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9815,0.8704,0.1111,4,23,0,0.09467
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.8939,0.8333,0.0606,4,27,2,0.484
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9839,0.9032,0.0806,3,27,1,0.1859
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9505,0.8077,0.1429,16,72,3,0.0009134
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9815,0.8519,0.1296,4,23,0,0.08897
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.8939,0.7273,0.1667,7,24,2,0.04674
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9839,0.8548,0.129,5,25,1,0.06599
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9505,0.9396,0.011,5,83,3,0.66
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9815,0.9444,0.037,3,23,1,0.4237
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.8939,0.9242,-0.0303,0,32,1,1
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9839,0.9516,0.0323,2,28,1,0.5862
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9505,0.8846,0.0659,13,73,5,0.111
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9815,0.8519,0.1296,5,21,1,0.08628
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.8939,0.8333,0.0606,6,24,3,0.6174
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9839,0.9677,0.0161,2,28,1,0.7728
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9505,0.978,-0.0275,1,86,4,0.1675
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9815,0.963,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.8939,0.9697,-0.0758,0,30,3,0.1736
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9505,0.956,-0.0055,3,85,3,0.8241
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9815,0.9444,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.8939,0.9242,-0.0303,1,30,2,0.5862
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.9505,0.956,-0.0055,3,85,3,0.8241
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.9815,0.9444,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.8939,0.9242,-0.0303,1,30,2,0.5862
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_glm-5.3-flash],0.9505,0.9615,-0.011,1,87,3,0.4237
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_glm-5.3-flash],0.9815,1,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_glm-5.3-flash],0.8939,0.8939,0,1,31,1,1
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [opencode-go_glm-5.3-flash],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.9505,0.9121,0.0385,8,82,1,0.02341
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.9815,0.9444,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.8939,0.8485,0.0455,3,30,0,0.1489
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.9839,0.9516,0.0323,3,27,1,0.4237
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9505,0.967,-0.0165,1,87,3,0.3447
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9815,0.963,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.8939,0.9394,-0.0455,0,31,2,0.3711
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9505,0.9615,-0.011,2,86,3,0.5716
+Blood,27,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9815,0.963,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.8939,0.9394,-0.0455,0,31,2,0.3711
+Liver,31,4. Guardrail [opencode-go_deepseek-v4.1-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9839,0.9839,0,1,29,1,1
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],0a. CellMarker 2.0 (FDR),0.9615,0.533,0.4286,50,38,3,1.525e-08
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],0a. CellMarker 2.0 (FDR),1,0.4444,0.5556,19,8,0,8.652e-05
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],0a. CellMarker 2.0 (FDR),0.8939,0.5909,0.303,14,16,3,0.0177
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],0a. CellMarker 2.0 (FDR),1,0.5484,0.4516,17,14,0,0.0001888
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],0b. PanglaoDB (FDR),0.9615,0.5824,0.3791,45,43,3,1.342e-07
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],0b. PanglaoDB (FDR),1,0.4815,0.5185,18,9,0,0.0001356
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],0b. PanglaoDB (FDR),0.8939,0.6667,0.2273,11,19,3,0.05235
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],0b. PanglaoDB (FDR),1,0.5806,0.4194,16,15,0,0.0003025
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],0c. SingleR (HPCA pruned),0.9615,0.3956,0.5659,65,26,0,4.174e-13
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],0c. SingleR (HPCA pruned),1,0.5556,0.4444,18,9,0,0.0001175
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],0c. SingleR (HPCA pruned),0.8939,0.2727,0.6212,24,9,0,7.635e-06
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],0c. SingleR (HPCA pruned),1,0.3871,0.6129,23,8,0,1.38e-05
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],0d. SingleR (Blueprint pruned),0.9615,0.4396,0.522,65,23,3,1.74e-12
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],0d. SingleR (Blueprint pruned),1,0.4444,0.5556,20,7,0,5.857e-05
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],0d. SingleR (Blueprint pruned),0.8939,0.3939,0.5,24,6,3,4.532e-05
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],0d. SingleR (Blueprint pruned),1,0.4839,0.5161,21,10,0,3.811e-05
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9615,0.7198,0.2418,26,64,1,1.206e-05
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],1,0.6852,0.3148,10,17,0,0.004157
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],0.8939,0.6667,0.2273,10,22,1,0.02001
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_claude-haiku-5-5],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9615,0.6923,0.2692,29,60,2,8.518e-06
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],1,0.7407,0.2593,8,19,0,0.01028
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.8939,0.5758,0.3182,13,18,2,0.007556
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_deepseek-v4.1-flash],1,0.7742,0.2258,8,23,0,0.01028
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.9615,0.6868,0.2747,27,62,2,1.605e-06
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_glm-5.3-flash],1,0.7222,0.2778,8,19,0,0.008334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_glm-5.3-flash],0.8939,0.6364,0.2576,10,21,2,0.008664
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [opencode-go_glm-5.3-flash],1,0.7097,0.2903,9,22,0,0.003353
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.9615,0.6703,0.2912,33,56,2,3.186e-06
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-claude_claude-opus-5-5],1,0.6296,0.3704,13,14,0,0.001212
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-claude_claude-opus-5-5],0.8939,0.5909,0.303,13,18,2,0.0107
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-claude_claude-opus-5-5],1,0.7903,0.2097,7,24,0,0.01471
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9615,0.7527,0.2088,25,63,3,0.0002779
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],1,0.8148,0.1852,6,21,0,0.03054
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.8939,0.697,0.197,10,20,3,0.08349
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-astra],1,0.7581,0.2419,9,22,0,0.006927
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9615,0.7363,0.2253,27,61,3,5.647e-05
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],1,0.7593,0.2407,8,19,0,0.01154
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.8939,0.6818,0.2121,10,20,3,0.0388
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1. Passive LLM [taff-gpt_gpt-6.2-sol],1,0.7742,0.2258,9,22,0,0.007412
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1a. mLLMCelltype Consensus (Majority Vote),0.9615,0.7363,0.2253,26,63,2,6.223e-05
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1a. mLLMCelltype Consensus (Majority Vote),1,0.7222,0.2778,10,17,0,0.004706
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1a. mLLMCelltype Consensus (Majority Vote),0.8939,0.6818,0.2121,10,21,2,0.0484
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1a. mLLMCelltype Consensus (Majority Vote),1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.9615,0.6703,0.2912,30,60,1,1.279e-06
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1b. mLLMCelltype Consensus (Entropy-Gated),1,0.6481,0.3519,11,16,0,0.002494
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1b. mLLMCelltype Consensus (Entropy-Gated),0.8939,0.6212,0.2727,11,21,1,0.009221
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1b. mLLMCelltype Consensus (Entropy-Gated),1,0.7419,0.2581,8,23,0,0.005962
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9615,0.8626,0.0989,13,77,1,0.007251
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],1,0.8704,0.1296,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.8939,0.8182,0.0758,5,27,1,0.2837
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9615,0.8242,0.1374,17,72,2,0.003263
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],1,0.8889,0.1111,4,23,0,0.09467
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.8939,0.7273,0.1667,8,23,2,0.09609
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],1,0.871,0.129,5,26,0,0.05334
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9615,0.8187,0.1429,15,74,2,0.0008817
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],1,0.9074,0.0926,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.8939,0.7576,0.1364,6,25,2,0.08297
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9615,0.8022,0.1593,21,68,2,0.001003
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],1,0.7778,0.2222,9,18,0,0.006927
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.8939,0.7424,0.1515,8,23,2,0.1303
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9615,0.8736,0.0879,14,74,3,0.04941
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],1,0.9259,0.0741,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.8939,0.8485,0.0455,5,25,3,0.7063
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],1,0.8548,0.1452,6,25,0,0.03201
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9615,0.8681,0.0934,15,73,3,0.0197
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],1,0.9074,0.0926,4,23,0,0.08897
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.8939,0.8333,0.0606,5,25,3,0.4634
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],1,0.871,0.129,6,25,0,0.03054
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9615,0.8736,0.0879,12,78,1,0.01184
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],1,0.8704,0.1296,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.8939,0.8182,0.0758,5,27,1,0.2837
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9615,0.8462,0.1154,15,74,2,0.008693
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],1,0.8889,0.1111,4,23,0,0.09467
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.8939,0.7576,0.1364,7,24,2,0.1582
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],1,0.9032,0.0968,4,27,0,0.09467
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9615,0.8407,0.1209,13,76,2,0.002582
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],1,0.9074,0.0926,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.8939,0.7879,0.1061,5,26,2,0.1483
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],1,0.8387,0.1613,5,26,0,0.03689
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9615,0.8242,0.1374,19,70,2,0.002583
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],1,0.7778,0.2222,9,18,0,0.006927
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.8939,0.7727,0.1212,7,24,2,0.2117
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],1,0.9194,0.0806,3,28,0,0.1736
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9615,0.8956,0.0659,12,76,3,0.1201
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],1,0.9259,0.0741,3,24,0,0.1736
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.8939,0.8788,0.0152,4,26,3,1
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],1,0.8871,0.1129,5,26,0,0.05334
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9615,0.8901,0.0714,13,75,3,0.05172
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],1,0.9074,0.0926,4,23,0,0.08897
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.8939,0.8636,0.0303,4,26,3,0.7252
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],1,0.9032,0.0968,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9615,0.7967,0.1648,20,68,3,0.0008644
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],1,0.8333,0.1667,6,21,0,0.03201
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],0.8939,0.697,0.197,10,20,3,0.05502
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_claude-haiku-5-5],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9615,0.8022,0.1593,19,70,2,0.001219
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],1,0.8519,0.1481,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.8939,0.7121,0.1818,9,22,2,0.0796
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.9615,0.8187,0.1429,18,70,3,0.002349
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_glm-5.3-flash],1,0.8519,0.1481,6,21,0,0.03054
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_glm-5.3-flash],0.8939,0.7424,0.1515,8,22,3,0.1072
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [opencode-go_glm-5.3-flash],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.9615,0.8297,0.1319,16,72,3,0.006748
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-claude_claude-opus-5-5],1,0.8333,0.1667,5,22,0,0.04771
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-claude_claude-opus-5-5],0.8939,0.7727,0.1212,7,23,3,0.2273
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9615,0.9615,0,4,84,3,0.93
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],1,0.963,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.8939,0.9848,-0.0909,0,30,3,0.1489
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-astra],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9615,0.956,0.0055,6,82,3,1
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],1,0.9444,0.0556,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.8939,0.9848,-0.0909,0,30,3,0.1489
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],2. Agentic Free [taff-gpt_gpt-6.2-sol],1,0.9355,0.0645,3,28,0,0.1736
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9615,0.8681,0.0934,13,75,3,0.02194
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],1,0.8704,0.1296,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.8939,0.8333,0.0606,5,25,3,0.4634
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9615,0.8077,0.1538,18,70,3,0.0006155
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],1,0.8519,0.1481,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.8939,0.7273,0.1667,8,22,3,0.0507
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9615,0.9396,0.022,6,83,2,0.3405
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],1,0.9444,0.0556,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.8939,0.9242,-0.0303,1,30,2,0.5862
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [opencode-go_glm-5.3-flash],1,0.9516,0.0484,2,29,0,0.3711
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9615,0.8846,0.0769,13,75,3,0.07732
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],1,0.8519,0.1481,5,22,0,0.05334
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.8939,0.8333,0.0606,6,24,3,0.6174
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-claude_claude-opus-5-5],1,0.9677,0.0323,2,29,0,0.3458
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9615,0.978,-0.0165,2,86,3,0.4076
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],1,0.963,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.8939,0.9697,-0.0758,0,30,3,0.1736
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9615,0.956,0.0055,3,87,1,0.8501
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],1,0.9444,0.0556,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.8939,0.9242,-0.0303,0,32,1,1
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.9615,0.956,0.0055,4,85,2,0.8241
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_claude-haiku-5-5],1,0.9444,0.0556,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_claude-haiku-5-5],0.8939,0.9242,-0.0303,1,30,2,0.5862
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_claude-haiku-5-5],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9615,0.9505,0.011,3,87,1,0.4237
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_deepseek-v4.1-flash],1,0.9815,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.8939,0.8939,0,1,31,1,1
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [opencode-go_deepseek-v4.1-flash],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.9615,0.9121,0.0495,9,82,0,0.003353
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-claude_claude-opus-5-5],1,0.9444,0.0556,3,24,0,0.1489
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-claude_claude-opus-5-5],0.8939,0.8485,0.0455,3,30,0,0.1489
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-claude_claude-opus-5-5],1,0.9516,0.0484,3,28,0,0.1489
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9615,0.967,-0.0055,2,87,2,0.8501
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],1,0.963,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],0.8939,0.9394,-0.0455,0,31,2,0.3711
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-astra],1,1,0,0,31,0,
+ALL,91,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9615,0.9615,0,3,86,2,1
+Blood,27,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],1,0.963,0.037,2,25,0,0.3458
+Pancreas,33,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],0.8939,0.9394,-0.0455,0,31,2,0.3711
+Liver,31,4. Guardrail [opencode-go_glm-5.3-flash],4. Guardrail [taff-gpt_gpt-6.2-sol],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],0a. CellMarker 2.0 (FDR),0.9121,0.533,0.3791,45,42,4,1.324e-07
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],0a. CellMarker 2.0 (FDR),0.9444,0.4444,0.5,17,10,0,0.0002036
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],0a. CellMarker 2.0 (FDR),0.8485,0.5909,0.2576,12,18,3,0.0326
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],0a. CellMarker 2.0 (FDR),0.9516,0.5484,0.4032,16,14,1,0.0004332
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],0b. PanglaoDB (FDR),0.9121,0.5824,0.3297,40,47,4,1.175e-06
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],0b. PanglaoDB (FDR),0.9444,0.4815,0.463,15,12,0,0.0004432
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],0b. PanglaoDB (FDR),0.8485,0.6667,0.1818,10,20,3,0.1146
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],0b. PanglaoDB (FDR),0.9516,0.5806,0.371,15,15,1,0.0007129
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],0c. SingleR (HPCA pruned),0.9121,0.3956,0.5165,60,30,1,4.546e-12
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],0c. SingleR (HPCA pruned),0.9444,0.5556,0.3889,15,12,0,0.0004827
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],0c. SingleR (HPCA pruned),0.8485,0.2727,0.5758,24,9,0,1.018e-05
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],0c. SingleR (HPCA pruned),0.9516,0.3871,0.5645,21,9,1,3.596e-05
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],0d. SingleR (Blueprint pruned),0.9121,0.4396,0.4725,57,30,4,4.741e-11
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],0d. SingleR (Blueprint pruned),0.9444,0.4444,0.5,17,10,0,0.0002036
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],0d. SingleR (Blueprint pruned),0.8485,0.3939,0.4545,21,9,3,0.0001294
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],0d. SingleR (Blueprint pruned),0.9516,0.4839,0.4677,19,11,1,0.0001283
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9121,0.7198,0.1923,21,65,5,6.522e-05
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9444,0.6852,0.2593,8,18,1,0.01047
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.8485,0.6667,0.1818,7,25,1,0.04108
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9516,0.8065,0.1452,6,22,3,0.04954
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9121,0.6923,0.2198,26,59,6,5.34e-05
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9444,0.7407,0.2037,7,18,2,0.02715
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.8485,0.5758,0.2727,12,18,3,0.01389
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9516,0.7742,0.1774,7,23,1,0.02527
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.9121,0.6868,0.2253,27,55,9,1.842e-05
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.9444,0.7222,0.2222,8,16,3,0.0215
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.8485,0.6364,0.2121,10,18,5,0.01851
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [opencode-go_glm-5.3-flash],0.9516,0.7097,0.2419,9,21,1,0.007961
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.9121,0.6703,0.2418,29,55,7,2.03e-05
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.9444,0.6296,0.3148,11,15,1,0.004105
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.8485,0.5909,0.2576,12,17,4,0.01631
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-claude_claude-opus-5-5],0.9516,0.7903,0.1613,6,23,2,0.03347
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9121,0.7527,0.1593,24,56,11,0.001662
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9444,0.8148,0.1296,6,18,3,0.1136
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.8485,0.697,0.1515,9,19,5,0.1114
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9516,0.7581,0.1935,9,19,3,0.02394
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9121,0.7363,0.1758,24,58,9,0.0004689
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9444,0.7593,0.1852,7,18,2,0.03853
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.8485,0.6818,0.1667,9,19,5,0.06238
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9516,0.7742,0.1774,8,21,2,0.02792
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.9121,0.7363,0.1758,22,62,7,0.000375
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.9444,0.7222,0.2222,8,18,1,0.01762
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.8485,0.6818,0.1667,8,22,3,0.07219
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1a. mLLMCelltype Consensus (Majority Vote),0.9516,0.8065,0.1452,6,22,3,0.04954
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.9121,0.6703,0.2418,28,59,4,1.047e-05
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.9444,0.6481,0.2963,10,16,1,0.005801
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.8485,0.6212,0.2273,10,21,2,0.01874
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1b. mLLMCelltype Consensus (Entropy-Gated),0.9516,0.7419,0.2097,8,22,1,0.01409
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9121,0.8626,0.0495,8,78,5,0.08968
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.8485,0.8182,0.0303,2,30,1,0.7728
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9516,0.9032,0.0484,3,25,3,0.3911
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9121,0.8242,0.0879,14,71,6,0.02646
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9444,0.8889,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.8485,0.7273,0.1212,7,23,3,0.1767
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9516,0.871,0.0806,4,26,1,0.1675
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9121,0.8187,0.0934,15,67,9,0.01389
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9444,0.9074,0.037,3,21,3,0.5887
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.8485,0.7576,0.0909,6,22,5,0.1824
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9516,0.8065,0.1452,6,24,1,0.04611
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9121,0.8022,0.1099,17,67,7,0.01022
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9444,0.7778,0.1667,7,19,1,0.03636
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.8485,0.7424,0.1061,7,22,4,0.2091
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9516,0.8871,0.0645,3,26,2,0.2695
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9121,0.8736,0.0385,13,67,11,0.2822
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9444,0.9259,0.0185,3,21,3,0.8241
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.8485,0.8485,0,4,24,5,0.9006
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9516,0.8548,0.0968,6,22,3,0.1581
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9121,0.8681,0.044,12,70,9,0.2028
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9444,0.9074,0.037,3,22,2,0.5716
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.8485,0.8333,0.0152,4,24,5,0.7127
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9516,0.871,0.0806,5,24,2,0.1875
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9121,0.8736,0.0385,7,79,5,0.1571
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,3,23,1,0.2652
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.8485,0.8182,0.0303,2,30,1,0.7728
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9516,0.9355,0.0161,2,26,3,0.7825
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9121,0.8462,0.0659,12,73,6,0.07252
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9444,0.8889,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.8485,0.7576,0.0909,6,24,3,0.2885
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9516,0.9032,0.0484,3,27,1,0.3447
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9121,0.8407,0.0714,13,69,9,0.04131
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9444,0.9074,0.037,3,21,3,0.5887
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.8485,0.7879,0.0606,5,23,5,0.3183
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9516,0.8387,0.1129,5,25,1,0.08628
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9121,0.8242,0.0879,15,69,7,0.02833
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9444,0.7778,0.1667,7,19,1,0.03636
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.8485,0.7727,0.0758,6,23,4,0.3394
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9516,0.9194,0.0323,2,27,2,0.5775
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9121,0.8956,0.0165,11,69,11,0.5914
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9444,0.9259,0.0185,3,21,3,0.8241
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.8485,0.8788,-0.0303,3,25,5,0.8834
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9516,0.8871,0.0645,5,23,3,0.3046
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9121,0.8901,0.022,10,72,9,0.4783
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9444,0.9074,0.037,3,22,2,0.5716
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.8485,0.8636,-0.0152,3,25,5,1
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9516,0.9032,0.0484,4,25,2,0.3741
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9121,0.7967,0.1154,18,63,10,0.006944
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9444,0.8333,0.1111,5,20,2,0.1405
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.8485,0.697,0.1515,9,19,5,0.09401
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9516,0.871,0.0806,4,24,3,0.1934
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9121,0.8022,0.1099,15,69,7,0.00669
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9444,0.8519,0.0926,4,21,2,0.1983
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.8485,0.7121,0.1364,7,23,3,0.1204
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9516,0.8548,0.0968,4,25,2,0.13
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.9121,0.8187,0.0934,15,67,9,0.01712
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.9444,0.8519,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.8485,0.7424,0.1061,7,21,5,0.1735
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [opencode-go_glm-5.3-flash],0.9516,0.871,0.0806,4,24,3,0.1934
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.9121,0.8297,0.0824,14,67,10,0.0278
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.9444,0.8333,0.1111,4,21,2,0.13
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.8485,0.7727,0.0758,7,20,6,0.3191
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-claude_claude-opus-5-5],0.9516,0.8871,0.0645,3,26,2,0.2695
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9121,0.9615,-0.0495,3,77,11,0.1346
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,1,24,2,0.7728
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.8485,0.9848,-0.1364,0,27,6,0.03201
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9516,0.9355,0.0161,2,26,3,0.7825
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9121,0.956,-0.044,4,77,10,0.1309
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9444,0.9444,0,1,25,1,1
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.8485,0.9848,-0.1364,0,27,6,0.03201
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9516,0.9355,0.0161,3,25,3,0.8241
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9121,0.8681,0.044,11,70,10,0.1625
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9444,0.8704,0.0741,4,21,2,0.2795
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.8485,0.8333,0.0152,4,24,5,0.7127
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9516,0.9032,0.0484,3,25,3,0.3911
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9121,0.8077,0.1044,15,67,9,0.006151
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9444,0.8519,0.0926,4,21,2,0.1983
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.8485,0.7273,0.1212,7,21,5,0.1033
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9516,0.8548,0.0968,4,25,2,0.13
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9121,0.9396,-0.0275,2,83,6,0.1521
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9444,0.9444,0,1,25,1,1
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.8485,0.9242,-0.0758,0,29,4,0.08897
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9516,0.9516,0,1,29,1,1
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9121,0.8846,0.0275,7,78,6,0.3191
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9444,0.8519,0.0926,3,23,1,0.1859
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.8485,0.8333,0.0152,4,25,4,0.8211
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9516,0.9677,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9121,0.978,-0.0659,1,79,11,0.005576
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,1,24,2,0.7728
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.8485,0.9697,-0.1212,0,27,6,0.03054
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9516,1,-0.0484,0,28,3,0.1489
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9121,0.956,-0.044,2,80,9,0.03666
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9444,0.9444,0,2,23,2,1
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.8485,0.9242,-0.0758,0,29,4,0.08897
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9516,1,-0.0484,0,28,3,0.1489
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_claude-haiku-5-5],0.9121,0.956,-0.044,2,80,9,0.03666
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_claude-haiku-5-5],0.9444,0.9444,0,2,23,2,1
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_claude-haiku-5-5],0.8485,0.9242,-0.0758,0,29,4,0.08897
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_claude-haiku-5-5],0.9516,1,-0.0484,0,28,3,0.1489
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9121,0.9505,-0.0385,1,82,8,0.02341
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9444,0.9815,-0.037,0,25,2,0.3458
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.8485,0.8939,-0.0455,0,30,3,0.1489
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9516,0.9839,-0.0323,1,27,3,0.4237
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.9121,0.9615,-0.0495,0,82,9,0.003353
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.9444,1,-0.0556,0,24,3,0.1489
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.8485,0.8939,-0.0455,0,30,3,0.1489
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [opencode-go_glm-5.3-flash],0.9516,1,-0.0484,0,28,3,0.1489
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9121,0.967,-0.0549,1,80,10,0.00869
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9444,0.963,-0.0185,1,24,2,0.7728
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.8485,0.9394,-0.0909,0,28,5,0.04771
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9516,1,-0.0484,0,28,3,0.1489
+ALL,91,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9121,0.9615,-0.0495,2,79,10,0.02256
+Blood,27,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9444,0.963,-0.0185,1,24,2,0.7728
+Pancreas,33,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.8485,0.9394,-0.0909,0,28,5,0.04771
+Liver,31,4. Guardrail [taff-claude_claude-opus-5-5],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9516,0.9839,-0.0323,1,27,3,0.4237
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],0a. CellMarker 2.0 (FDR),0.967,0.533,0.4341,49,40,2,4.736e-09
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],0a. CellMarker 2.0 (FDR),0.963,0.4444,0.5185,17,10,0,0.0001888
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],0a. CellMarker 2.0 (FDR),0.9394,0.5909,0.3485,15,16,2,0.005286
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],0a. CellMarker 2.0 (FDR),1,0.5484,0.4516,17,14,0,0.0001888
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],0b. PanglaoDB (FDR),0.967,0.5824,0.3846,44,45,2,4.241e-08
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],0b. PanglaoDB (FDR),0.963,0.4815,0.4815,16,11,0,0.0003025
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],0b. PanglaoDB (FDR),0.9394,0.6667,0.2727,12,19,2,0.01773
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],0b. PanglaoDB (FDR),1,0.5806,0.4194,16,15,0,0.0003025
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],0c. SingleR (HPCA pruned),0.967,0.3956,0.5714,64,27,0,5.274e-13
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],0c. SingleR (HPCA pruned),0.963,0.5556,0.4074,16,11,0,0.0003025
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],0c. SingleR (HPCA pruned),0.9394,0.2727,0.6667,25,8,0,4.008e-06
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],0c. SingleR (HPCA pruned),1,0.3871,0.6129,23,8,0,1.38e-05
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],0d. SingleR (Blueprint pruned),0.967,0.4396,0.5275,65,24,2,1.128e-12
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],0d. SingleR (Blueprint pruned),0.963,0.4444,0.5185,18,9,0,0.0001356
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],0d. SingleR (Blueprint pruned),0.9394,0.3939,0.5455,26,5,2,1.284e-05
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],0d. SingleR (Blueprint pruned),1,0.4839,0.5161,21,10,0,3.811e-05
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_claude-haiku-5-5],0.967,0.7198,0.2473,27,62,2,8.587e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_claude-haiku-5-5],0.963,0.6852,0.2778,9,17,1,0.007961
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9394,0.6667,0.2727,12,20,1,0.008739
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_claude-haiku-5-5],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.967,0.6923,0.2747,31,56,4,5.442e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.963,0.7407,0.2222,8,17,2,0.02083
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9394,0.5758,0.3636,15,16,2,0.003883
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_deepseek-v4.1-flash],1,0.7742,0.2258,8,23,0,0.01028
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_glm-5.3-flash],0.967,0.6868,0.2802,28,60,3,1.073e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_glm-5.3-flash],0.963,0.7222,0.2407,8,17,2,0.01463
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_glm-5.3-flash],0.9394,0.6364,0.303,11,21,1,0.004478
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [opencode-go_glm-5.3-flash],1,0.7097,0.2903,9,22,0,0.003353
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-claude_claude-opus-5-5],0.967,0.6703,0.2967,33,56,2,2.558e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-claude_claude-opus-5-5],0.963,0.6296,0.3333,11,16,0,0.002802
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-claude_claude-opus-5-5],0.9394,0.5909,0.3485,15,16,2,0.005286
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-claude_claude-opus-5-5],1,0.7903,0.2097,7,24,0,0.01471
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.967,0.7527,0.2143,25,63,3,9.306e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.963,0.8148,0.1481,5,21,1,0.06599
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9394,0.697,0.2424,11,20,2,0.02933
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-astra],1,0.7581,0.2419,9,22,0,0.006927
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.967,0.7363,0.2308,27,62,2,4.733e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.963,0.7593,0.2037,6,21,0,0.02627
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9394,0.6818,0.2576,12,19,2,0.02364
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1. Passive LLM [taff-gpt_gpt-6.2-sol],1,0.7742,0.2258,9,22,0,0.007412
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1a. mLLMCelltype Consensus (Majority Vote),0.967,0.7363,0.2308,27,61,3,4.455e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1a. mLLMCelltype Consensus (Majority Vote),0.963,0.7222,0.2407,9,17,1,0.01199
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1a. mLLMCelltype Consensus (Majority Vote),0.9394,0.6818,0.2576,12,19,2,0.02364
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1a. mLLMCelltype Consensus (Majority Vote),1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1b. mLLMCelltype Consensus (Entropy-Gated),0.967,0.6703,0.2967,31,59,1,1.009e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1b. mLLMCelltype Consensus (Entropy-Gated),0.963,0.6481,0.3148,11,16,0,0.002964
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1b. mLLMCelltype Consensus (Entropy-Gated),0.9394,0.6212,0.3182,12,20,1,0.003919
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1b. mLLMCelltype Consensus (Entropy-Gated),1,0.7419,0.2581,8,23,0,0.005962
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.967,0.8626,0.1044,14,75,2,0.006052
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9394,0.8182,0.1212,7,25,1,0.1142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.967,0.8242,0.1429,19,68,4,0.002282
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.963,0.8889,0.0741,4,21,2,0.2795
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9394,0.7273,0.2121,10,21,2,0.0484
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],1,0.871,0.129,5,26,0,0.05334
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.967,0.8187,0.1484,16,72,3,0.0006146
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.963,0.9074,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9394,0.7576,0.1818,7,25,1,0.04108
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],1,0.8065,0.1935,6,25,0,0.01966
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.967,0.8022,0.1648,21,68,2,0.0008519
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.963,0.7778,0.1852,7,20,0,0.01922
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9394,0.7424,0.197,10,21,2,0.06349
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.967,0.8736,0.0934,14,74,3,0.02161
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.963,0.9259,0.037,2,24,1,0.5862
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9394,0.8485,0.0909,6,25,2,0.3405
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],1,0.8548,0.1452,6,25,0,0.03201
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.967,0.8681,0.0989,15,74,2,0.01479
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.963,0.9074,0.0556,2,25,0,0.3711
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9394,0.8333,0.1061,7,24,2,0.2693
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],1,0.871,0.129,6,25,0,0.03054
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.967,0.8736,0.0934,13,76,2,0.01009
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9394,0.8182,0.1212,7,25,1,0.1142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.967,0.8462,0.1209,17,70,4,0.006224
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.963,0.8889,0.0741,4,21,2,0.2795
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9394,0.7576,0.1818,9,22,2,0.0796
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],1,0.9032,0.0968,4,27,0,0.09467
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.967,0.8407,0.1264,14,74,3,0.001817
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.963,0.9074,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9394,0.7879,0.1515,6,26,1,0.0726
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],1,0.8387,0.1613,5,26,0,0.03689
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.967,0.8242,0.1429,19,70,2,0.002215
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.963,0.7778,0.1852,7,20,0,0.01922
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9394,0.7727,0.1667,9,22,2,0.1035
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],1,0.9194,0.0806,3,28,0,0.1736
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.967,0.8956,0.0714,12,76,3,0.05739
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.963,0.9259,0.037,2,24,1,0.5862
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9394,0.8788,0.0606,5,26,2,0.5385
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],1,0.8871,0.1129,5,26,0,0.05334
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.967,0.8901,0.0769,13,76,2,0.03792
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.963,0.9074,0.0556,2,25,0,0.3711
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9394,0.8636,0.0758,6,25,2,0.4273
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],1,0.9032,0.0968,5,26,0,0.04771
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_claude-haiku-5-5],0.967,0.7967,0.1703,20,69,2,0.0007441
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_claude-haiku-5-5],0.963,0.8333,0.1296,4,23,0,0.08897
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9394,0.697,0.2424,12,19,2,0.03022
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_claude-haiku-5-5],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.967,0.8022,0.1648,20,68,3,0.0003756
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.963,0.8519,0.1111,5,20,2,0.1405
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9394,0.7121,0.2273,10,22,1,0.02001
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_glm-5.3-flash],0.967,0.8187,0.1484,19,69,3,0.001833
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_glm-5.3-flash],0.963,0.8519,0.1111,5,21,1,0.1048
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_glm-5.3-flash],0.9394,0.7424,0.197,10,21,2,0.06349
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [opencode-go_glm-5.3-flash],1,0.871,0.129,4,27,0,0.07186
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-claude_claude-opus-5-5],0.967,0.8297,0.1374,16,72,3,0.002585
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-claude_claude-opus-5-5],0.963,0.8333,0.1296,4,22,1,0.08969
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-claude_claude-opus-5-5],0.9394,0.7727,0.1667,8,23,2,0.09609
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-claude_claude-opus-5-5],1,0.8871,0.1129,4,27,0,0.08897
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.967,0.9615,0.0055,3,86,2,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9394,0.9848,-0.0455,1,30,2,0.4142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-astra],1,0.9355,0.0645,2,29,0,0.3458
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.967,0.956,0.011,5,84,2,0.7948
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9394,0.9848,-0.0455,1,30,2,0.4142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],2. Agentic Free [taff-gpt_gpt-6.2-sol],1,0.9355,0.0645,3,28,0,0.1736
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.967,0.8681,0.0989,11,79,1,0.009221
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,3,24,0,0.1736
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9394,0.8333,0.1061,5,27,1,0.1824
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_claude-haiku-5-5],1,0.9032,0.0968,3,28,0,0.1489
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.967,0.8077,0.1593,18,70,3,0.000448
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.963,0.8519,0.1111,4,22,1,0.129
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9394,0.7273,0.2121,9,22,2,0.02296
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],1,0.8548,0.1452,5,26,0,0.04771
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.967,0.9396,0.0275,7,81,3,0.2885
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.963,0.9444,0.0185,3,22,2,0.7656
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9394,0.9242,0.0152,2,30,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [opencode-go_glm-5.3-flash],1,0.9516,0.0484,2,29,0,0.3711
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.967,0.8846,0.0824,14,73,4,0.03506
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.963,0.8519,0.1111,5,20,2,0.1405
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9394,0.8333,0.1061,7,24,2,0.2693
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-claude_claude-opus-5-5],1,0.9677,0.0323,2,29,0,0.3458
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.967,0.978,-0.011,0,90,1,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9394,0.9697,-0.0303,0,32,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],1,1,0,0,31,0,
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.967,0.956,0.011,3,87,1,0.7103
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9394,0.9242,0.0152,2,30,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],1,1,0,0,31,0,
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_claude-haiku-5-5],0.967,0.956,0.011,2,89,0,0.3458
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_claude-haiku-5-5],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_claude-haiku-5-5],0.9394,0.9242,0.0152,1,32,0,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_claude-haiku-5-5],1,1,0,0,31,0,
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.967,0.9505,0.0165,3,87,1,0.3447
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.963,0.9815,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9394,0.8939,0.0455,2,31,0,0.3711
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_deepseek-v4.1-flash],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_glm-5.3-flash],0.967,0.9615,0.0055,2,87,2,0.8501
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_glm-5.3-flash],0.963,1,-0.037,0,25,2,0.3458
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_glm-5.3-flash],0.9394,0.8939,0.0455,2,31,0,0.3711
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [opencode-go_glm-5.3-flash],1,1,0,0,31,0,
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-claude_claude-opus-5-5],0.967,0.9121,0.0549,10,80,1,0.00869
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-claude_claude-opus-5-5],0.963,0.9444,0.0185,2,24,1,0.7728
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-claude_claude-opus-5-5],0.9394,0.8485,0.0909,5,28,0,0.04771
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-claude_claude-opus-5-5],1,0.9516,0.0484,3,28,0,0.1489
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-gpt_gpt-6.2-sol],0.967,0.9615,0.0055,1,90,0,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-gpt_gpt-6.2-sol],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-gpt_gpt-6.2-sol],0.9394,0.9394,0,0,33,0,
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-astra],4. Guardrail [taff-gpt_gpt-6.2-sol],1,0.9839,0.0161,1,30,0,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],0a. CellMarker 2.0 (FDR),0.9615,0.533,0.4286,49,39,3,5.7e-09
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],0a. CellMarker 2.0 (FDR),0.963,0.4444,0.5185,17,10,0,0.0001888
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],0a. CellMarker 2.0 (FDR),0.9394,0.5909,0.3485,15,16,2,0.005286
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],0a. CellMarker 2.0 (FDR),0.9839,0.5484,0.4355,17,13,1,0.0002633
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],0b. PanglaoDB (FDR),0.9615,0.5824,0.3791,43,46,2,5.72e-08
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],0b. PanglaoDB (FDR),0.963,0.4815,0.4815,16,11,0,0.0003025
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],0b. PanglaoDB (FDR),0.9394,0.6667,0.2727,12,19,2,0.01773
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],0b. PanglaoDB (FDR),0.9839,0.5806,0.4032,15,16,0,0.0004432
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],0c. SingleR (HPCA pruned),0.9615,0.3956,0.5659,64,27,0,5.693e-13
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],0c. SingleR (HPCA pruned),0.963,0.5556,0.4074,16,11,0,0.0003025
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],0c. SingleR (HPCA pruned),0.9394,0.2727,0.6667,25,8,0,4.008e-06
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],0c. SingleR (HPCA pruned),0.9839,0.3871,0.5968,23,8,0,1.502e-05
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],0d. SingleR (Blueprint pruned),0.9615,0.4396,0.522,64,25,2,1.659e-12
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],0d. SingleR (Blueprint pruned),0.963,0.4444,0.5185,18,9,0,0.0001356
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],0d. SingleR (Blueprint pruned),0.9394,0.3939,0.5455,26,5,2,1.284e-05
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],0d. SingleR (Blueprint pruned),0.9839,0.4839,0.5,20,11,0,5.766e-05
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9615,0.7198,0.2418,27,61,3,1.046e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_claude-haiku-5-5],0.963,0.6852,0.2778,9,17,1,0.007961
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9394,0.6667,0.2727,12,20,1,0.008739
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_claude-haiku-5-5],0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9615,0.6923,0.2692,31,55,5,6.54e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.963,0.7407,0.2222,8,17,2,0.02083
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9394,0.5758,0.3636,15,16,2,0.003883
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_deepseek-v4.1-flash],0.9839,0.7742,0.2097,8,22,1,0.01409
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_glm-5.3-flash],0.9615,0.6868,0.2747,28,59,4,1.26e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_glm-5.3-flash],0.963,0.7222,0.2407,8,17,2,0.01463
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_glm-5.3-flash],0.9394,0.6364,0.303,11,21,1,0.004478
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [opencode-go_glm-5.3-flash],0.9839,0.7097,0.2742,9,21,1,0.003921
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-claude_claude-opus-5-5],0.9615,0.6703,0.2912,33,55,3,2.951e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-claude_claude-opus-5-5],0.963,0.6296,0.3333,11,16,0,0.002802
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-claude_claude-opus-5-5],0.9394,0.5909,0.3485,15,16,2,0.005286
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-claude_claude-opus-5-5],0.9839,0.7903,0.1935,7,23,1,0.01896
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9615,0.7527,0.2088,24,64,3,0.0001165
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.963,0.8148,0.1481,5,21,1,0.06599
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9394,0.697,0.2424,11,20,2,0.02933
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-astra],0.9839,0.7581,0.2258,8,23,0,0.01028
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9615,0.7363,0.2253,27,61,3,5.647e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.963,0.7593,0.2037,6,21,0,0.02627
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9394,0.6818,0.2576,12,19,2,0.02364
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1. Passive LLM [taff-gpt_gpt-6.2-sol],0.9839,0.7742,0.2097,9,21,1,0.01199
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1a. mLLMCelltype Consensus (Majority Vote),0.9615,0.7363,0.2253,27,60,4,5.382e-05
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1a. mLLMCelltype Consensus (Majority Vote),0.963,0.7222,0.2407,9,17,1,0.01199
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1a. mLLMCelltype Consensus (Majority Vote),0.9394,0.6818,0.2576,12,19,2,0.02364
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1a. mLLMCelltype Consensus (Majority Vote),0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1b. mLLMCelltype Consensus (Entropy-Gated),0.9615,0.6703,0.2912,31,59,1,1.279e-06
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1b. mLLMCelltype Consensus (Entropy-Gated),0.963,0.6481,0.3148,11,16,0,0.002964
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1b. mLLMCelltype Consensus (Entropy-Gated),0.9394,0.6212,0.3182,12,20,1,0.003919
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1b. mLLMCelltype Consensus (Entropy-Gated),0.9839,0.7419,0.2419,8,23,0,0.008334
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9615,0.8626,0.0989,14,74,3,0.008474
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9394,0.8182,0.1212,7,25,1,0.1142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],0.9839,0.9032,0.0806,3,27,1,0.1859
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9615,0.8242,0.1374,19,67,5,0.002915
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.963,0.8889,0.0741,4,21,2,0.2795
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9394,0.7273,0.2121,10,21,2,0.0484
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],0.9839,0.871,0.1129,5,25,1,0.08628
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9615,0.8187,0.1429,16,71,4,0.0007704
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.963,0.9074,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9394,0.7576,0.1818,7,25,1,0.04108
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],0.9839,0.8065,0.1774,6,24,1,0.0239
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9615,0.8022,0.1593,21,67,3,0.001065
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.963,0.7778,0.1852,7,20,0,0.01922
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9394,0.7424,0.197,10,21,2,0.06349
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],0.9839,0.8871,0.0968,4,26,1,0.129
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9615,0.8736,0.0879,13,75,3,0.02819
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.963,0.9259,0.037,2,24,1,0.5862
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9394,0.8485,0.0909,6,25,2,0.3405
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],0.9839,0.8548,0.129,5,26,0,0.05334
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9615,0.8681,0.0934,15,73,3,0.0197
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.963,0.9074,0.0556,2,25,0,0.3711
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9394,0.8333,0.1061,7,24,2,0.2693
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],0.9839,0.871,0.1129,6,24,1,0.06498
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9615,0.8736,0.0879,13,75,3,0.01435
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,4,22,1,0.1675
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9394,0.8182,0.1212,7,25,1,0.1142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],0.9839,0.9355,0.0484,2,28,1,0.4142
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9615,0.8462,0.1154,17,69,5,0.008033
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.963,0.8889,0.0741,4,21,2,0.2795
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9394,0.7576,0.1818,9,22,2,0.0796
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],0.9839,0.9032,0.0806,4,26,1,0.1675
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9615,0.8407,0.1209,14,73,4,0.00231
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.963,0.9074,0.0556,3,22,2,0.4076
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9394,0.7879,0.1515,6,26,1,0.0726
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],0.9839,0.8387,0.1452,5,25,1,0.0455
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9615,0.8242,0.1374,19,69,3,0.002824
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.963,0.7778,0.1852,7,20,0,0.01922
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9394,0.7727,0.1667,9,22,2,0.1035
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],0.9839,0.9194,0.0645,3,27,1,0.2652
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9615,0.8956,0.0659,11,77,3,0.07519
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.963,0.9259,0.037,2,24,1,0.5862
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9394,0.8788,0.0606,5,26,2,0.5385
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],0.9839,0.8871,0.0968,4,27,0,0.09467
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9615,0.8901,0.0714,13,75,3,0.05172
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.963,0.9074,0.0556,2,25,0,0.3711
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9394,0.8636,0.0758,6,25,2,0.4273
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],0.9839,0.9032,0.0806,5,25,1,0.1198
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9615,0.7967,0.1648,20,68,3,0.0008644
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_claude-haiku-5-5],0.963,0.8333,0.1296,4,23,0,0.08897
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9394,0.697,0.2424,12,19,2,0.03022
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_claude-haiku-5-5],0.9839,0.871,0.1129,4,26,1,0.08969
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9615,0.8022,0.1593,20,67,4,0.0005013
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.963,0.8519,0.1111,5,20,2,0.1405
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9394,0.7121,0.2273,10,22,1,0.02001
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_deepseek-v4.1-flash],0.9839,0.8548,0.129,5,25,1,0.06599
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_glm-5.3-flash],0.9615,0.8187,0.1429,19,68,4,0.002282
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_glm-5.3-flash],0.963,0.8519,0.1111,5,21,1,0.1048
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_glm-5.3-flash],0.9394,0.7424,0.197,10,21,2,0.06349
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [opencode-go_glm-5.3-flash],0.9839,0.871,0.1129,4,26,1,0.08969
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-claude_claude-opus-5-5],0.9615,0.8297,0.1319,16,71,4,0.003025
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-claude_claude-opus-5-5],0.963,0.8333,0.1296,4,22,1,0.08969
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-claude_claude-opus-5-5],0.9394,0.7727,0.1667,8,23,2,0.09609
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-claude_claude-opus-5-5],0.9839,0.8871,0.0968,4,26,1,0.129
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9615,0.9615,0,3,85,3,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9394,0.9848,-0.0455,1,30,2,0.4142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-astra],0.9839,0.9355,0.0484,2,28,1,0.4142
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9615,0.956,0.0055,4,85,2,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9394,0.9848,-0.0455,1,30,2,0.4142
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],2. Agentic Free [taff-gpt_gpt-6.2-sol],0.9839,0.9355,0.0484,2,29,0,0.3711
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9615,0.8681,0.0934,11,78,2,0.0109
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.963,0.8704,0.0926,3,24,0,0.1736
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9394,0.8333,0.1061,5,27,1,0.1824
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_claude-haiku-5-5],0.9839,0.9032,0.0806,3,27,1,0.1859
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9615,0.8077,0.1538,18,69,4,0.0005704
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.963,0.8519,0.1111,4,22,1,0.129
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9394,0.7273,0.2121,9,22,2,0.02296
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],0.9839,0.8548,0.129,5,25,1,0.06599
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9615,0.9396,0.022,7,80,4,0.4023
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.963,0.9444,0.0185,3,22,2,0.7656
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9394,0.9242,0.0152,2,30,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [opencode-go_glm-5.3-flash],0.9839,0.9516,0.0323,2,28,1,0.5862
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9615,0.8846,0.0769,14,72,5,0.0466
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.963,0.8519,0.1111,5,20,2,0.1405
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9394,0.8333,0.1061,7,24,2,0.2693
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-claude_claude-opus-5-5],0.9839,0.9677,0.0161,2,28,1,0.7728
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9615,0.978,-0.0165,0,89,2,0.3711
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9394,0.9697,-0.0303,0,32,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-astra],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9615,0.956,0.0055,3,86,2,0.8902
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9394,0.9242,0.0152,2,30,1,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],3. Agentic+Panel [taff-gpt_gpt-6.2-sol],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_claude-haiku-5-5],0.9615,0.956,0.0055,2,88,1,0.7728
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_claude-haiku-5-5],0.963,0.9444,0.0185,1,26,0,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_claude-haiku-5-5],0.9394,0.9242,0.0152,1,32,0,1
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_claude-haiku-5-5],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9615,0.9505,0.011,3,86,2,0.5716
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.963,0.9815,-0.0185,0,26,1,1
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9394,0.8939,0.0455,2,31,0,0.3711
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_deepseek-v4.1-flash],0.9839,0.9839,0,1,29,1,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_glm-5.3-flash],0.9615,0.9615,0,2,86,3,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_glm-5.3-flash],0.963,1,-0.037,0,25,2,0.3458
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_glm-5.3-flash],0.9394,0.8939,0.0455,2,31,0,0.3711
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [opencode-go_glm-5.3-flash],0.9839,1,-0.0161,0,30,1,1
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-claude_claude-opus-5-5],0.9615,0.9121,0.0495,10,79,2,0.02256
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-claude_claude-opus-5-5],0.963,0.9444,0.0185,2,24,1,0.7728
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-claude_claude-opus-5-5],0.9394,0.8485,0.0909,5,28,0,0.04771
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-claude_claude-opus-5-5],0.9839,0.9516,0.0323,3,27,1,0.4237
+ALL,91,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9615,0.967,-0.0055,0,90,1,1
+Blood,27,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-gpt_gpt-6.2-astra],0.963,0.963,0,0,27,0,
+Pancreas,33,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9394,0.9394,0,0,33,0,
+Liver,31,4. Guardrail [taff-gpt_gpt-6.2-sol],4. Guardrail [taff-gpt_gpt-6.2-astra],0.9839,1,-0.0161,0,30,1,1

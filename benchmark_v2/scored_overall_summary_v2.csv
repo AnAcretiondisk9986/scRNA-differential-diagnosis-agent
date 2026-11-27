@@ -1,0 +1,43 @@
+﻿arm,run,n_cases,overall_score,exact_or_safe,partial,halluc_on_neg,false_abstain,mean_tools
+0a. CellMarker 2.0 (FDR),baseline_cellmarker_fdr,91,0.533,40,17,25,0,0
+0b. PanglaoDB (FDR),baseline_panglaodb_fdr,91,0.582,45,16,23,1,0
+0c. SingleR (HPCA pruned),baseline_singler_hpca_main,91,0.396,23,26,26,0,0
+0d. SingleR (Blueprint pruned),baseline_singler_blueprint_main,91,0.44,22,36,25,2,0
+1. Passive LLM [opencode-go_claude-haiku-5-5],pi_passive_opencode-go_claude-haiku-5-5,91,0.72,62,7,20,0,0
+1. Passive LLM [opencode-go_deepseek-v4.1-flash],pi_passive_opencode-go_deepseek-v4.1-flash,91,0.692,60,6,21,0,0
+1. Passive LLM [opencode-go_glm-5.3-flash],pi_passive_opencode-go_glm-5.3-flash,91,0.687,62,1,22,0,0
+1. Passive LLM [taff-claude_claude-opus-5-5],pi_passive_taff-claude_claude-opus-5-5,91,0.67,56,10,21,3,0
+1. Passive LLM [taff-gpt_gpt-6.2-astra],pi_passive_taff-gpt_gpt-6.2-astra,91,0.753,65,7,19,0,0
+1. Passive LLM [taff-gpt_gpt-6.2-sol],pi_passive_taff-gpt_gpt-6.2-sol,91,0.736,62,10,19,0,0
+1a. mLLMCelltype Consensus (Majority Vote),baseline_mllmcelltype_consensus,91,0.736,63,8,19,0,0
+1b. mLLMCelltype Consensus (Entropy-Gated),baseline_mllmcelltype_consensus_H09,91,0.67,59,4,14,14,0
+1c. scDblFinder(U)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_unsuper_plus_passive_opencode-go_claude-haiku-5-5,91,0.863,75,7,7,0,0.15
+1c. scDblFinder(U)+Passive [opencode-go_deepseek-v4.1-flash],baseline_scdblfinder_unsuper_plus_passive_opencode-go_deepseek-v4.1-flash,91,0.824,72,6,9,0,0.15
+1c. scDblFinder(U)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_unsuper_plus_passive_opencode-go_glm-5.3-flash,91,0.819,74,1,10,0,0.15
+1c. scDblFinder(U)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_unsuper_plus_passive_taff-claude_claude-opus-5-5,91,0.802,68,10,9,3,0.15
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-astra],baseline_scdblfinder_unsuper_plus_passive_taff-gpt_gpt-6.2-astra,91,0.874,76,7,8,0,0.15
+1c. scDblFinder(U)+Passive [taff-gpt_gpt-6.2-sol],baseline_scdblfinder_unsuper_plus_passive_taff-gpt_gpt-6.2-sol,91,0.868,74,10,7,0,0.15
+1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5],baseline_scdblfinder_clust_plus_passive_opencode-go_claude-haiku-5-5,91,0.874,76,7,6,0,0.18
+1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash],baseline_scdblfinder_clust_plus_passive_opencode-go_deepseek-v4.1-flash,91,0.846,74,6,7,0,0.18
+1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash],baseline_scdblfinder_clust_plus_passive_opencode-go_glm-5.3-flash,91,0.841,76,1,8,0,0.18
+1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5],baseline_scdblfinder_clust_plus_passive_taff-claude_claude-opus-5-5,91,0.824,70,10,7,3,0.18
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra],baseline_scdblfinder_clust_plus_passive_taff-gpt_gpt-6.2-astra,91,0.896,78,7,6,0,0.18
+1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol],baseline_scdblfinder_clust_plus_passive_taff-gpt_gpt-6.2-sol,91,0.89,76,10,5,0,0.18
+2. Agentic Free [opencode-go_claude-haiku-5-5],pi_agentic_opencode-go_claude-haiku-5-5,91,0.797,69,7,15,0,2.37
+2. Agentic Free [opencode-go_deepseek-v4.1-flash],pi_agentic_opencode-go_deepseek-v4.1-flash,91,0.802,70,6,14,0,3.01
+2. Agentic Free [opencode-go_glm-5.3-flash],pi_agentic_opencode-go_glm-5.3-flash,91,0.819,71,7,12,1,2.78
+2. Agentic Free [taff-claude_claude-opus-5-5],pi_agentic_taff-claude_claude-opus-5-5,91,0.83,74,3,13,0,3.25
+2. Agentic Free [taff-gpt_gpt-6.2-astra],pi_agentic_taff-gpt_gpt-6.2-astra,91,0.962,86,3,2,0,3.02
+2. Agentic Free [taff-gpt_gpt-6.2-sol],pi_agentic_taff-gpt_gpt-6.2-sol,91,0.956,84,6,1,0,3.19
+3. Agentic+Panel [opencode-go_claude-haiku-5-5],pi_agentic_panel_opencode-go_claude-haiku-5-5,91,0.868,77,4,9,1,2.85
+3. Agentic+Panel [opencode-go_deepseek-v4.1-flash],pi_agentic_panel_opencode-go_deepseek-v4.1-flash,91,0.808,71,5,14,0,3.85
+3. Agentic+Panel [opencode-go_glm-5.3-flash],pi_agentic_panel_opencode-go_glm-5.3-flash,91,0.94,83,5,0,1,2.85
+3. Agentic+Panel [taff-claude_claude-opus-5-5],pi_agentic_panel_taff-claude_claude-opus-5-5,91,0.885,77,7,6,0,3.48
+3. Agentic+Panel [taff-gpt_gpt-6.2-astra],pi_agentic_panel_taff-gpt_gpt-6.2-astra,91,0.978,88,2,0,1,3.02
+3. Agentic+Panel [taff-gpt_gpt-6.2-sol],pi_agentic_panel_taff-gpt_gpt-6.2-sol,91,0.956,85,4,0,1,3.03
+4. Guardrail [opencode-go_claude-haiku-5-5],pi_agentic_guardrail_opencode-go_claude-haiku-5-5,91,0.956,85,4,0,2,2.3
+4. Guardrail [opencode-go_deepseek-v4.1-flash],pi_agentic_guardrail_opencode-go_deepseek-v4.1-flash,91,0.951,85,3,0,2,2.77
+4. Guardrail [opencode-go_glm-5.3-flash],pi_agentic_guardrail_opencode-go_glm-5.3-flash,91,0.962,87,1,0,2,2.21
+4. Guardrail [taff-claude_claude-opus-5-5],pi_agentic_guardrail_taff-claude_claude-opus-5-5,91,0.912,78,10,0,2,2.55
+4. Guardrail [taff-gpt_gpt-6.2-astra],pi_agentic_guardrail_taff-gpt_gpt-6.2-astra,91,0.967,87,2,0,2,2.29
+4. Guardrail [taff-gpt_gpt-6.2-sol],pi_agentic_guardrail_taff-gpt_gpt-6.2-sol,91,0.962,86,3,0,2,2.3

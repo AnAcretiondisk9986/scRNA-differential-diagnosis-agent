@@ -1,0 +1,27 @@
+{
+  "n_grid_configs": 180,
+  "default_v22": {
+    "u_glob": 0.1,
+    "excl_ratio": 3.0,
+    "diff_thresh": 0.25,
+    "top_n": 10,
+    "overall_acc": 0.978,
+    "balanced_acc": 0.9833,
+    "dbl_recall": 1.0,
+    "noise_recall": 1.0,
+    "valid_spec": 0.9667,
+    "liver_overall_acc": 1.0
+  },
+  "grid_overall_acc_min": 0.8681,
+  "grid_overall_acc_median": 0.956,
+  "grid_overall_acc_iqr": [
+    0.9231,
+    0.978
+  ],
+  "grid_overall_acc_max": 0.978,
+  "configs_ge_95pct": "101/180 (56.1%)",
+  "configs_ge_93pct": "131/180 (72.8%)",
+  "configs_ge_90pct": "176/180 (97.8%)",
+  "liver_heldout_ge_95pct": "125/180 (69.4%)",
+  "liver_heldout_100pct": "125/180 (69.4%)"
+}

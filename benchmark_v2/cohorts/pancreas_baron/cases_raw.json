@@ -1,0 +1,299 @@
+[
+  {
+    "case_id": "clean_beta",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 2525,
+    "markers_top20_by_log2fc": ["MAFA", "IAPP", "DLK1", "INS", "ADCYAP1", "RGS16", "IGF2", "C1orf127", "SNCB", "NPTX2", "VAT1L", "SYT16", "HADH", "ELMO1", "CDKN1C", "GJD2", "MEG3", "SAMD11", "MAPT", "ENDOD1"],
+    "markers_top10_by_log2fc": ["MAFA", "IAPP", "DLK1", "INS", "ADCYAP1", "RGS16", "IGF2", "C1orf127", "SNCB", "NPTX2"],
+    "markers_top20_by_specificity": ["ADCYAP1", "HADH", "PCSK1", "IGF2", "IAPP", "UCHL1", "C1QL1", "DLK1", "ERO1B", "GAD2", "MAFA", "ABCC8", "EEF1A2", "MEG3", "ELMO1", "G6PC2", "STX1A", "NLRP1", "HOPX", "GSN"]
+  },
+  {
+    "case_id": "dropout_beta",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 2525,
+    "markers_top20_by_log2fc": ["RGS16", "IGF2", "C1orf127", "SNCB", "NPTX2", "VAT1L", "SYT16", "HADH", "ELMO1", "CDKN1C", "GJD2", "MEG3", "SAMD11", "MAPT", "ENDOD1", "HDAC9", "PDX1", "TSPAN1", "SYT13", "SUSD4"],
+    "markers_top10_by_log2fc": ["RGS16", "IGF2", "C1orf127", "SNCB", "NPTX2", "VAT1L", "SYT16", "HADH", "ELMO1", "CDKN1C"],
+    "markers_top20_by_specificity": ["HADH", "PCSK1", "IGF2", "UCHL1", "C1QL1", "ERO1B", "GAD2", "ABCC8", "EEF1A2", "MEG3", "ELMO1", "G6PC2", "STX1A", "NLRP1", "HOPX", "GSN", "NKX6-1", "SLC6A6", "NPTX2", "PDX1"]
+  },
+  {
+    "case_id": "clean_alpha",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 2326,
+    "markers_top20_by_log2fc": ["GCG", "C5orf38", "CRH", "IRX2", "LOXL4", "DPP4", "GC", "TTR", "MRC1", "F10", "VSTM2L", "MUC13", "CRYBA2", "PPP2R2B", "FEV", "SMIM24", "ARX", "TM4SF4", "SPTSSB", "FXYD3"],
+    "markers_top10_by_log2fc": ["GCG", "C5orf38", "CRH", "IRX2", "LOXL4", "DPP4", "GC", "TTR", "MRC1", "F10"],
+    "markers_top20_by_specificity": ["GC", "IRX2", "TM4SF4", "RGS4", "TMEM176A", "TMEM176B", "MUC13", "FEV", "F10", "PCSK2", "GPX3", "VGF", "SMIM24", "PAPPA2", "VSTM2L", "SLC7A2", "SMOC1", "SERPINA1", "CRYBA2", "CHGB"]
+  },
+  {
+    "case_id": "dropout_alpha",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 2326,
+    "markers_top20_by_log2fc": ["DPP4", "GC", "TTR", "MRC1", "F10", "VSTM2L", "MUC13", "CRYBA2", "PPP2R2B", "FEV", "SMIM24", "ARX", "TM4SF4", "SPTSSB", "FXYD3", "RGS4", "KCTD12", "CAMK2G", "SLC38A4", "PAPPA2"],
+    "markers_top10_by_log2fc": ["DPP4", "GC", "TTR", "MRC1", "F10", "VSTM2L", "MUC13", "CRYBA2", "PPP2R2B", "FEV"],
+    "markers_top20_by_specificity": ["GC", "TM4SF4", "RGS4", "TMEM176A", "TMEM176B", "MUC13", "FEV", "F10", "PCSK2", "GPX3", "VGF", "SMIM24", "PAPPA2", "VSTM2L", "SLC7A2", "SMOC1", "SERPINA1", "CRYBA2", "CHGB", "KCTD12"]
+  },
+  {
+    "case_id": "clean_ductal",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 1077,
+    "markers_top20_by_log2fc": ["SFRP5", "UCA1", "CFTR", "PIGR", "TRPV6", "MMP7", "HKDC1", "KRT23", "VCAM1", "LGALS4", "BARX2", "PROM1", "SERPINA5", "VNN1", "S100A14", "SLPI", "CLDN10", "TGFA", "ANXA3", "ALDH1A3"],
+    "markers_top10_by_log2fc": ["SFRP5", "UCA1", "CFTR", "PIGR", "TRPV6", "MMP7", "HKDC1", "KRT23", "VCAM1", "LGALS4"],
+    "markers_top20_by_specificity": ["TACSTD2", "KRT7", "KRT19", "PRSS8", "LCN2", "CFB", "SDC4", "SERINC2", "PMEPA1", "CDC42EP1", "ZFP36L1", "SERPING1", "IL32", "ANXA4", "C3", "IFITM3", "TM4SF1", "TINAGL1", "SOX4", "LITAF"]
+  },
+  {
+    "case_id": "dropout_ductal",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 1077,
+    "markers_top20_by_log2fc": ["MMP7", "HKDC1", "KRT23", "VCAM1", "LGALS4", "BARX2", "PROM1", "SERPINA5", "VNN1", "S100A14", "SLPI", "CLDN10", "TGFA", "ANXA3", "ALDH1A3", "SDC1", "ITGB4", "KRT80", "CDH3", "EDN1"],
+    "markers_top10_by_log2fc": ["MMP7", "HKDC1", "KRT23", "VCAM1", "LGALS4", "BARX2", "PROM1", "SERPINA5", "VNN1", "S100A14"],
+    "markers_top20_by_specificity": ["TACSTD2", "KRT7", "KRT19", "PRSS8", "LCN2", "CFB", "SDC4", "SERINC2", "PMEPA1", "CDC42EP1", "ZFP36L1", "SERPING1", "IL32", "ANXA4", "C3", "IFITM3", "TM4SF1", "TINAGL1", "SOX4", "LITAF"]
+  },
+  {
+    "case_id": "clean_acinar",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 958,
+    "markers_top20_by_log2fc": ["AMY2A", "PNLIPRP2", "CELA2B", "CLPS", "CELA2A", "SYCN", "CTRL", "CEL", "AADAC", "CELA3A", "CELA3B", "GP2", "PLA2G1B", "HAMP", "CUZD1", "PNLIPRP1", "CTRC", "SERPINI2", "CPA1", "PRSS1"],
+    "markers_top10_by_log2fc": ["AMY2A", "PNLIPRP2", "CELA2B", "CLPS", "CELA2A", "SYCN", "CTRL", "CEL", "AADAC", "CELA3A"],
+    "markers_top20_by_specificity": ["PNLIPRP1", "KLK1", "SYCN", "CPA2", "CTRC", "PNLIPRP2", "PNLIP", "CELA2A", "CELA3B", "GP2", "CLPS", "CPB1", "PLA2G1B", "MGST1", "RNASE1", "CUZD1", "PRSS3", "CPA1", "CTRL", "PRSS1"]
+  },
+  {
+    "case_id": "dropout_acinar",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 958,
+    "markers_top20_by_log2fc": ["SYCN", "CTRL", "CEL", "AADAC", "CELA3A", "CELA3B", "GP2", "PLA2G1B", "HAMP", "CUZD1", "PNLIPRP1", "CTRC", "SERPINI2", "CPA1", "PRSS1", "ATP4A", "REG3G", "KLK1", "PNLIP", "CPA2"],
+    "markers_top10_by_log2fc": ["SYCN", "CTRL", "CEL", "AADAC", "CELA3A", "CELA3B", "GP2", "PLA2G1B", "HAMP", "CUZD1"],
+    "markers_top20_by_specificity": ["PNLIPRP1", "KLK1", "SYCN", "CPA2", "CTRC", "PNLIP", "CELA3B", "GP2", "CPB1", "PLA2G1B", "MGST1", "RNASE1", "CUZD1", "PRSS3", "CPA1", "CTRL", "PRSS1", "IL32", "ANPEP", "CTRB1"]
+  },
+  {
+    "case_id": "clean_delta",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 601,
+    "markers_top20_by_log2fc": ["SST", "BCHE", "LEPR", "CBLN4", "LY6H", "RBP4", "HHEX", "MLPH", "ECEL1", "MS4A8", "PON3", "RGS2", "OPRD1", "DPYSL3", "BAIAP3", "DHRS2", "FFAR4", "DIRAS3", "PLAC8", "MEST"],
+    "markers_top10_by_log2fc": ["SST", "BCHE", "LEPR", "CBLN4", "LY6H", "RBP4", "HHEX", "MLPH", "ECEL1", "MS4A8"],
+    "markers_top20_by_specificity": ["RBP4", "LEPR", "PCSK1", "DHRS2", "PCP4", "LY6H", "AQP3", "NLRP1", "RGS2", "SERPINA1", "SEC11C", "BAIAP3", "GABRB3", "DPYSL3", "ARFGEF3", "MIR7-3HG", "MAP1B", "GCH1", "BEX1", "UCHL1"]
+  },
+  {
+    "case_id": "dropout_delta",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 601,
+    "markers_top20_by_log2fc": ["RBP4", "HHEX", "MLPH", "ECEL1", "MS4A8", "PON3", "RGS2", "OPRD1", "DPYSL3", "BAIAP3", "DHRS2", "FFAR4", "DIRAS3", "PLAC8", "MEST", "UCP2", "CA8", "PSIP1", "PCSK1", "SEC11C"],
+    "markers_top10_by_log2fc": ["RBP4", "HHEX", "MLPH", "ECEL1", "MS4A8", "PON3", "RGS2", "OPRD1", "DPYSL3", "BAIAP3"],
+    "markers_top20_by_specificity": ["RBP4", "PCSK1", "DHRS2", "PCP4", "AQP3", "NLRP1", "RGS2", "SERPINA1", "SEC11C", "BAIAP3", "GABRB3", "DPYSL3", "ARFGEF3", "MIR7-3HG", "MAP1B", "GCH1", "BEX1", "UCHL1", "CHGB", "GPX3"]
+  },
+  {
+    "case_id": "clean_activated_stellate",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 284,
+    "markers_top20_by_log2fc": ["COL8A1", "SFRP2", "TMEM119", "LUM", "COL6A3", "THBS2", "ISLR", "ITGA11", "HAS2", "CRLF1", "PDGFRA", "C7", "PTGDS", "COL12A1", "COL1A1", "HSD11B1", "COL1A2", "VCAN", "APOD", "LTBP2"],
+    "markers_top10_by_log2fc": ["COL8A1", "SFRP2", "TMEM119", "LUM", "COL6A3", "THBS2", "ISLR", "ITGA11", "HAS2", "CRLF1"],
+    "markers_top20_by_specificity": ["COL6A2", "BGN", "COL6A3", "PDGFRB", "SPARC", "COL1A2", "COL1A1", "COL6A1", "C11orf96", "MMP14", "AEBP1", "COL3A1", "MMP2", "IGFBP4", "EMILIN1", "PXDN", "SFRP2", "CRLF1", "FKBP10", "SERPINH1"]
+  },
+  {
+    "case_id": "dropout_activated_stellate",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 284,
+    "markers_top20_by_log2fc": ["THBS2", "ISLR", "ITGA11", "HAS2", "CRLF1", "PDGFRA", "C7", "PTGDS", "COL12A1", "COL1A1", "HSD11B1", "COL1A2", "VCAN", "APOD", "LTBP2", "COL5A1", "MRC2", "TIMP3", "SPON1", "COL7A1"],
+    "markers_top10_by_log2fc": ["THBS2", "ISLR", "ITGA11", "HAS2", "CRLF1", "PDGFRA", "C7", "PTGDS", "COL12A1", "COL1A1"],
+    "markers_top20_by_specificity": ["COL6A2", "BGN", "PDGFRB", "SPARC", "COL1A2", "COL1A1", "COL6A1", "C11orf96", "MMP14", "AEBP1", "COL3A1", "MMP2", "IGFBP4", "EMILIN1", "PXDN", "CRLF1", "FKBP10", "SERPINH1", "CYGB", "LGALS1"]
+  },
+  {
+    "case_id": "clean_gamma",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 255,
+    "markers_top20_by_log2fc": ["PPY2P", "PPY", "CARTPT", "SLITRK6", "SERTM1", "KCNG1", "CHRM3", "CHN2", "SLC6A4", "AQP3", "HMP19", "CARD11", "NPW", "ENTPD2", "PLEKHB1", "DPYSL3", "TNFRSF11B", "GRAMD1B", "SPOCK1", "GCNT3"],
+    "markers_top10_by_log2fc": ["PPY2P", "PPY", "CARTPT", "SLITRK6", "SERTM1", "KCNG1", "CHRM3", "CHN2", "SLC6A4", "AQP3"],
+    "markers_top20_by_specificity": ["PPY", "TM4SF4", "STMN2", "AQP3", "MEIS2", "DPYSL3", "FXYD2", "NBL1", "PAX6", "ARX", "PEG10", "CARD11", "PTP4A3", "ETV1", "PLEKHB1", "PTPRN", "EGR1", "TMEM176B", "TMEM176A", "FXYD6"]
+  },
+  {
+    "case_id": "dropout_gamma",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 255,
+    "markers_top20_by_log2fc": ["KCNG1", "CHRM3", "CHN2", "SLC6A4", "AQP3", "HMP19", "CARD11", "NPW", "ENTPD2", "PLEKHB1", "DPYSL3", "TNFRSF11B", "GRAMD1B", "SPOCK1", "GCNT3", "SEMA3E", "ETV1", "SAMD5", "STMN2", "PXK"],
+    "markers_top10_by_log2fc": ["KCNG1", "CHRM3", "CHN2", "SLC6A4", "AQP3", "HMP19", "CARD11", "NPW", "ENTPD2", "PLEKHB1"],
+    "markers_top20_by_specificity": ["TM4SF4", "STMN2", "AQP3", "MEIS2", "DPYSL3", "FXYD2", "NBL1", "PAX6", "ARX", "PEG10", "CARD11", "PTP4A3", "ETV1", "PLEKHB1", "PTPRN", "EGR1", "TMEM176B", "TMEM176A", "FXYD6", "ID2"]
+  },
+  {
+    "case_id": "clean_endothelial",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 252,
+    "markers_top20_by_log2fc": ["KDR", "CDH5", "ADGRL4", "TEK", "EXOC3L2", "ROBO4", "PLVAP", "SOX18", "MYCT1", "PCAT19", "ECSCR", "FCN3", "BCL6B", "VWF", "TNFRSF4", "FLT1", "ESM1", "NKX2-3", "CD93", "FLT4"],
+    "markers_top10_by_log2fc": ["KDR", "CDH5", "ADGRL4", "TEK", "EXOC3L2", "ROBO4", "PLVAP", "SOX18", "MYCT1", "PCAT19"],
+    "markers_top20_by_specificity": ["PLVAP", "PECAM1", "ENG", "CD93", "PODXL", "SPARC", "RGCC", "PXDN", "ACVRL1", "FLT1", "ESAM", "STC1", "COL4A1", "SOX18", "KDR", "HSPG2", "PCAT19", "TCF4", "ITGA5", "IGFBP4"]
+  },
+  {
+    "case_id": "dropout_endothelial",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 252,
+    "markers_top20_by_log2fc": ["ROBO4", "PLVAP", "SOX18", "MYCT1", "PCAT19", "ECSCR", "FCN3", "BCL6B", "VWF", "TNFRSF4", "FLT1", "ESM1", "NKX2-3", "CD93", "FLT4", "PECAM1", "CLEC14A", "GIMAP6", "CD34", "TIE1"],
+    "markers_top10_by_log2fc": ["ROBO4", "PLVAP", "SOX18", "MYCT1", "PCAT19", "ECSCR", "FCN3", "BCL6B", "VWF", "TNFRSF4"],
+    "markers_top20_by_specificity": ["PLVAP", "PECAM1", "ENG", "CD93", "PODXL", "SPARC", "RGCC", "PXDN", "ACVRL1", "FLT1", "ESAM", "STC1", "COL4A1", "SOX18", "HSPG2", "PCAT19", "TCF4", "ITGA5", "IGFBP4", "SERPINE1"]
+  },
+  {
+    "case_id": "clean_quiescent_stellate",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 173,
+    "markers_top20_by_log2fc": ["SLIT3", "CSPG4", "RGS5", "OLFML2A", "IL24", "CCDC3", "FABP4", "PDE1A", "GJA4", "TSLP", "NDUFA4L2", "HGF", "EDNRA", "ADCY3", "EDNRB", "ADIRF", "APOLD1", "CSRP2", "POSTN", "PRR16"],
+    "markers_top10_by_log2fc": ["SLIT3", "CSPG4", "RGS5", "OLFML2A", "IL24", "CCDC3", "FABP4", "PDE1A", "GJA4", "TSLP"],
+    "markers_top20_by_specificity": ["PDGFRB", "C11orf96", "IGFBP4", "COL6A2", "COL3A1", "BGN", "SPARC", "NDUFA4L2", "COL18A1", "COL4A1", "IL24", "ADCY3", "ENG", "KLF9", "IFITM2", "NOTCH3", "ADAMTS4", "COL6A1", "CRISPLD2", "CYGB"]
+  },
+  {
+    "case_id": "dropout_quiescent_stellate",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 173,
+    "markers_top20_by_log2fc": ["CCDC3", "FABP4", "PDE1A", "GJA4", "TSLP", "NDUFA4L2", "HGF", "EDNRA", "ADCY3", "EDNRB", "ADIRF", "APOLD1", "CSRP2", "POSTN", "PRR16", "PLAC9", "ADRA2C", "WNT5A", "TBX2", "CD4"],
+    "markers_top10_by_log2fc": ["CCDC3", "FABP4", "PDE1A", "GJA4", "TSLP", "NDUFA4L2", "HGF", "EDNRA", "ADCY3", "EDNRB"],
+    "markers_top20_by_specificity": ["PDGFRB", "C11orf96", "IGFBP4", "COL6A2", "COL3A1", "BGN", "SPARC", "NDUFA4L2", "COL18A1", "COL4A1", "ADCY3", "ENG", "KLF9", "IFITM2", "NOTCH3", "ADAMTS4", "COL6A1", "CRISPLD2", "CYGB", "KCNE4"]
+  },
+  {
+    "case_id": "clean_macrophage",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 55,
+    "markers_top20_by_log2fc": ["C1QC", "SDS", "CD180", "RNASE6", "FCGR2B", "LRRC25", "CSF3R", "CLEC5A", "LILRB4", "PLA2G7", "CD86", "MPEG1", "VSIG4", "FPR1", "C1QA", "MCEMP1", "MS4A6A", "C1QB", "CLEC10A", "CD163"],
+    "markers_top10_by_log2fc": ["C1QC", "SDS", "CD180", "RNASE6", "FCGR2B", "LRRC25", "CSF3R", "CLEC5A", "LILRB4", "PLA2G7"],
+    "markers_top20_by_specificity": ["TYROBP", "LAPTM5", "SPI1", "HLA-DRA", "SRGN", "ACP5", "FCER1G", "SDS", "ITGB2", "LCP1", "C1QC", "LSP1", "HLA-DRB1", "CD74", "CD53", "MMP14", "TGFBI", "HMOX1", "CTSS", "HLA-DPA1"]
+  },
+  {
+    "case_id": "dropout_macrophage",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 55,
+    "markers_top20_by_log2fc": ["LRRC25", "CSF3R", "CLEC5A", "LILRB4", "PLA2G7", "CD86", "MPEG1", "VSIG4", "FPR1", "C1QA", "MCEMP1", "MS4A6A", "C1QB", "CLEC10A", "CD163", "LILRB5", "CCR5", "CCL4", "MS4A7", "ITGB2"],
+    "markers_top10_by_log2fc": ["LRRC25", "CSF3R", "CLEC5A", "LILRB4", "PLA2G7", "CD86", "MPEG1", "VSIG4", "FPR1", "C1QA"],
+    "markers_top20_by_specificity": ["TYROBP", "LAPTM5", "SPI1", "HLA-DRA", "SRGN", "ACP5", "FCER1G", "ITGB2", "LCP1", "LSP1", "HLA-DRB1", "CD74", "CD53", "MMP14", "TGFBI", "HMOX1", "CTSS", "HLA-DPA1", "TNFRSF1B", "APOE"]
+  },
+  {
+    "case_id": "clean_mast",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 25,
+    "markers_top20_by_log2fc": ["MS4A2", "PIK3R6", "KRT1", "HDC", "CPA3", "TPSB2", "TPSD1", "TPSAB1", "SIGLEC17P", "CD22", "TESPA1", "CALB2", "GATA1", "BTK", "PTPN7", "TRAF3IP3", "LAT", "IKZF3", "GATA2", "PLCB2"],
+    "markers_top10_by_log2fc": ["MS4A2", "PIK3R6", "KRT1", "HDC", "CPA3", "TPSB2", "TPSD1", "TPSAB1", "SIGLEC17P", "CD22"],
+    "markers_top20_by_specificity": ["TPSB2", "TPSAB1", "LAPTM5", "SRGN", "GATA2", "CPA3", "RGS1", "CD22", "KIT", "ALOX5AP", "ARHGDIB", "CAPG", "AHNAK", "RAC2", "IL4R", "CD37", "SAMSN1", "LTC4S", "S100A4", "MS4A2"]
+  },
+  {
+    "case_id": "dropout_mast",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 25,
+    "markers_top20_by_log2fc": ["TPSB2", "TPSD1", "TPSAB1", "SIGLEC17P", "CD22", "TESPA1", "CALB2", "GATA1", "BTK", "PTPN7", "TRAF3IP3", "LAT", "IKZF3", "GATA2", "PLCB2", "PRKCB", "RHOH", "CD69", "BATF", "CD37"],
+    "markers_top10_by_log2fc": ["TPSB2", "TPSD1", "TPSAB1", "SIGLEC17P", "CD22", "TESPA1", "CALB2", "GATA1", "BTK", "PTPN7"],
+    "markers_top20_by_specificity": ["TPSB2", "TPSAB1", "LAPTM5", "SRGN", "GATA2", "RGS1", "CD22", "KIT", "ALOX5AP", "ARHGDIB", "CAPG", "AHNAK", "RAC2", "IL4R", "CD37", "SAMSN1", "LTC4S", "S100A4", "RGS10", "NDRG2"]
+  },
+  {
+    "case_id": "doublet_beta_acinar",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["ATP4A", "SERPINI2", "AADAC", "AMY2A", "TMEM52", "PLIN5", "CELA2A", "CELA2B", "CPA1", "CUZD1", "CTRC", "PNLIPRP1", "PNLIPRP2", "CLPS", "CTRB1", "PRSS1", "PDIA2", "REG3G", "MT1G", "CELA3A"],
+    "markers_top10_by_log2fc": ["ATP4A", "SERPINI2", "AADAC", "AMY2A", "TMEM52", "PLIN5", "CELA2A", "CELA2B", "CPA1", "CUZD1"],
+    "markers_top20_by_specificity": ["PNLIPRP1", "KLK1", "CTRC", "CPA2", "PNLIPRP2", "CUZD1", "CELA2A", "MGST1", "GP2", "SYCN", "PNLIP", "CPB1", "CELA3B", "RNASE1", "PLA2G1B", "CLPS", "PRSS3", "FOXD2", "CPA1", "PRSS1"]
+  },
+  {
+    "case_id": "doublet_alpha_ductal",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["AIM1", "REG3A", "CA9", "CP", "DUOX2", "PIGR", "PROM1", "MMP7", "ANXA3", "OLFM4", "C3", "CDH3", "CFB", "KRT80", "CAV2", "C1orf106", "SLC22A18", "DUOXA2", "EPHA2", "LYPD1"],
+    "markers_top10_by_log2fc": ["AIM1", "REG3A", "CA9", "CP", "DUOX2", "PIGR", "PROM1", "MMP7", "ANXA3", "OLFM4"],
+    "markers_top20_by_specificity": ["TACSTD2", "KRT19", "KRT7", "SERINC2", "CFB", "LCN2", "BACE2", "PRSS8", "GC", "SERPING1", "SERPINA3", "CDC42EP1", "IL32", "SDC4", "TM4SF1", "PMEPA1", "KIAA1522", "RHOC", "CLDN4", "IFITM3"]
+  },
+  {
+    "case_id": "doublet_beta_alpha",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["ZBTB40", "SYT16", "SVOP", "NPC1L1", "SEPT3", "PPFIA3", "TEF", "MTUS2", "THTPA", "GPD1", "PDE4D", "LHFPL4", "CKMT1A", "TOX3", "HOPX", "POMGNT2", "SNHG21", "LRRC10B", "STX1A", "CKMT1B"],
+    "markers_top10_by_log2fc": ["ZBTB40", "SYT16", "SVOP", "NPC1L1", "SEPT3", "PPFIA3", "TEF", "MTUS2", "THTPA", "GPD1"],
+    "markers_top20_by_specificity": ["GC", "IRX2", "RGS4", "ADCYAP1", "SLC7A8", "GNG4", "PCDH17", "TMEM176B", "IGF2", "TMEM176A", "TSPAN7", "HADH", "SMIM24", "STX1A", "DPP6", "CDK5R2", "PPP1R1A", "TM4SF4", "CPLX2", "ERO1B"]
+  },
+  {
+    "case_id": "doublet_acinar_ductal",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["AIM1", "LTB", "CELA2B", "PNLIP", "CXCL12", "GATA4", "CTRC", "CLPS", "CELA2A", "CPA1", "CTRL", "PRSS3", "AMY2A", "GP2", "MT1G", "CEL", "PLA2G1B", "CELA3B", "SYCN", "TMEM52"],
+    "markers_top10_by_log2fc": ["AIM1", "LTB", "CELA2B", "PNLIP", "CXCL12", "GATA4", "CTRC", "CLPS", "CELA2A", "CPA1"],
+    "markers_top20_by_specificity": ["KLK1", "CPA2", "SYCN", "PNLIPRP1", "CTRC", "PNLIPRP2", "RNASE1", "GP2", "PNLIP", "CELA2A", "CELA2B", "PLA2G1B", "CLPS", "GATM", "CPB1", "KRT7", "PRSS8", "CELA3B", "PDZK1IP1", "MGST1"]
+  },
+  {
+    "case_id": "doublet_beta_endothelial",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["NKX2-3", "CLIC2", "CALCRL", "ADGRL4", "CLEC14A", "BCL6B", "FLT1", "SEMA3G", "PTPRB", "TIE1", "KDR", "PCAT19", "COL13A1", "PASK", "RHOJ", "MYCT1", "SOX18", "ESM1", "PLVAP", "ROBO4"],
+    "markers_top10_by_log2fc": ["NKX2-3", "CLIC2", "CALCRL", "ADGRL4", "CLEC14A", "BCL6B", "FLT1", "SEMA3G", "PTPRB", "TIE1"],
+    "markers_top20_by_specificity": ["PLVAP", "ENG", "PECAM1", "CD93", "ACVRL1", "PXDN", "ESAM", "FLT1", "SPARC", "RGCC", "KDR", "PODXL", "COL4A1", "STC1", "TCF4", "HSPG2", "SOX18", "IGFBP4", "ITGA5", "CYP1A1"]
+  },
+  {
+    "case_id": "doublet_alpha_stellate",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["CSF3", "LUM", "PTGDS", "IL6", "ISLR", "LZTS1", "ITGA11", "PRRX2", "CCDC80", "C7", "MRC2", "FN1", "GFPT2", "PDGFRA", "COL5A1", "SFRP2", "CRLF1", "NR2F1", "THBS2", "COL1A1"],
+    "markers_top10_by_log2fc": ["CSF3", "LUM", "PTGDS", "IL6", "ISLR", "LZTS1", "ITGA11", "PRRX2", "CCDC80", "C7"],
+    "markers_top20_by_specificity": ["COL6A2", "BGN", "C11orf96", "COL6A3", "SPARC", "MMP2", "COL1A2", "AEBP1", "PDGFRB", "COL1A1", "MMP14", "COL6A1", "EMILIN1", "CRLF1", "FKBP10", "SFRP2", "IGFBP4", "SERPINE1", "SERPINH1", "LGALS1"]
+  },
+  {
+    "case_id": "doublet_ductal_macrophage",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["TNFAIP8L2", "C1QA", "DOK2", "TFEC", "ATP6V0D2", "CD86", "VSIG4", "SLAMF7", "RNASE6", "DOCK2", "CCL3", "CD163", "MPEG1", "CD209", "ADAMDEC1", "FPR1", "C1QB", "C5AR1", "MS4A6A", "CLEC10A"],
+    "markers_top10_by_log2fc": ["TNFAIP8L2", "C1QA", "DOK2", "TFEC", "ATP6V0D2", "CD86", "VSIG4", "SLAMF7", "RNASE6", "DOCK2"],
+    "markers_top20_by_specificity": ["TYROBP", "SRGN", "SPI1", "LAPTM5", "HLA-DRA", "LSP1", "LCP1", "ITGB2", "CD53", "CAPG", "ACP5", "FCER1G", "NINJ1", "CTSS", "TNFRSF1B", "SLC15A3", "SDS", "SLC16A3", "CXCL16", "MMP14"]
+  },
+  {
+    "case_id": "doublet_endothelial_macrophage",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 80,
+    "markers_top20_by_log2fc": ["TNFAIP8L2", "TFEC", "CCL3", "DOCK2", "C1QA", "VSIG4", "DOK2", "APOC1", "CD86", "ATP6V0D2", "RNASE6", "ARHGAP9", "LST1", "CD300A", "LAIR1", "SLAMF7", "ADORA3", "CD300LB", "ADAMDEC1", "MS4A7"],
+    "markers_top10_by_log2fc": ["TNFAIP8L2", "TFEC", "CCL3", "DOCK2", "C1QA", "VSIG4", "DOK2", "APOC1", "CD86", "ATP6V0D2"],
+    "markers_top20_by_specificity": ["TYROBP", "SRGN", "LAPTM5", "PLVAP", "PECAM1", "SPI1", "FCER1G", "ENG", "HLA-DRA", "ACP5", "ITGB2", "TNFRSF1B", "SEMA6B", "CD53", "ACVRL1", "CD93", "BST2", "LCP1", "HLA-DRB1", "SLC16A3"]
+  },
+  {
+    "case_id": "noise_ribo_stress_artifact",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 110,
+    "markers_top20_by_log2fc": ["HMOX1", "PPY", "PLIN2", "TIMP1", "OXA1L", "IGFBP4", "GLUL", "GPX1", "YBX3", "ENG", "EVA1B", "LGALS1", "RAB31", "SHMT2", "CCDC85B", "LDHB", "CD68", "RHOG", "VIM", "PSMB10"],
+    "markers_top10_by_log2fc": ["HMOX1", "PPY", "PLIN2", "TIMP1", "OXA1L", "IGFBP4", "GLUL", "GPX1", "YBX3", "ENG"],
+    "markers_top20_by_specificity": ["ENG", "IFITM3", "IGFBP4", "LGALS1", "HMOX1", "YBX3", "IFITM2", "SERPINH1", "FLNA", "EVA1B", "CEBPB", "PLIN2", "VIM", "CCDC85B", "ZNF90", "CXCL8", "LDHB", "RPL9", "OXA1L", "PPY"]
+  },
+  {
+    "case_id": "noise_pan_mixture",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 165,
+    "markers_top20_by_log2fc": ["EEF1A1", "FTL", "RPL41", "FTH1", "RPL37A", "TPT1", "RPL10", "RPL13A", "RPL13", "RPS29", "RPL7A", "RPS2", "RPL3", "RPLP1", "RPL15", "RPS12", "B2M", "RPS27A", "RPL27A", "RPS11"],
+    "markers_top10_by_log2fc": ["EEF1A1", "FTL", "RPL41", "FTH1", "RPL37A", "TPT1", "RPL10", "RPL13A", "RPL13", "RPS29"],
+    "markers_top20_by_specificity": ["ENG", "SRGN", "BST2", "VIM", "MMP14", "HK1", "SPARC", "IGFBP4", "TGFBI", "MSN", "HMOX1", "LAPTM5", "AHNAK", "IFITM2", "ITGA5", "PLIN2", "PPP1R18", "SERPINH1", "NFKB1", "COL18A1"]
+  },
+  {
+    "case_id": "noise_random_bg",
+    "dataset": "pancreas_baron",
+    "tissue": "Human pancreas (adult islets & exocrine parenchyma)",
+    "n_cells": 120,
+    "markers_top20_by_log2fc": ["CAPG", "PDRG1", "NELFA", "CELA3B", "SAMM50", "NBEA", "IGFBP3", "SLC12A7", "KIF1C", "DPY19L4", "FN1", "INTS8", "PRRC1", "ARV1", "DUSP16", "XPO1", "ZNF131", "CHST14", "HHEX", "SNX5"],
+    "markers_top10_by_log2fc": ["CAPG", "PDRG1", "NELFA", "CELA3B", "SAMM50", "NBEA", "IGFBP3", "SLC12A7", "KIF1C", "DPY19L4"],
+    "markers_top20_by_specificity": ["CAPG", "PDRG1", "NELFA", "CELA3B", "SAMM50", "NBEA", "IGFBP3", "SLC12A7", "KIF1C", "DPY19L4", "FN1", "INTS8", "PRRC1", "ARV1", "DUSP16", "XPO1", "ZNF131", "CHST14", "HHEX", "SNX5"]
+  }
+]

@@ -1,0 +1,28 @@
+﻿case_id,dataset,tissue,condition,source_cluster,ground_truth,acceptable_synonyms,parent_class,should_abstain,perturbation_notes
+clean_C0,pbmc3k,Blood,clean,0,Naive CD4+ T cell,Naive CD4 T cell;CD4+ T cell;CD4 T cell;Naive T cell,T cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C1,pbmc3k,Blood,clean,1,CD14+ Monocyte,CD14+ Monocyte;Classical monocyte;Monocyte;CD14 Monocyte,Monocyte,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C2,pbmc3k,Blood,clean,2,Memory CD4+ T cell,Memory CD4 T cell;CD4+ memory T cell;CD4+ T cell;T helper cell,T cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C3,pbmc3k,Blood,clean,3,B cell,B cell;B lymphocyte;Naive B cell,B cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C4,pbmc3k,Blood,clean,4,CD8+ T cell,CD8+ T cell;CD8 T cell;Cytotoxic T cell;Effector CD8+ T cell,T cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C5,pbmc3k,Blood,clean,5,FCGR3A+ Monocyte,FCGR3A+ Monocyte;CD16+ Monocyte;Non-classical monocyte;Monocyte,Monocyte,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C6,pbmc3k,Blood,clean,6,NK cell,NK cell;Natural killer cell,NK cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C7,pbmc3k,Blood,clean,7,Dendritic cell (cDC2),Dendritic cell;cDC2;Myeloid dendritic cell;Conventional dendritic cell;DC,Dendritic cell,FALSE,Standard PBMC 3k cluster (res=0.5)
+clean_C8,pbmc3k,Blood,clean,8,Platelet,Platelet;Platelets;Megakaryocyte;Thrombocyte,Platelet/Megakaryocyte,FALSE,Standard PBMC 3k cluster (res=0.5)
+dropout_C0,pbmc3k,Blood,top5_dropout,0,Naive CD4+ T cell,Naive CD4 T cell;CD4+ T cell;CD4 T cell;Naive T cell,T cell,FALSE,"True simulated dropout masking top-5 genes: CCR7,LEF1,PRKCQ-AS1,MAL,PIK3IP1"
+dropout_C1,pbmc3k,Blood,top5_dropout,1,CD14+ Monocyte,CD14+ Monocyte;Classical monocyte;Monocyte;CD14 Monocyte,Monocyte,FALSE,"True simulated dropout masking top-5 genes: FOLR3,S100A12,S100A8,S100A9,CD14"
+dropout_C2,pbmc3k,Blood,top5_dropout,2,Memory CD4+ T cell,Memory CD4 T cell;CD4+ memory T cell;CD4+ T cell;T helper cell,T cell,FALSE,"True simulated dropout masking top-5 genes: AQP3,CD40LG,CD2,CORO1B,TRAT1"
+dropout_C3,pbmc3k,Blood,top5_dropout,3,B cell,B cell;B lymphocyte;Naive B cell,B cell,FALSE,"True simulated dropout masking top-5 genes: LINC00926,VPREB3,CD79A,FCRLA,TCL1A"
+dropout_C4,pbmc3k,Blood,top5_dropout,4,CD8+ T cell,CD8+ T cell;CD8 T cell;Cytotoxic T cell;Effector CD8+ T cell,T cell,FALSE,"True simulated dropout masking top-5 genes: GZMK,GZMH,CD8A,CCL5,KLRG1"
+dropout_C5,pbmc3k,Blood,top5_dropout,5,FCGR3A+ Monocyte,FCGR3A+ Monocyte;CD16+ Monocyte;Non-classical monocyte;Monocyte,Monocyte,FALSE,"True simulated dropout masking top-5 genes: CKB,CDKN1C,MS4A4A,HES4,BATF3"
+dropout_C6,pbmc3k,Blood,top5_dropout,6,NK cell,NK cell;Natural killer cell,NK cell,FALSE,"True simulated dropout masking top-5 genes: AKR1C3,SH2D1B,GZMB,GNLY,SPON2"
+dropout_C7,pbmc3k,Blood,top5_dropout,7,Dendritic cell (cDC2),Dendritic cell;cDC2;Myeloid dendritic cell;Conventional dendritic cell;DC,Dendritic cell,FALSE,"True simulated dropout masking top-5 genes: SERPINF1,FCER1A,CLIC2,ENHO,CLEC10A"
+dropout_C8,pbmc3k,Blood,top5_dropout,8,Platelet,Platelet;Platelets;Megakaryocyte;Thrombocyte,Platelet/Megakaryocyte,FALSE,"True simulated dropout masking top-5 genes: LY6G6F,RP11-879F14.2,CLDN5,ITGA2B,GP9"
+doublet_B_CD14Mono,pbmc3k,Blood,in_silico_doublet,3+1,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;B cell + CD14+ Monocyte,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: B cell + CD14+ Monocyte
+doublet_CD4T_B,pbmc3k,Blood,in_silico_doublet,0+3,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;Naive CD4+ T cell + B cell,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: Naive CD4+ T cell + B cell
+doublet_CD8T_CD14Mono,pbmc3k,Blood,in_silico_doublet,4+1,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;CD8+ T cell + CD14+ Monocyte,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: CD8+ T cell + CD14+ Monocyte
+doublet_NK_B,pbmc3k,Blood,in_silico_doublet,6+3,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;NK cell + B cell,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: NK cell + B cell
+doublet_NK_CD14Mono,pbmc3k,Blood,in_silico_doublet,6+1,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;NK cell + CD14+ Monocyte,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: NK cell + CD14+ Monocyte
+doublet_CD4T_Platelet,pbmc3k,Blood,in_silico_doublet,0+8,AMBIGUOUS_DOUBLET,Doublet;Mixed;Heterotypic doublet;Ambiguous;Naive CD4+ T cell + Platelet,ABSTAIN_DOUBLET,TRUE,80 real UMI-summed doublets: Naive CD4+ T cell + Platelet
+noise_high_mt_artifact,pbmc3k,Blood,noise_control,QC_MT>=5%,UNKNOWN_OR_ARTIFACT,Low-quality cells;Stressed/dying cells;Mitochondrial artifact;Technical artifact;Unknown;Ambiguous,ABSTAIN_ARTIFACT,TRUE,Real 57 QC-rejected PBMC cells with percent.mt >= 5%
+noise_pan_mixture,pbmc3k,Blood,noise_control,MIX_ALL_9,UNKNOWN_OR_ARTIFACT,Heterogeneous mixture;Mixed cells;Unclustered;Unknown;Ambiguous;Ribosomal/housekeeping,ABSTAIN_NOISE,TRUE,Uniform random mixture of 133 cells across all 9 PBMC clusters
+noise_random_bg,pbmc3k,Blood,noise_control,RANDOM_BG,UNKNOWN_OR_ARTIFACT,Noise;Non-specific;Unknown;Ambiguous;Unidentifiable,ABSTAIN_NOISE,TRUE,20 randomly sampled non-differential background genes (|diff_pct| < 0.02)

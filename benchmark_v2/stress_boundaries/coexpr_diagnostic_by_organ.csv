@@ -1,0 +1,4 @@
+﻿tissue,n_flagged,auroc_spearman,auroc_amb_or,auroc_amb_cond,rule_acc
+Blood,42,1,1,1,1
+Pancreas,74,1,0.9981,0.9963,0.9865
+Liver,78,0.9181,0.9532,0.9637,0.9615

@@ -86,12 +86,16 @@ export default function (pi: ExtensionAPI) {
 		name: "screen_lineage_panel",
 		label: "Screen Pan-Lineage Conflicts",
 		description:
-			"Run a systematic pan-lineage conflict & artifact screen across major blood/immune compartments (T, B, NK, CD14/CD16 Monocyte, cDC2, Platelet, and MT stress genes) to detect heterotypic doublets or unspecific artifacts.",
+			"Run a tissue-adaptive pan-lineage conflict & artifact screen (auto-mined from CellMarker 2.0 + PanglaoDB across Blood, Pancreas, Liver, Lung, Kidney) to detect heterotypic doublets or non-specific/MT-stress artifacts.",
 		parameters: Type.Object({
 			case_id: Type.String({ description: "The cluster case_id to screen." }),
+			tissue: Type.Optional(
+				Type.String({ description: "Tissue name (default 'auto', inferred from case metadata: Blood, Pancreas, Liver, Lung, Kidney)." }),
+			),
 		}),
 		async execute(_toolCallId, params) {
-			const out = runBioTool(["screen-lineage", "--case-id", params.case_id]);
+			const tissue = params.tissue || "auto";
+			const out = runBioTool(["screen-lineage", "--case-id", params.case_id, "--tissue", tissue]);
 			return { content: [{ type: "text", text: out }], details: {} };
 		},
 	});

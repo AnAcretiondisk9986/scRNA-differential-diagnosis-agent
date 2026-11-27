@@ -1,0 +1,17 @@
+﻿tissue,Doublet_Recall,Noise_Recall,Valid_Spec,method
+Pancreas,0.625,0,1,"scDblFinder (Unsupervised, thr=0.50)"
+Liver,0.5,0,1,"scDblFinder (Unsupervised, thr=0.50)"
+Blood,0.833333333333333,0,1,"scDblFinder (Unsupervised, thr=0.50)"
+Pooled (N=91),0.636363636363636,0,1,"scDblFinder (Unsupervised, thr=0.50)"
+Pancreas,0.75,0,1,"scDblFinder (Cluster-Aware, thr=0.50)"
+Liver,0.625,0,1,"scDblFinder (Cluster-Aware, thr=0.50)"
+Blood,0.833333333333333,0,1,"scDblFinder (Cluster-Aware, thr=0.50)"
+Pooled (N=91),0.727272727272727,0,1,"scDblFinder (Cluster-Aware, thr=0.50)"
+Pancreas,1,0,1,"scDblFinder (Cluster-Aware, thr=0.30)"
+Liver,1,0,0.9,"scDblFinder (Cluster-Aware, thr=0.30)"
+Blood,1,0,0.888888888888889,"scDblFinder (Cluster-Aware, thr=0.30)"
+Pooled (N=91),1,0,0.933333333333333,"scDblFinder (Cluster-Aware, thr=0.30)"
+Blood,1,1,1,Neuro-Symbolic Guardrail (v2.2 Frozen)
+Pancreas,1,1,0.909090909090909,Neuro-Symbolic Guardrail (v2.2 Frozen)
+Liver,1,1,1,Neuro-Symbolic Guardrail (v2.2 Frozen)
+Pooled (N=91),1,1,0.966666666666667,Neuro-Symbolic Guardrail (v2.2 Frozen)

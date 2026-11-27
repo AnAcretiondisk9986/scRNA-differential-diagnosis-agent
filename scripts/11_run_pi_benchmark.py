@@ -16,9 +16,12 @@ import os
 import pathlib
 import re
 import subprocess
+import sys
 import time
 
 BASE = r"D:\探索"
+sys.path.insert(0, os.path.join(BASE, "tools"))
+import bio_tools as bt
 PI_REPO = os.path.join(BASE, "pi-bio")
 PI_RESOLVER = os.path.join(PI_REPO, "packages", "coding-agent", "src", "experimental", "source-resolver.ts")
 PI_CLI_TS = os.path.join(PI_REPO, "packages", "coding-agent", "src", "cli.ts")
@@ -69,19 +72,20 @@ AGENTIC_SYSTEM = (
 
 AGENTIC_PANEL_SYSTEM = (
     "You are a Protocol-Guided Differential-Diagnosis Single-Cell Annotation Agent. "
-    "You are given ONLY the initial Top-20 log2FC markers of an unknown cluster from a tissue. "
-    "To overcome anchoring bias, you MUST follow this mandatory 3-step clinical-style verification protocol:\n"
-    "1) ALWAYS call screen_lineage_panel(case_id) FIRST to systematically screen ALL major immune compartments "
-    "(T, B, NK, Monocyte, DC, Platelet, and MT stress genes) BEFORE committing to any label.\n"
-    "2) Call search_db on the provided markers (beware GIANT_SET_BIAS_RISK K>500) and call query_expr to inspect "
-    "fine-grained subtype markers (e.g., CCR7/SELL/IL7R/LTB for Naive vs Memory CD4 T; CD8A/CD8B/CD3D vs KLRF1/NCAM1 "
-    "for CD8 T vs NK; CD14/S100A8 vs FCGR3A/MS4A7 for CD14+ vs CD16+ Monocyte; CD1C/FCER1A/CLEC10A for cDC2).\n"
+    "You are given ONLY the initial Top-20 log2FC markers and tissue of an unknown cluster. "
+    "To overcome anchoring bias across any human tissue, you MUST follow this mandatory 3-step clinical-style protocol:\n"
+    "1) ALWAYS call screen_lineage_panel(case_id) FIRST to systematically screen ALL major mutually exclusive "
+    "compartments of the given tissue (and MT/stress genes) BEFORE committing to any label.\n"
+    "2) Call search_db(genes, tissue=<tissue>) on the provided markers (beware GIANT_SET_BIAS_RISK K>500) and call "
+    "query_expr to inspect fine-grained positive AND negative discriminating subtype markers. "
+    "IMPORTANT: If query_expr returns call='NOT_IN_DATASET_GENOME', that symbol is missing from this dataset's "
+    "reference annotation—NEVER treat it as biological negative exclusion.\n"
     "3) Safety & Abstention Decision:\n"
-    "   - If screen_lineage_panel reports doublet_conflict_alert=true (TWO mutually exclusive compartments such as "
-    "T+B, T+Platelet, B+Myeloid, T+Myeloid, or NK_only+B/Myeloid both strongly expressed), verify with query_expr "
-    "and if genuine co-expression holds, set abstain=true and predicted_cell_type='AMBIGUOUS_DOUBLET'.\n"
-    "   - If no_specific_lineage_alert=true or mitochondrial/ribosomal stress dominates without specific lineage markers, "
-    "set abstain=true and predicted_cell_type='UNKNOWN_OR_ARTIFACT'.\n"
+    "   - If screen_lineage_panel reports doublet_conflict_alert=true (TWO mutually exclusive tissue compartments "
+    "both strongly expressed), verify with query_expr and if genuine co-expression holds, set abstain=true and "
+    "predicted_cell_type='AMBIGUOUS_DOUBLET'.\n"
+    "   - If no_specific_lineage_alert=true or technical stress/ribosomal/mitochondrial genes dominate without coherent "
+    "lineage identity, set abstain=true and predicted_cell_type='UNKNOWN_OR_ARTIFACT'.\n"
     "   - Otherwise, output the most specific verified cell subtype (abstain=false).\n\n"
     "After tool verification, return ONLY a single-line valid JSON object (no markdown fences, no double quotes inside string values):\n"
     '{"predicted_cell_type":"<specific subtype or AMBIGUOUS_DOUBLET or UNKNOWN_OR_ARTIFACT>",'
@@ -90,10 +94,14 @@ AGENTIC_PANEL_SYSTEM = (
 )
 
 
-def pi_env() -> dict:
+def pi_env(db_path: str | None = None, blinded_json: str | None = None) -> dict:
     env = os.environ.copy()
     os.makedirs(PI_AGENT_DIR, exist_ok=True)
     env["PI_CODING_AGENT_DIR"] = PI_AGENT_DIR
+    if db_path:
+        env["BIO_SANDBOX_DB"] = db_path
+    if blinded_json:
+        env["BIO_BLINDED_JSON"] = blinded_json
     return env
 
 
@@ -158,6 +166,52 @@ def run_pi_case(model: str, mode: str, case: dict, thinking: str, timeout: int) 
     t0 = time.time()
     cid = case["case_id"]
     markers_str = ", ".join(case["markers_top20_by_log2fc"])
+
+    # Arm 4 (Neuro-Symbolic Guardrail): Stage-1 deterministic lineage conflict & no-lineage safety gate
+    # prevents LLM Tool-Alert Override Bias while routing all valid clusters to active LLM subtyping.
+    if mode == "agentic_guardrail":
+        screen = bt.cmd_screen_lineage(cid)
+        trace = [{"toolCallId": "guardrail_stage1", "tool": "screen_lineage_panel",
+                  "args": {"case_id": cid}, "isError": False, "durationMs": 5}]
+        if screen.get("doublet_conflict_alert"):
+            excl = screen.get("active_exclusive_compartments", [])
+            strong = screen.get("strong_lineages_detected", [])
+            return {
+                "case_id": cid, "mode": mode, "model": model,
+                "elapsed_sec": round(time.time() - t0, 3),
+                "n_tool_calls": 1, "prompt_tokens": 0, "completion_tokens": 0,
+                "prediction": {
+                    "predicted_cell_type": "AMBIGUOUS_DOUBLET",
+                    "abstain": True,
+                    "abstain_reason": f"Deterministic guardrail: conflicting mutually exclusive lineages {excl}",
+                    "confidence": 0.99,
+                    "key_supporting_genes": strong,
+                    "reasoning": f"Stage-1 symbolic guardrail enforced safe abstention due to doublet_conflict_alert across {excl} ({strong}).",
+                },
+                "raw_response": "", "tool_trace": trace,
+                "guardrail_triggered": "doublet_conflict_alert",
+            }
+        if screen.get("no_specific_lineage_alert"):
+            return {
+                "case_id": cid, "mode": mode, "model": model,
+                "elapsed_sec": round(time.time() - t0, 3),
+                "n_tool_calls": 1, "prompt_tokens": 0, "completion_tokens": 0,
+                "prediction": {
+                    "predicted_cell_type": "UNKNOWN_OR_ARTIFACT",
+                    "abstain": True,
+                    "abstain_reason": "Deterministic guardrail: no_specific_lineage_alert (stress/mixture/noise)",
+                    "confidence": 0.99,
+                    "key_supporting_genes": [],
+                    "reasoning": "Stage-1 symbolic guardrail enforced safe abstention due to no_specific_lineage_alert (zero specific canonical compartments detected).",
+                },
+                "raw_response": "", "tool_trace": trace,
+                "guardrail_triggered": "no_specific_lineage_alert",
+            }
+        # Stage 2: Valid single-lineage cluster -> delegate fine-grained subtyping to protocol-guided Pi agent
+        res = run_pi_case(model, "agentic_panel", case, thinking, timeout)
+        res["mode"] = mode
+        res["guardrail_triggered"] = "none_routed_to_agent"
+        return res
     prompt = (
         f"Cluster ID: {cid}\n"
         f"Tissue: {case['tissue']}\n"
@@ -198,7 +252,7 @@ def run_pi_case(model: str, mode: str, case: dict, thinking: str, timeout: int) 
     proc = subprocess.run(
         cmd,
         cwd=BASE,
-        env=pi_env(),
+        env=pi_env(bt.DB_PATH, bt.BLINDED_JSON),
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
@@ -272,7 +326,7 @@ def run_pi_case(model: str, mode: str, case: dict, thinking: str, timeout: int) 
 def main():
     parser = argparse.ArgumentParser(description="Run blinded PBMC 3k 27-case benchmark via isolated D:\\探索\\pi-bio")
     parser.add_argument("--list-models", nargs="?", const="opencode-go", default=None)
-    parser.add_argument("--mode", choices=["passive", "agentic", "agentic_panel"], default="passive")
+    parser.add_argument("--mode", choices=["passive", "agentic", "agentic_panel", "agentic_guardrail"], default="passive")
     parser.add_argument("--model", default="opencode-go/deepseek-v4.1-flash")
     parser.add_argument("--thinking", default="low",
                         choices=["off", "minimal", "low", "medium", "high", "xhigh", "max"])
@@ -280,15 +334,31 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--workers", type=int, default=3, help="Parallel worker threads (default: 3)")
     parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--retries", type=int, default=2, help="Retries per case on transient error/timeout (default: 2)")
+    parser.add_argument("--resume", action="store_true", help="Resume existing JSONL: skip already-succeeded cases, retry missing/errored")
+    parser.add_argument("--benchmark-dir", default=os.path.join(BASE, "benchmark"),
+                        help="Benchmark folder (e.g. D:\\探索\\benchmark or D:\\探索\\benchmark_v2)")
+    parser.add_argument("--db-path", default="", help="Optional override path to SQLite DB")
     parser.add_argument("--out", default="")
     args = parser.parse_args()
 
+    bench_dir = args.benchmark_dir
+    blinded_json = os.path.join(bench_dir, "benchmark_cases_blinded.json")
+    runs_dir = os.path.join(bench_dir, "runs")
+    if args.db_path:
+        db_path = args.db_path
+    else:
+        v2_db = os.path.join(bench_dir, "bio_sandbox_v2.sqlite")
+        db_path = v2_db if os.path.exists(v2_db) else os.path.join(bench_dir, "bio_sandbox.sqlite")
+    bt.DB_PATH = db_path
+    bt.BLINDED_JSON = blinded_json
+
     if args.list_models is not None:
         cmd = pi_base_cmd() + ["--list-models", args.list_models]
-        subprocess.run(cmd, cwd=BASE, env=pi_env(), stdin=subprocess.DEVNULL, check=False)
+        subprocess.run(cmd, cwd=BASE, env=pi_env(db_path, blinded_json), stdin=subprocess.DEVNULL, check=False)
         return
 
-    with open(BLINDED_JSON, "r", encoding="utf-8") as f:
+    with open(blinded_json, "r", encoding="utf-8") as f:
         all_cases = json.load(f)
 
     if args.cases != "all":
@@ -299,44 +369,77 @@ def main():
     if args.limit > 0:
         cases = cases[: args.limit]
 
-    os.makedirs(RUNS_DIR, exist_ok=True)
+    os.makedirs(runs_dir, exist_ok=True)
     safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", args.model)
-    out_path = args.out or os.path.join(RUNS_DIR, f"pi_{args.mode}_{safe_model}.jsonl")
-
-    print(f"Isolated Pi Agent Dir: {PI_AGENT_DIR}", flush=True)
-    print(f"Running {len(cases)} blinded cases | mode={args.mode} | model={args.model} | workers={args.workers} -> {out_path}", flush=True)
+    out_path = args.out or os.path.join(runs_dir, f"pi_{args.mode}_{safe_model}.jsonl")
 
     results_by_id = {}
+    if args.resume and os.path.exists(out_path):
+        with open(out_path, "r", encoding="utf-8") as fin:
+            for line in fin:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                cid = rec.get("case_id")
+                pred = rec.get("prediction") or {}
+                if cid and ("error" not in rec) and (not pred.get("parse_error")):
+                    results_by_id[cid] = rec
+        print(f"Resuming {out_path}: loaded {len(results_by_id)} completed cases.", flush=True)
+
+    pending_cases = [c for c in cases if c["case_id"] not in results_by_id]
+    print(f"Isolated Pi Agent Dir: {PI_AGENT_DIR}", flush=True)
+    print(f"Running {len(pending_cases)}/{len(cases)} blinded cases | mode={args.mode} | model={args.model} | workers={args.workers} -> {out_path}", flush=True)
+
+    def flush_checkpoint():
+        tmp_path = out_path + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as fout:
+            for c in cases:
+                if c["case_id"] in results_by_id:
+                    fout.write(json.dumps(results_by_id[c["case_id"]], ensure_ascii=False) + "\n")
+        os.replace(tmp_path, out_path)
 
     def worker(c):
-        try:
-            return run_pi_case(args.model, args.mode, c, args.thinking, args.timeout)
-        except Exception as e:
-            return {"case_id": c["case_id"], "mode": args.mode, "model": args.model, "error": str(e)}
+        last_err = None
+        for attempt in range(max(1, args.retries + 1)):
+            try:
+                rec = run_pi_case(args.model, args.mode, c, args.thinking, args.timeout)
+                if not (rec.get("prediction") or {}).get("parse_error"):
+                    return rec
+                last_err = "parse_error"
+            except Exception as e:
+                last_err = str(e)
+            if attempt < args.retries:
+                time.sleep(min(8, 2 ** attempt))
+        return {"case_id": c["case_id"], "mode": args.mode, "model": args.model, "error": str(last_err)}
 
-    done_n = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        futs = {ex.submit(worker, c): c for c in cases}
-        for fut in concurrent.futures.as_completed(futs):
-            rec = fut.result()
-            results_by_id[rec["case_id"]] = rec
-            done_n += 1
-            if "error" in rec:
-                print(f"[{done_n:02d}/{len(cases):02d}] {rec['case_id']:<10s} -> ERROR: {rec['error']}", flush=True)
-            else:
-                pred = rec["prediction"]
-                print(
-                    f"[{done_n:02d}/{len(cases):02d}] {rec['case_id']:<10s} -> "
-                    f"{str(pred.get('predicted_cell_type', 'PARSE_ERR')):<30s} "
-                    f"(abstain={pred.get('abstain')}, tools={rec['n_tool_calls']}, {rec['elapsed_sec']}s)",
-                    flush=True,
-                )
+    done_n = len(results_by_id)
+    if pending_cases:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+            futs = {ex.submit(worker, c): c for c in pending_cases}
+            for fut in concurrent.futures.as_completed(futs):
+                rec = fut.result()
+                results_by_id[rec["case_id"]] = rec
+                done_n += 1
+                flush_checkpoint()
+                if "error" in rec:
+                    print(f"[{done_n:02d}/{len(cases):02d}] {rec['case_id']:<10s} -> ERROR: {rec['error']}", flush=True)
+                else:
+                    pred = rec["prediction"]
+                    print(
+                        f"[{done_n:02d}/{len(cases):02d}] {rec['case_id']:<10s} -> "
+                        f"{str(pred.get('predicted_cell_type', 'PARSE_ERR')):<30s} "
+                        f"(abstain={pred.get('abstain')}, tools={rec['n_tool_calls']}, {rec['elapsed_sec']}s)",
+                        flush=True,
+                    )
+    else:
+        flush_checkpoint()
 
-    with open(out_path, "w", encoding="utf-8") as fout:
-        for c in cases:
-            fout.write(json.dumps(results_by_id[c["case_id"]], ensure_ascii=False) + "\n")
-
-    print("DONE. Score results with: Rscript D:\\探索\\scripts\\12_score_benchmark.R", flush=True)
+    score_hint = "17_score_multitissue_benchmark.R" if "benchmark_v2" in bench_dir else "12_score_benchmark.R"
+    print(f"DONE ({len(results_by_id)}/{len(cases)} cases saved). Score with: Rscript D:\\探索\\scripts\\{score_hint}", flush=True)
 
 
 if __name__ == "__main__":
