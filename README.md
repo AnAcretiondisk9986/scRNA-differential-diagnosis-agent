@@ -147,10 +147,10 @@ python scripts/27_build_submission_package.py
 
 ### Manuscript & Ready-to-Submit Packages
 * **Markdown Drafts**: `manuscript/manuscript_draft.md` & `manuscript/supplementary_materials.md`
-* **Elsevier LaTeX (`elsarticle`)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex`, `supplementary_elsarticle.tex`, `references.bib`, 300-DPI `figures/`)
+* **Official Elsevier LaTeX (`elsarticle`)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex` single-column review + `manuscript_elsarticle_twocol.tex` 5p two-column journal proof + `supplementary_elsarticle.tex` + `references.bib` + Tectonic-compiled PDFs)
+* **Official HenriquesLab `bioRxiv` Two-Column LaTeX**: `manuscript/submission/biorxiv_latex/` (`zHenriquesLab-StyleBioRxiv.cls`, `zHenriquesLab-StyleBib.bst`, `manuscript_biorxiv.tex`) -> compiled PDFs in `manuscript/submission/biorxiv_preprint/`
 * **Elsevier Word (`.docx`)**: `manuscript/submission/word_elsevier/` (`Title_Page.docx`, `Highlights.docx`, `Manuscript_Elsevier.docx`, `Supplementary_Materials_Elsevier.docx`, `Cover_Letter_CBM.docx`)
-* **bioRxiv Preprint PDFs**: `manuscript/submission/biorxiv_preprint/` (`bioRxiv_Preprint_Manuscript.pdf`, `bioRxiv_Supplementary_Materials.pdf`)
-* **Pre-Upload Checklist**: `manuscript/submission/SUBMISSION_CHECKLIST.md`
+* **Submission Guide**: `manuscript/submission/SUBMISSION_CHECKLIST.md`
 
 ---
 

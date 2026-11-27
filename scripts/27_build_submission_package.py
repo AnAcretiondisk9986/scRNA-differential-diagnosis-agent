@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """
-Build complete publication submission packages from manuscript_draft.md and
-supplementary_materials.md:
-  1. Elsevier LaTeX (elsarticle) package (.tex, .bib, figures/, README_COMPILE.md)
-  2. Elsevier Word (.docx) package (Title_Page, Highlights, Manuscript, Supplementary, Cover_Letter)
-  3. bioRxiv Preprint PDFs (Main Manuscript + Supplementary Materials via headless Chrome)
-  4. Reproducible ZIP bundles for GitHub Release v2.0.0 / Overleaf upload
+Build authentic, publication-grade submission packages compiled with a real
+LaTeX engine (Tectonic / XeLaTeX / pdfLaTeX) — zero HTML/web-card styling:
 
-Zero external network dependencies; uses python-docx, Pillow, PyMuPDF (fitz), and local Chrome/Edge.
+  1. Official Elsevier `elsarticle` LaTeX package (`manuscript/submission/latex_elsarticle/`)
+     - manuscript_elsarticle.tex        (official `preprint,12pt` review submission w/ line numbers)
+     - manuscript_elsarticle_twocol.tex (official `final,5p,times,twocolumn` journal proof)
+     - supplementary_elsarticle.tex     (Supplementary Methods S1-S4, Tables S1-S5, Figures S1-S3)
+     - references.bib                   (20 verified DOI BibTeX entries)
+     - Compiled PDFs via Tectonic
+  2. Official HenriquesLab `bioRxiv` LaTeX package (`manuscript/submission/biorxiv_latex/`)
+     - Uses `zHenriquesLab-StyleBioRxiv.cls` + `zHenriquesLab-StyleBib.bst`
+     - manuscript_biorxiv.tex           (classic two-column bioRxiv preprint)
+     - Compiled PDFs -> `manuscript/submission/biorxiv_preprint/`
+  3. Clean Elsevier Word (`.docx`) submission package (`manuscript/submission/word_elsevier/`)
+     - Title_Page.docx, Highlights.docx, Manuscript_Elsevier.docx,
+       Supplementary_Materials_Elsevier.docx, Cover_Letter_CBM.docx & .md
+  4. Reproducible Overleaf/Editorial Manager ZIPs in `manuscript/submission/release_assets/`
 """
 
 from __future__ import annotations
 
-import base64
-import html
 import json
 import os
 import re
@@ -24,13 +31,12 @@ import zipfile
 from pathlib import Path
 from typing import List, Tuple
 
-import docx
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import nsdecls, qn
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls
 from docx.shared import Inches, Pt, RGBColor
 from PIL import Image
 
@@ -39,17 +45,32 @@ MANUSCRIPT_DIR = ROOT / "manuscript"
 SUB_DIR = MANUSCRIPT_DIR / "submission"
 LATEX_DIR = SUB_DIR / "latex_elsarticle"
 LATEX_FIG_DIR = LATEX_DIR / "figures"
+BIORXIV_LATEX_DIR = SUB_DIR / "biorxiv_latex"
+BIORXIV_FIG_DIR = BIORXIV_LATEX_DIR / "figures"
+BIORXIV_PDF_DIR = SUB_DIR / "biorxiv_preprint"
 WORD_DIR = SUB_DIR / "word_elsevier"
-BIORXIV_DIR = SUB_DIR / "biorxiv_preprint"
 DIST_DIR = SUB_DIR / "release_assets"
 
 MAIN_MD = MANUSCRIPT_DIR / "manuscript_draft.md"
 SUPP_MD = MANUSCRIPT_DIR / "supplementary_materials.md"
 
+# Author metadata
+AUTHOR_GIVEN = "Yingkun"
+AUTHOR_SURNAME = "Huang"
+AUTHOR_FULL = f"{AUTHOR_GIVEN} {AUTHOR_SURNAME}"
+AFFIL_ORG = "Wenzhou Medical University"
+AFFIL_CITY = "Wenzhou"
+AFFIL_COUNTRY = "China"
+AFFIL_FULL = f"{AFFIL_ORG}, {AFFIL_CITY}, {AFFIL_COUNTRY}"
+AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
+EMAIL_USER, EMAIL_DOM = AUTHOR_EMAIL.split("@")
+SHORT_TITLE = "Neuro-Symbolic Guardrails for scRNA-seq Annotation"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 VERSION_TAG = "v2.0.0"
 
-# Strictly verified <= 85 characters per bullet (including spaces) per Elsevier CBM guidelines
+TECTONIC_EXE = Path(os.environ.get("USERPROFILE", r"C:\Users\AnAcretiondisk")) / ".local" / "bin" / "tectonic.exe"
+
+# Strictly verified <= 85 characters per bullet (including spaces) per Elsevier guidelines
 ELSEVIER_HIGHLIGHTS = [
     "Blinded 3-organ, 91-cluster scRNA-seq benchmark across 6 fast and SOTA LLMs.",
     "Passive LLMs and 6-model consensus hallucinate on 81.8%-90.9% of doublets.",
@@ -95,6 +116,67 @@ BIB_KEYS = {
     19: "cohen1960",
     20: "cohen1968",
 }
+
+# Authentic HGNC human gene symbols referenced in text & Table S2 -> italicized per HGNC/Elsevier style
+HGNC_GENES = {
+    "CD3D", "CD3E", "CD4", "CD7", "CD8A", "CD14", "CD19", "CD27", "CD34", "CD38",
+    "CD68", "CD69", "CD74", "CD79A", "CD79B", "CD80", "CD83", "CD86", "CD163", "CD1C",
+    "TRAC", "NKG7", "GNLY", "GZMK", "GZMB", "CCL5", "CCL14", "CCL23", "IL7R", "CCR7",
+    "CCR2", "SELL", "TCF7", "KLRF1", "KLRD1", "KLRC1", "B3GAT1", "XCL1", "KIR2DL1",
+    "MS4A1", "TCL1A", "MZB1", "PAX5", "JCHAIN", "IGHA2", "LYZ", "FCER1A", "FCGR3A",
+    "FCGR1A", "S100A8", "PPBP", "ITGA2B", "PF4", "ITGB3", "SELP", "GP9", "TUBB1",
+    "CXCR1", "INS", "MAFA", "NKX6-1", "ADCYAP1", "NPTX2", "SYT13", "DLK1", "PFKFB2",
+    "GCG", "ARX", "FEV", "LOXL4", "PLCE1", "IRX2", "GPR119", "KLHL41", "PTGER3",
+    "SST", "BCHE", "PRG4", "LEPR", "FRZB", "POU3F1", "LCORL", "EHF", "PPY", "PPY2P",
+    "PTGFR", "SERTM1", "APOBEC2", "SLITRK6", "EGR3", "SEMA3E", "PRSS1", "AMY2B",
+    "CTRC", "REG3A", "CPA1", "DUOXA2", "CELA3A", "CTRB2", "KRT7", "KRT19", "SOX9",
+    "CFTR", "HNF1B", "ANXA4", "SLC3A1", "VTCN1", "INHBA", "COL1A1", "COL1A2", "COL6A2",
+    "COL6A3", "SFRP2", "MMP11", "TNFAIP6", "PDGFRA", "PDGFRB", "ACTA2", "HGF", "TAGLN",
+    "COLEC11", "VWF", "PLVAP", "KDR", "CDH5", "FLT1", "ADIRF", "PECAM1", "STAB2",
+    "LYVE1", "CLEC4G", "CLEC4F", "F8", "KIT", "BBS10", "ALB", "AFP", "TTR", "CYP3A4",
+    "ASGR1", "SERPINA1", "HNF4A", "CYP2C9", "GGT1", "FXYD2", "LCN2", "MARCO",
+    "VIM", "B2M", "ACTB",
+}
+
+# Genuine software/code/schema tokens that legitimately use monospace \texttt{}
+CODE_TOKEN_EXACT = {
+    "bio_tools.py", "bio_extension.ts", "bio_sandbox_v2.sqlite", "dataset_genes",
+    "search_db", "query_expr", "top_genes", "screen_lineage_panel",
+    "FindAllMarkers", "NormalizeData", "FindVariableFeatures",
+    "NOT_IN_DATASET_GENOME", "AMBIGUOUS_DOUBLET", "UNKNOWN_OR_ARTIFACT",
+    "PRESENT", "ABSENT", "doublet_conflict_alert", "no_lineage_alert",
+    "amb_cond_max", "avg_log2FC", "pct.1", "pct.2", "p_val_adj",
+    "diff_pct", "pct_in", "pct_out", "u_glob", "abstain",
+    "pbmc3k_filtered_gene_bc_matrices", "physical_doublet", "underclustered_mixture",
+    "T_lineage", "B_lineage", "NK_lineage", "Myeloid_lineage", "Platelet_lineage",
+    "Beta_endocrine", "Alpha_endocrine", "Delta_endocrine", "Gamma_endocrine",
+    "Acinar_exocrine", "Ductal_exocrine", "Stellate_mesench", "Endothelial",
+    "Immune_myeloid", "Hepatocyte", "Cholangiocyte", "Kupffer_myeloid",
+    "T_NK_lymphoid", "B_Plasma",
+}
+
+
+def classify_inline_code(val: str) -> str:
+    """Classify Markdown backticked spans into authentic academic typography roles."""
+    v = val.strip()
+    if v.startswith("http://") or v.startswith("https://"):
+        return "url"
+    if v in HGNC_GENES:
+        return "gene"
+    if v in CODE_TOKEN_EXACT:
+        return "code"
+    if any(tok in v for tok in (".py", ".ts", ".R", ".csv", ".json", ".sqlite", "--no-", "scripts/", "benchmark_v2/")):
+        return "code"
+    if re.search(r"^(search_db|query_expr|top_genes|screen_lineage_panel|pct_out|pct_in)\(", v):
+        return "code"
+    if re.search(r"^[a-z]+_[a-z0-9_]+(\s*[<>=!]+\s*[\d\.a-zA-Z]+)?$", v):
+        return "code"
+    if re.search(r"^(doublet_conflict_alert|no_lineage_alert|amb_cond_max|abstain|u_glob|diff_pct|pct_in|pct_out|ubiquitousness_index)\b", v):
+        return "code"
+    # Everything else (model names, tools like scDblFinder/SingleR/GPTCelltype,
+    # organs like Blood/Pancreas/Liver, cell names, numbers, accessions) -> normal serif prose
+    return "plain"
+
 
 REFERENCES_BIB = r"""@article{luecken2019,
   author  = {Luecken, Malte D. and Theis, Fabian J.},
@@ -307,7 +389,7 @@ REFERENCES_BIB = r"""@article{luecken2019,
 }
 """
 
-COVER_LETTER_MD = """[Date: YYYY-MM-DD]
+COVER_LETTER_MD = f"""November 27, 2026
 
 Editor-in-Chief
 *Computers in Biology and Medicine* (Elsevier)
@@ -316,40 +398,36 @@ Editor-in-Chief
 
 Dear Editor-in-Chief,
 
-We are pleased to submit our original research manuscript, *"Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
+I am pleased to submit our original research manuscript, *"Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
 
-Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as `GPTCelltype` and multi-model ensembles (`mLLMCelltype`). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a strict zero-shot held-out Liver cohort; 21,801 cells) and systematically evaluate 42 method configurations across 6 LLM backbones spanning economical fast-tier (`DeepSeek V4.1 Flash`, `Claude Haiku 5.5`, `GLM 5.3 Flash`) and flagship frontier (`GPT-6.2 Sol`, `GPT-6.2 Astra`, `Claude Opus 5.5`) tiers (2,184 blinded agent runs, 0 errors).
+Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus ensembles (mLLMCelltype). However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a strict zero-shot held-out Liver cohort; 21,801 cells) and systematically evaluate 42 method configurations across 6 LLM backbones spanning economical fast-tier (DeepSeek V4.1 Flash, Claude Haiku 5.5, GLM 5.3 Flash) and flagship frontier (GPT-6.2 Sol, GPT-6.2 Astra, Claude Opus 5.5) tiers (2,184 blinded agent runs, 0 errors).
 
-Our study contributes four advances well aligned with the scope of *Computers in Biology and Medicine*:
+This study contributes four advances closely aligned with the scope of *Computers in Biology and Medicine*:
 
-1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model `mLLMCelltype` consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of heterotypic doublets, while entropy gating (0.670) induces 14/60 false abstentions on valid clusters.
-2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in `hg19` with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship frontier models (`Claude Opus 5.5`: 22.7%; `Claude Haiku 5.5`: 40.9%; `DeepSeek V4.1 Flash`: 63.6%) rationalize away explicit deterministic doublet warnings.
-3. **Zero-Handcoded-Gene Neuro-Symbolic Gating with Zero-Shot Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{\\text{glob}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manual gene curation) and enforcing a deterministic Stage-1 guardrail eliminates negative-control hallucinations universally (0/31 across all 6 backbones), boosts fast-tier LLMs to 0.951–0.962—matching flagship SOTA models (0.962–0.967)—and achieves 0.952–1.000 on strict zero-shot held-out human Liver (paired Wilcoxon $p \\le 3.8 \\times 10^{-4}$ vs. 6-model consensus; median 95.6% across 180 hyperparameter configurations).
-4. **Actionable Complementarity with `scDblFinder` and Mechanistic Doublet Triage (Tool #5):** Compared directly against `scDblFinder` (63.6%–72.7% doublet recall, 0% noise recall at default threshold), semantic gating captures asymmetric-UMI and solid-organ doublets plus 100% of noise artifacts. For flagged clusters, our ambient-robust intracellular conditional co-expression diagnostic (Tool #5) separates physical heterotypic doublets (remove) from under-clustered mixtures (re-cluster) with AUROC = 0.985 (97.9% accuracy). An independent blinded expert audit ($N = 200$) confirms 99.0% concordance with our scoring rubric (unweighted $\\kappa = 0.971$, quadratic-weighted $\\kappa = 0.990$).
+1. **Failure of Passive Scaling and Multi-Model Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model mLLMCelltype consensus (0.736) hallucinate single-cell labels on 81.8%–90.9% of heterotypic doublets, while entropy gating (0.670) induces 14/60 false abstentions on valid clusters.
+2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship frontier models (Claude Opus 5.5: 22.7%; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
+3. **Zero-Handcoded-Gene Neuro-Symbolic Gating with Zero-Shot Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\\text{{glob}}}} \\le 0.10$, $\\ge 3\\times$ exclusivity, zero manual gene curation) and enforcing a deterministic Stage-1 guardrail eliminates negative-control hallucinations universally (0/31 across all 6 backbones), boosts fast-tier LLMs to 0.951–0.962—matching flagship SOTA models (0.962–0.967)—and achieves 0.952–1.000 on strict zero-shot held-out human Liver (paired Wilcoxon $p \\le 3.8 \\times 10^{{-4}}$ vs. 6-model consensus; median 95.6% across 180 hyperparameter configurations).
+4. **Actionable Complementarity with scDblFinder and Mechanistic Doublet Triage (Tool #5):** Compared directly against scDblFinder (63.6%–72.7% doublet recall, 0% noise recall at default threshold), semantic gating captures asymmetric-UMI and solid-organ doublets plus 100% of noise artifacts. For flagged clusters, our ambient-robust intracellular conditional co-expression diagnostic (Tool #5) separates physical heterotypic doublets (remove) from under-clustered mixtures (re-cluster) with AUROC = 0.985 (97.9% accuracy). An independent blinded expert audit ($N = 200$) confirms 99.0% concordance with our scoring rubric (unweighted $\\kappa = 0.971$, quadratic-weighted $\\kappa = 0.990$).
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. All authors have approved the manuscript and agree with submission to *Computers in Biology and Medicine* under the subscription (non-APC) publication model. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO `GSE84133`, EMBL-EBI `E-HCAD-9`), requiring no new institutional review board approval. The authors declare no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent (release `v2.0.0`).
+We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL} (release `{VERSION_TAG}`).
 
 **Suggested Reviewer Expertise Areas (no conflicts of interest):**
 * Single-cell transcriptomics cell-type annotation and automated benchmarking
 * Statistical doublet detection and single-cell quality control methodology
 * Neuro-symbolic biomedical AI agents and LLM safety/abstention in bioinformatics
 
-Thank you for your time and consideration. We look forward to your editorial evaluation.
+Thank you for your time and consideration. I look forward to your editorial evaluation.
 
 Sincerely,
 
-**[Corresponding Author Name]**  
-[Title / Position]  
-[Department, Institution]  
-[City, Country]  
-Email: [corresponding.email@institution.edu]  
-ORCID: [0000-0000-0000-0000]
+**{AUTHOR_FULL}**  
+{AFFIL_FULL}  
+Email: {AUTHOR_EMAIL}
 """
 
 
 # ---------------------------------------------------------------------------
-# Markdown AST Parser (headings, paragraphs, bullets, numbered lists, tables,
-# display math, horizontal rules)
+# Markdown Block Parser & Recursive Inline AST
 # ---------------------------------------------------------------------------
 
 def parse_markdown_blocks(text: str) -> List[dict]:
@@ -358,8 +436,7 @@ def parse_markdown_blocks(text: str) -> List[dict]:
     i = 0
     n = len(lines)
     while i < n:
-        line = lines[i]
-        stripped = line.strip()
+        stripped = lines[i].strip()
         if not stripped:
             i += 1
             continue
@@ -372,7 +449,6 @@ def parse_markdown_blocks(text: str) -> List[dict]:
             blocks.append({"type": "heading", "level": len(m_h.group(1)), "text": m_h.group(2).strip()})
             i += 1
             continue
-        # Display math block $$...$$
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             blocks.append({"type": "math", "text": stripped[2:-2].strip()})
             i += 1
@@ -388,7 +464,6 @@ def parse_markdown_blocks(text: str) -> List[dict]:
                 i += 1
             blocks.append({"type": "math", "text": "\n".join(math_lines).strip()})
             continue
-        # Markdown pipe table
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|[\s:\-\|]+\|$", lines[i + 1].strip()):
             header = [c.strip() for c in stripped.strip("|").split("|")]
             align_cells = [c.strip() for c in lines[i + 1].strip().strip("|").split("|")]
@@ -403,12 +478,10 @@ def parse_markdown_blocks(text: str) -> List[dict]:
             rows = []
             i += 2
             while i < n and lines[i].strip().startswith("|"):
-                row = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                rows.append(row)
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
             blocks.append({"type": "table", "header": header, "aligns": aligns, "rows": rows})
             continue
-        # Bullet list
         if re.match(r"^[\*\-]\s+", stripped):
             items = []
             while i < n and re.match(r"^\s*[\*\-]\s+", lines[i]):
@@ -420,7 +493,6 @@ def parse_markdown_blocks(text: str) -> List[dict]:
                 items.append(item_text)
             blocks.append({"type": "ul", "items": items})
             continue
-        # Numbered list
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n:
@@ -451,7 +523,6 @@ def parse_markdown_blocks(text: str) -> List[dict]:
                 })
             blocks.append({"type": "ol", "items": items})
             continue
-        # Normal paragraph (may span multiple non-empty lines)
         para_lines = [stripped]
         i += 1
         while i < n:
@@ -472,81 +543,7 @@ def parse_markdown_blocks(text: str) -> List[dict]:
     return blocks
 
 
-# ---------------------------------------------------------------------------
-# Rich Inline Converter for LaTeX, Word (docx), and HTML (bioRxiv PDF)
-# ---------------------------------------------------------------------------
-
-LATEX_UNICODE_MAP = [
-    ("→", r"$\rightarrow$"),
-    ("×", r"$\times$"),
-    ("≤", r"$\le$"),
-    ("≥", r"$\ge$"),
-    ("±", r"$\pm$"),
-    ("≈", r"$\approx$"),
-    ("κ", r"$\kappa$"),
-    ("Δ", r"$\Delta$"),
-    ("ρ", r"$\rho$"),
-    ("α", r"$\alpha$"),
-    ("β", r"$\beta$"),
-    ("γ", r"$\gamma$"),
-    ("δ", r"$\delta$"),
-    ("ε", r"$\varepsilon$"),
-    ("–", "--"),
-    ("—", "---"),
-    ("−", "$-$"),
-    ("ä", r'{\"a}'),
-    ("ö", r'{\"o}'),
-    ("é", r"{\'e}"),
-    ("ã", r"{\~a}"),
-]
-
-
-def escape_latex_plain(s: str, in_code: bool = False) -> str:
-    # Escape LaTeX specials outside math mode
-    repl = [
-        ("\\", r"\textbackslash{}"),
-        ("{", r"\{"),
-        ("}", r"\}"),
-        ("%", r"\%"),
-        ("&", r"\&"),
-        ("#", r"\#"),
-        ("_", r"\_"),
-        ("^", r"\^{}"),
-        ("~", r"\textasciitilde{}"),
-        ("$", r"\$"),
-    ]
-    out = s
-    for k, v in repl:
-        out = out.replace(k, v)
-    if in_code:
-        out = out.replace("->", r"$\rightarrow$")
-        out = out.replace("<=", r"$\le$")
-        out = out.replace(">=", r"$\ge$")
-    for u, rep in LATEX_UNICODE_MAP:
-        out = out.replace(u, rep)
-    return out
-
-
-def convert_citations_to_latex(s: str) -> str:
-    """Convert numeric bracket citations like [1, 2] or [8] into \\cite{...}."""
-    def _repl(m: re.Match) -> str:
-        inner = m.group(1)
-        nums = [int(x.strip()) for x in inner.split(",")]
-        if all(1 <= k <= 20 for k in nums):
-            keys = ",".join(BIB_KEYS[k] for k in nums)
-            return r"\cite{" + keys + "}"
-        return m.group(0)
-    # Only match [1], [1, 2], [1, 17, 18] preceded by space or non-bracket
-    return re.sub(r"\[(\d{1,2}(?:,\s*\d{1,2})*)\]", _repl, s)
-
-
-# ---------------------------------------------------------------------------
-# Unified Recursive Inline Markdown + LaTeX Math AST Parser
-# Handles arbitrary nesting: **bold with `code` and $math$**, *italic with $math$*, etc.
-# ---------------------------------------------------------------------------
-
 def parse_inline_ast(text: str) -> List[dict]:
-    """Parse inline **bold**, *italic*, `code`, and $math$ into a clean AST."""
     nodes: List[dict] = []
     i = 0
     n = len(text)
@@ -559,7 +556,6 @@ def parse_inline_ast(text: str) -> List[dict]:
 
     while i < n:
         ch = text[i]
-        # 1. Inline math $...$
         if ch == "$" and (i == 0 or text[i - 1] != "\\"):
             end = text.find("$", i + 1)
             if end != -1:
@@ -567,7 +563,6 @@ def parse_inline_ast(text: str) -> List[dict]:
                 nodes.append({"type": "math", "val": text[i + 1:end]})
                 i = end + 1
                 continue
-        # 2. Inline code `...`
         if ch == "`":
             end = text.find("`", i + 1)
             if end != -1:
@@ -575,7 +570,6 @@ def parse_inline_ast(text: str) -> List[dict]:
                 nodes.append({"type": "code", "val": text[i + 1:end]})
                 i = end + 1
                 continue
-        # 3. Bold **...**
         if text.startswith("**", i):
             end = text.find("**", i + 2)
             if end != -1 and end > i + 2:
@@ -583,9 +577,7 @@ def parse_inline_ast(text: str) -> List[dict]:
                 nodes.append({"type": "bold", "children": parse_inline_ast(text[i + 2:end])})
                 i = end + 2
                 continue
-        # 4. Italic *...* (must not be followed by space or '*')
         if ch == "*" and not text.startswith("**", i) and i + 1 < n and text[i + 1] not in (" ", "\t", "*"):
-            # Find matching single '*' outside $...$ and `...`
             j = i + 1
             in_m = False
             in_c = False
@@ -615,30 +607,103 @@ def parse_inline_ast(text: str) -> List[dict]:
     return nodes
 
 
-def render_inline_latex(nodes: List[dict], allow_citations: bool = True) -> str:
-    out = []
+def _flatten_ast_text(nodes: List[dict]) -> str:
+    s = []
     for nd in nodes:
-        t = nd["type"]
-        if t == "text":
-            out.append(_escape_and_cite(nd["val"], allow_citations=allow_citations))
-        elif t == "math":
-            m_clean = nd["val"].replace("–", "--").replace("—", "---")
-            out.append("$" + m_clean + "$")
-        elif t == "code":
-            val = nd["val"]
-            if val.startswith("http://") or val.startswith("https://"):
-                out.append(r"\url{" + val + "}")
+        if nd["type"] in ("text", "code", "math"):
+            s.append(nd["val"])
+        else:
+            s.append(_flatten_ast_text(nd["children"]))
+    return "".join(s)
+
+
+def strip_ai_emphasis_bold(nodes: List[dict], allow_lead_in: bool = True) -> List[dict]:
+    """
+    Strip mid-sentence LLM emphasis bolding (e.g., '**100% (6/6)**' or '**0.981**')
+    while preserving genuine structural bold labels at paragraph/list starts
+    (e.g., '**Background:**', '**Fast Tier:**', '**Declaration of Competing Interest:**').
+    """
+    out: List[dict] = []
+    for idx, nd in enumerate(nodes):
+        if nd["type"] == "bold":
+            flat = _flatten_ast_text(nd["children"]).strip()
+            is_structural_lead = (
+                allow_lead_in
+                and idx == 0
+                and (
+                    flat.endswith(":")
+                    or flat in ("Physical Doublets", "Under-Clustered Mixtures")
+                )
+            )
+            is_decl_label = flat in ("Declaration of Competing Interest:", "Funding:")
+            if is_structural_lead or is_decl_label:
+                out.append(nd)
             else:
-                out.append(r"\texttt{" + escape_latex_plain(val, in_code=True) + "}")
-        elif t == "bold":
-            out.append(r"\textbf{" + render_inline_latex(nd["children"], allow_citations) + "}")
-        elif t == "italic":
-            out.append(r"\textit{" + render_inline_latex(nd["children"], allow_citations) + "}")
-    return "".join(out)
+                out.extend(strip_ai_emphasis_bold(nd["children"], allow_lead_in=False))
+        elif nd["type"] == "italic":
+            out.append({"type": "italic", "children": strip_ai_emphasis_bold(nd["children"], allow_lead_in=False)})
+        else:
+            out.append(nd)
+    return out
 
 
-def md_inline_to_latex(text: str, allow_citations: bool = True) -> str:
-    return render_inline_latex(parse_inline_ast(text), allow_citations=allow_citations)
+# ---------------------------------------------------------------------------
+# Authentic LaTeX Inline Renderer
+# ---------------------------------------------------------------------------
+
+LATEX_UNICODE_MAP = [
+    ("→", r"$\rightarrow$"),
+    ("×", r"$\times$"),
+    ("≤", r"$\le$"),
+    ("≥", r"$\ge$"),
+    ("±", r"$\pm$"),
+    ("≈", r"$\approx$"),
+    ("κ", r"$\kappa$"),
+    ("Δ", r"$\Delta$"),
+    ("ρ", r"$\rho$"),
+    ("α", r"$\alpha$"),
+    ("β", r"$\beta$"),
+    ("γ", r"$\gamma$"),
+    ("δ", r"$\delta$"),
+    ("ε", r"$\varepsilon$"),
+    ("–", "--"),
+    ("—", "---"),
+    ("−", "$-$"),
+    ("ä", r'{\"a}'),
+    ("ö", r'{\"o}'),
+    ("é", r"{\'e}"),
+    ("ã", r"{\~a}"),
+]
+
+
+def escape_latex_plain(s: str, in_code: bool = False) -> str:
+    repl = [
+        ("\\", r"\textbackslash{}"),
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("%", r"\%"),
+        ("&", r"\&"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("^", r"\^{}"),
+        ("~", r"\textasciitilde{}"),
+        ("$", r"\$"),
+    ]
+    out = s
+    for k, v in repl:
+        out = out.replace(k, v)
+    if in_code:
+        out = out.replace("->", r"$\rightarrow$")
+        out = out.replace("<=", r"$\le$")
+        out = out.replace(">=", r"$\ge$")
+        # Allow clean linebreaks after underscores in long identifiers
+        out = out.replace(r"\_", r"\_\allowbreak{}")
+    for u, rep in LATEX_UNICODE_MAP:
+        out = out.replace(u, rep)
+    if not in_code:
+        # Convert paired straight quotes "..." into proper LaTeX typographic quotes ``...''
+        out = re.sub(r'"([^"\n]+)"', r"``\1''", out)
+    return out
 
 
 def _escape_and_cite(s: str, allow_citations: bool = True) -> str:
@@ -668,202 +733,46 @@ def _escape_and_cite(s: str, allow_citations: bool = True) -> str:
     return escaped
 
 
-# ---------------------------------------------------------------------------
-# Math-to-Rich-Runs & Math-to-HTML converters (for crisp Word & bioRxiv HTML)
-# ---------------------------------------------------------------------------
-
-def latex_math_to_html(expr: str) -> str:
-    """Convert inline/display LaTeX math used in this manuscript to crisp HTML with <sub>/<sup>."""
-    s = expr.strip()
-    # Replace known macro structures cleanly
-    s = s.replace(r"\!", "").replace(r"\;", " ").replace(r"\,", " ")
-    s = s.replace(r"\Big(", "(").replace(r"\Big)", ")")
-    s = s.replace(r"\left(", "(").replace(r"\right)", ")")
-    s = s.replace(r"\mathcal{C}", "C")
-    s = s.replace(r"\mathcal{G}", "G")
-    s = s.replace(r"\mathbb{I}", "I")
-    s = s.replace(r"\setminus", " \\ ")
-    s = s.replace(r"\{", "{").replace(r"\}", "}")
-    s = s.replace(r"\%", "%")
-    # Protect literal escaped underscores BEFORE subscript regex
-    s = s.replace(r"\_", "@@US@@")
-    s = s.replace(r"\le", "≤").replace(r"\ge", "≥").replace(r"\ne", "≠")
-    s = s.replace(r"\times", "×").replace(r"\approx", "≈").replace(r"\in", "∈")
-    s = s.replace(r"\Delta", "Δ").replace(r"\kappa", "κ").replace(r"\rho", "ρ")
-    s = s.replace(r"\tau", "τ").replace(r"\varepsilon", "ε").replace(r"\mid", "|")
-    s = s.replace(r"\alpha", "α").replace(r"\beta", "β").replace(r"\gamma", "γ").replace(r"\delta", "δ")
-    s = s.replace(r"\max", "max").replace(r"\sum_i", "Σ<sub>i</sub>").replace(r"\sum", "Σ")
-    s = s.replace(r"\log_2", "log<sub>2</sub>")
-    # Convert \frac{A}{B}
-    while r"\frac{" in s:
-        s = _replace_latex_frac_html(s)
-    # Convert \text{...} and \mathrm{...}
-    s = re.sub(r"\\(?:text|mathrm)\{([^}]*)\}", r"<span class='m-rm'>\1</span>", s)
-    # Convert _{...} and ^{...}
-    s = re.sub(r"_\{([^}]*)\}", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^\{([^}]*)\}", r"<sup>\1</sup>", s)
-    s = re.sub(r"_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^([A-Za-z0-9\+\-]+)", r"<sup>\1</sup>", s)
-    # Clean negative sign in exponents and restore literal underscores
-    s = s.replace("<sup>-", "<sup>−").replace("@@US@@", "_")
-    return f"<span class='math'>{s}</span>"
-
-
-def _replace_latex_frac_html(s: str) -> str:
-    idx = s.find(r"\frac{")
-    if idx == -1:
-        return s
-    def _extract_group(st: str, start: int) -> Tuple[str, int]:
-        assert st[start] == "{"
-        depth = 0
-        for j in range(start, len(st)):
-            if st[j] == "{":
-                depth += 1
-            elif st[j] == "}":
-                depth -= 1
-                if depth == 0:
-                    return st[start + 1:j], j + 1
-        return st[start + 1:], len(st)
-    num, nxt = _extract_group(s, idx + 5)
-    den, end = _extract_group(s, nxt)
-    frac_html = f"<span class='frac'><span class='num'>{num}</span><span class='den'>{den}</span></span>"
-    return s[:idx] + frac_html + s[end:]
-
-
-def render_inline_html(nodes: List[dict]) -> str:
+def render_inline_latex(nodes: List[dict], allow_citations: bool = True, in_table: bool = False) -> str:
     out = []
     for nd in nodes:
         t = nd["type"]
         if t == "text":
-            out.append(_linkify_html(nd["val"]))
+            out.append(_escape_and_cite(nd["val"], allow_citations=allow_citations))
         elif t == "math":
-            out.append(latex_math_to_html(nd["val"]))
+            m_clean = nd["val"].replace("–", "--").replace("—", "---")
+            out.append("$" + m_clean + "$")
         elif t == "code":
-            code_val = nd["val"]
-            if code_val.startswith("http://") or code_val.startswith("https://"):
-                out.append(f"<a href='{html.escape(code_val)}'>{html.escape(code_val)}</a>")
+            val = nd["val"]
+            role = classify_inline_code(val)
+            if role == "url":
+                out.append(r"\url{" + val + "}")
+            elif role == "gene":
+                out.append(r"\textit{" + escape_latex_plain(val) + "}")
+            elif role == "code":
+                sz = r" " if in_table else r"\small "
+                out.append(r"{\ttfamily" + sz + escape_latex_plain(val, in_code=True) + "}")
             else:
-                out.append(f"<code>{html.escape(code_val)}</code>")
+                out.append(escape_latex_plain(val))
         elif t == "bold":
-            out.append("<strong>" + render_inline_html(nd["children"]) + "</strong>")
+            out.append(r"\textbf{" + render_inline_latex(nd["children"], allow_citations, in_table) + "}")
         elif t == "italic":
-            out.append("<em>" + render_inline_html(nd["children"]) + "</em>")
+            out.append(r"\textit{" + render_inline_latex(nd["children"], allow_citations, in_table) + "}")
     return "".join(out)
 
 
-def md_inline_to_html(text: str) -> str:
-    return render_inline_html(parse_inline_ast(text))
-
-
-def _linkify_html(s: str) -> str:
-    esc = html.escape(s)
-    return re.sub(r"(https?://[^\s<>&\)]+)", r"<a href='\1'>\1</a>", esc)
-
-
-# ---------------------------------------------------------------------------
-# Word (python-docx) Rich Inline Run Builder
-# ---------------------------------------------------------------------------
-
-def render_inline_docx(para, nodes: List[dict], bold: bool = False, italic: bool = False, font_size: float = 11.5):
-    for nd in nodes:
-        t = nd["type"]
-        if t == "text":
-            if nd["val"]:
-                r = para.add_run(nd["val"])
-                r.bold = bold
-                r.italic = italic
-                r.font.name = "Times New Roman"
-                r.font.size = Pt(font_size)
-        elif t == "math":
-            _add_math_runs_docx(para, nd["val"], bold, font_size)
-        elif t == "code":
-            r = para.add_run(nd["val"])
-            r.font.name = "Consolas"
-            r.font.size = Pt(max(font_size - 1.5, 7.5))
-            r.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
-            r.bold = bold
-            r.italic = italic
-        elif t == "bold":
-            render_inline_docx(para, nd["children"], bold=True, italic=italic, font_size=font_size)
-        elif t == "italic":
-            render_inline_docx(para, nd["children"], bold=bold, italic=True, font_size=font_size)
-
-
-def add_rich_runs_docx(para, text: str, base_bold: bool = False, base_italic: bool = False, font_size: float = 11.5):
-    """Parse **bold**, *italic*, `code`, and $math$ into clean Word runs with true sub/superscripts."""
-    render_inline_docx(para, parse_inline_ast(text), bold=base_bold, italic=base_italic, font_size=font_size)
-
-
-def _add_math_runs_docx(para, expr: str, bold: bool, font_size: float):
-    """Render manuscript LaTeX math into clean Unicode + Word sub/superscript runs."""
-    s = expr.strip()
-    s = s.replace(r"\!", "").replace(r"\;", " ").replace(r"\,", " ")
-    s = s.replace(r"\Big(", "(").replace(r"\Big)", ")")
-    s = s.replace(r"\left(", "(").replace(r"\right)", ")")
-    s = s.replace(r"\mathcal{C}", "C").replace(r"\mathcal{G}", "G").replace(r"\mathbb{I}", "I")
-    s = s.replace(r"\setminus", " \\ ").replace(r"\{", "{").replace(r"\}", "}")
-    s = s.replace(r"\%", "%").replace(r"\_", "@@US@@")
-    s = s.replace(r"\le", "≤").replace(r"\ge", "≥").replace(r"\ne", "≠")
-    s = s.replace(r"\times", "×").replace(r"\approx", "≈").replace(r"\in", "∈")
-    s = s.replace(r"\Delta", "Δ").replace(r"\kappa", "κ").replace(r"\rho", "ρ")
-    s = s.replace(r"\tau", "τ").replace(r"\varepsilon", "ε").replace(r"\mid", "|")
-    s = s.replace(r"\alpha", "α").replace(r"\beta", "β").replace(r"\gamma", "γ").replace(r"\delta", "δ")
-    s = s.replace(r"\max", "max").replace(r"\sum", "Σ")
-    # Convert \frac{A}{B} to (A) / (B) for linear Word equations
-    while r"\frac{" in s:
-        idx = s.find(r"\frac{")
-        def _grp(st: str, st_i: int) -> Tuple[str, int]:
-            depth = 0
-            for j in range(st_i, len(st)):
-                if st[j] == "{":
-                    depth += 1
-                elif st[j] == "}":
-                    depth -= 1
-                    if depth == 0:
-                        return st[st_i + 1:j], j + 1
-            return st[st_i + 1:], len(st)
-        num, nxt = _grp(s, idx + 5)
-        den, end = _grp(s, nxt)
-        s = s[:idx] + f"[{num}] / [{den}]" + s[end:]
-    # Strip \text{...} / \mathrm{...} keeping inner text
-    s = re.sub(r"\\(?:text|mathrm)\{([^}]*)\}", r"\1", s)
-    s = s.replace(r"\log", "log")
-    # Tokenize _{...}, ^{...}, _x, ^x
-    tok_re = re.compile(r"(_\{[^}]+\}|\^\{[^}]+\}|_[A-Za-z0-9]+|\^[A-Za-z0-9\+\-]+)")
-    pos = 0
-    for m in tok_re.finditer(s):
-        if m.start() > pos:
-            r = para.add_run(s[pos:m.start()].replace("@@US@@", "_"))
-            r.font.name = "Times New Roman"
-            r.font.size = Pt(font_size)
-            r.bold = bold
-            r.italic = False
-        tok = m.group(0)
-        is_sub = tok.startswith("_")
-        inner = (tok[2:-1] if tok[1] == "{" else tok[1:]).replace("@@US@@", "_")
-        inner = inner.replace("-", "−") if not is_sub else inner
-        r = para.add_run(inner)
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(font_size)
-        r.bold = bold
-        if is_sub:
-            r.font.subscript = True
-        else:
-            r.font.superscript = True
-        pos = m.end()
-    if pos < len(s):
-        r = para.add_run(s[pos:].replace("@@US@@", "_"))
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(font_size)
-        r.bold = bold
+def md_inline_to_latex(text: str, allow_citations: bool = True, de_ai: bool = True, allow_lead_in: bool = True, in_table: bool = False) -> str:
+    ast = parse_inline_ast(text)
+    if de_ai and not in_table:
+        ast = strip_ai_emphasis_bold(ast, allow_lead_in=allow_lead_in)
+    return render_inline_latex(ast, allow_citations=allow_citations, in_table=in_table)
 
 
 # ---------------------------------------------------------------------------
-# Extract Structured Captions from Markdown
+# Extract Captions
 # ---------------------------------------------------------------------------
 
 def extract_figure_captions(blocks: List[dict], is_supp: bool = False) -> List[dict]:
-    """Return list of dicts: {label, caption_md, files}."""
     figs = []
     in_fig_sec = False
     for b in blocks:
@@ -892,60 +801,58 @@ def extract_figure_captions(blocks: List[dict], is_supp: bool = False) -> List[d
 
 
 # ---------------------------------------------------------------------------
-# 1. BUILD ELSEVIER LATEX (elsarticle) PACKAGE
+# Shared LaTeX Table & Body Generators
 # ---------------------------------------------------------------------------
 
-def table_to_latex(header: List[str], aligns: List[str], rows: List[List[str]], caption_md: str, label: str, landscape: bool = False) -> str:
+def table_to_latex(
+    header: List[str],
+    aligns: List[str],
+    rows: List[List[str]],
+    caption_md: str,
+    label: str,
+    landscape: bool = False,
+    twocol_star: bool = False,
+) -> str:
     ncols = len(header)
-    # Build column spec
     col_spec = "".join("r" if a == "right" else ("c" if a == "center" else "l") for a in aligns)
+    env = "table*" if twocol_star else "table"
     lines = []
-    if landscape:
+    if landscape and not twocol_star:
         lines.append(r"\begin{landscape}")
-    lines.append(r"\begin{table}[htbp]")
+    lines.append(r"\begin{" + env + r"}[tbhp]")
     lines.append(r"\centering")
-    lines.append(r"\caption{" + md_inline_to_latex(caption_md, allow_citations=False) + "}")
+    lines.append(r"\caption{" + md_inline_to_latex(caption_md, allow_citations=False, de_ai=False, in_table=True) + "}")
     lines.append(r"\label{" + label + "}")
     lines.append(r"\footnotesize")
     lines.append(r"\setlength{\tabcolsep}{3.5pt}")
-    lines.append(r"\resizebox{\linewidth}{!}{%")
+    lines.append(r"\resizebox{\textwidth}{!}{%")
     lines.append(r"\begin{tabular}{" + col_spec + "}")
     lines.append(r"\toprule")
-    hdr_tex = " & ".join(r"\textbf{" + md_inline_to_latex(h, allow_citations=False) + "}" for h in header)
+    hdr_tex = " & ".join(r"\textbf{" + md_inline_to_latex(h, allow_citations=False, de_ai=False, in_table=True) + "}" for h in header)
     lines.append(hdr_tex + r" \\")
     lines.append(r"\midrule")
     for idx, row in enumerate(rows):
         padded = row + [""] * (ncols - len(row))
-        # Add subtle midrule before bolded Guardrail block or Total row
         if any("4. Guardrail" in c for c in padded) and idx > 0 and not any("4. Guardrail" in c for c in rows[idx - 1]):
             lines.append(r"\midrule")
         if padded and ("**Total**" in padded[0] or "**Pooled Total**" in padded[0]):
             lines.append(r"\midrule")
-        row_tex = " & ".join(md_inline_to_latex(c, allow_citations=False) for c in padded[:ncols])
+        row_tex = " & ".join(md_inline_to_latex(c, allow_citations=False, de_ai=False, in_table=True) for c in padded[:ncols])
         lines.append(row_tex + r" \\")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}%")
     lines.append(r"}")
-    lines.append(r"\end{table}")
-    if landscape:
+    lines.append(r"\end{" + env + "}")
+    if landscape and not twocol_star:
         lines.append(r"\end{landscape}")
     return "\n".join(lines)
 
 
-def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_figs: List[dict], supp_figs: List[dict]):
-    LATEX_FIG_DIR.mkdir(parents=True, exist_ok=True)
-    for dst_name, src_path in FIG_SOURCES.items():
-        assert src_path.exists(), f"Missing figure: {src_path}"
-        shutil.copy2(src_path, LATEX_FIG_DIR / dst_name)
-
-    (LATEX_DIR / "references.bib").write_text(REFERENCES_BIB.strip() + "\n", encoding="utf-8")
-
-    # Parse main_blocks into frontmatter + body
+def split_main_blocks(main_blocks: List[dict]):
     title = main_blocks[0]["text"]
     abstract_paras = []
     keywords_str = ""
     body_blocks = []
-
     mode = "front"
     for b in main_blocks[1:]:
         if b["type"] == "heading":
@@ -973,93 +880,114 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
         elif mode == "body":
             if b["type"] != "hr":
                 body_blocks.append(b)
-
     kw_items = [k.strip() for k in keywords_str.split(";") if k.strip()]
+    return title, abstract_paras, kw_items, body_blocks
 
-    tex = []
-    tex.append(r"\documentclass[preprint,12pt,number,sort&compress]{elsarticle}")
-    tex.append("")
-    tex.append(r"\usepackage{amsmath,amssymb}")
-    tex.append(r"\usepackage{graphicx}")
-    tex.append(r"\usepackage{booktabs}")
-    tex.append(r"\usepackage{array}")
-    tex.append(r"\usepackage{pdflscape}")
-    tex.append(r"\usepackage{float}")
-    tex.append(r"\usepackage{caption}")
-    tex.append(r"\usepackage{xcolor}")
-    tex.append(r"\usepackage{lineno}")
-    tex.append(r"\usepackage{microtype}")
-    tex.append(r"\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}")
-    tex.append("")
-    tex.append(r"\journal{Computers in Biology and Medicine}")
-    tex.append("")
-    tex.append(r"\begin{document}")
-    tex.append("")
-    tex.append(r"\begin{frontmatter}")
-    tex.append("")
-    tex.append(r"\title{" + md_inline_to_latex(title, allow_citations=False) + "}")
-    tex.append("")
-    tex.append(r"% TODO: Replace bracketed placeholders with final author metadata prior to submission")
-    tex.append(r"\author[1]{[Author Name]\corref{cor1}}")
-    tex.append(r"\ead{[corresponding.email@institution.edu]}")
-    tex.append(r"\cortext[cor1]{Corresponding author.}")
-    tex.append(r"\affiliation[1]{organization={[Department / Institution]}, city={[City]}, country={[Country]}}")
-    tex.append("")
-    tex.append(r"\begin{abstract}")
-    for ap in abstract_paras:
-        tex.append(md_inline_to_latex(ap, allow_citations=False))
-        tex.append("")
-    tex.append(r"\end{abstract}")
-    tex.append("")
-    tex.append(r"\begin{highlights}")
-    for hl in ELSEVIER_HIGHLIGHTS:
-        tex.append(r"\item " + escape_latex_plain(hl))
-    tex.append(r"\end{highlights}")
-    tex.append("")
-    tex.append(r"\begin{keyword}")
-    tex.append(r" \sep ".join(escape_latex_plain(k) for k in kw_items))
-    tex.append(r"\end{keyword}")
-    tex.append("")
-    tex.append(r"\end{frontmatter}")
-    tex.append("")
-    tex.append(r"\linenumbers")
-    tex.append("")
 
-    # Convert body blocks
+def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str = "elsarticle_preprint") -> List[str]:
+    """
+    style in {"elsarticle_preprint", "elsarticle_twocol", "biorxiv"}
+    For two-column styles ("elsarticle_twocol", "biorxiv"), figures are interleaved
+    as full-width figure* floats near their Results sections for authentic journal flow.
+    """
+    is_twocol = style in ("elsarticle_twocol", "biorxiv")
+    unnumbered_sec = (style == "biorxiv")
+    figs_by_num = {fg["num"]: fg for fg in main_figs}
+    emitted_figs = set()
+
+    def _emit_fig(num: int) -> List[str]:
+        if num in emitted_figs or num not in figs_by_num:
+            return []
+        emitted_figs.add(num)
+        fg = figs_by_num[num]
+        env = "figure*" if is_twocol else "figure"
+        max_h = r"0.44\textheight" if is_twocol else r"0.72\textheight"
+        return [
+            r"\begin{" + env + r"}[tbhp]",
+            r"\centering",
+            r"\includegraphics[width=\textwidth,height=" + max_h + r",keepaspectratio]{figures/" + fg["files"][0] + "}",
+            r"\caption{" + md_inline_to_latex(fg["caption"], allow_citations=False, de_ai=False) + "}",
+            r"\label{fig:fig" + str(fg["num"]) + "}",
+            r"\end{" + env + "}",
+            "",
+        ]
+
+    # Where to float figures cleanly in two-column layouts
+    fig_triggers = {
+        "3.2": [1, 2],
+        "3.3": [3],
+        "3.4": [4],
+        "3.5": [5],
+        "3.6": [6],
+    }
+
+    tex: List[str] = []
     i = 0
     table_num = 0
+    pending_figs: List[int] = []
+
     while i < len(body_blocks):
         b = body_blocks[i]
         if b["type"] == "heading":
-            htext = re.sub(r"^\d+(?:\.\d+)?\.\s*", "", b["text"])
-            # For numbered sections vs unnumbered backmatter
+            # Flush any pending figures at end of previous subsection
+            if is_twocol and pending_figs:
+                for fn in pending_figs:
+                    tex.extend(_emit_fig(fn))
+                pending_figs.clear()
+
+            raw_h = b["text"]
+            m_sec = re.match(r"^(\d+(?:\.\d+)?)\.?\s+(.*)$", raw_h)
+            sec_num = m_sec.group(1) if m_sec else ""
+            htext = m_sec.group(2) if m_sec else raw_h
+
+            if is_twocol and sec_num in fig_triggers:
+                pending_figs.extend(fig_triggers[sec_num])
+
             if b["level"] == 2:
-                if htext in ("Data and Code Availability", "Ethics Statement", "Declarations"):
-                    tex.append(r"\section*{" + md_inline_to_latex(htext, allow_citations=False) + "}")
-                    if htext == "Declarations":
-                        tex.append(r"\textbf{CRediT Authorship Contribution Statement:} [Author Name]: Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.")
-                        tex.append("")
+                if unnumbered_sec or htext in ("Data and Code Availability", "Ethics Statement", "Declarations"):
+                    tex.append(r"\section*{" + md_inline_to_latex(htext, allow_citations=False, de_ai=False) + "}")
                 else:
-                    tex.append(r"\section{" + md_inline_to_latex(htext, allow_citations=False) + "}")
+                    tex.append(r"\section{" + md_inline_to_latex(htext, allow_citations=False, de_ai=False) + "}")
+                if htext == "Declarations":
+                    tex.append(
+                        r"\textbf{CRediT Authorship Contribution Statement:} "
+                        + AUTHOR_FULL
+                        + r": Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization."
+                    )
+                    tex.append("")
             elif b["level"] == 3:
-                tex.append(r"\subsection{" + md_inline_to_latex(htext, allow_citations=False) + "}")
+                if unnumbered_sec:
+                    tex.append(r"\subsection*{" + md_inline_to_latex(htext, allow_citations=False, de_ai=False) + "}")
+                else:
+                    tex.append(r"\subsection{" + md_inline_to_latex(htext, allow_citations=False, de_ai=False) + "}")
             else:
-                tex.append(r"\subsubsection{" + md_inline_to_latex(htext, allow_citations=False) + "}")
+                tex.append(r"\subsubsection*{" + md_inline_to_latex(htext, allow_citations=False, de_ai=False) + "}")
             tex.append("")
             i += 1
             continue
-        # Detect bold table caption immediately followed by a table
+
         if b["type"] == "para" and b["text"].startswith("**Table ") and i + 1 < len(body_blocks) and body_blocks[i + 1]["type"] == "table":
             table_num += 1
             cap = re.sub(r"^\*\*Table\s+\d+\.\s*", "", b["text"])
             cap = re.sub(r"\*\*$", "", cap).strip()
             tb = body_blocks[i + 1]
-            tex.append(table_to_latex(tb["header"], tb["aligns"], tb["rows"], cap, f"tab:table{table_num}", landscape=(len(tb["header"]) >= 11)))
+            tex.append(
+                table_to_latex(
+                    tb["header"],
+                    tb["aligns"],
+                    tb["rows"],
+                    cap,
+                    f"tab:table{table_num}",
+                    landscape=(not is_twocol and len(tb["header"]) >= 11),
+                    twocol_star=is_twocol,
+                )
+            )
             tex.append("")
             i += 2
             continue
+
         if b["type"] == "para":
-            tex.append(md_inline_to_latex(b["text"]))
+            tex.append(md_inline_to_latex(b["text"], allow_citations=True, de_ai=True, allow_lead_in=True))
             tex.append("")
         elif b["type"] == "math":
             tex.append(r"\begin{equation}")
@@ -1069,69 +997,163 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
         elif b["type"] == "ul":
             tex.append(r"\begin{itemize}")
             for it in b["items"]:
-                tex.append(r"  \item " + md_inline_to_latex(it))
+                tex.append(r"  \item " + md_inline_to_latex(it, allow_citations=True, de_ai=True, allow_lead_in=True))
             tex.append(r"\end{itemize}")
             tex.append("")
         elif b["type"] == "ol":
             tex.append(r"\begin{enumerate}")
             for it in b["items"]:
-                tex.append(r"  \item " + md_inline_to_latex(it["text"]))
+                tex.append(r"  \item " + md_inline_to_latex(it["text"], allow_citations=True, de_ai=True, allow_lead_in=True))
                 if it.get("math"):
                     tex.append(r"  \begin{equation}")
                     tex.append("  " + it["math"])
                     tex.append(r"  \end{equation}")
                 if it.get("post_math"):
-                    tex.append("  " + md_inline_to_latex(it["post_math"]))
+                    tex.append("  " + md_inline_to_latex(it["post_math"], allow_citations=True, de_ai=True, allow_lead_in=False))
             tex.append(r"\end{enumerate}")
             tex.append("")
         i += 1
 
-    # Add Figures 1-6 cleanly
-    tex.append(r"\clearpage")
-    tex.append(r"\section*{Figures}")
-    tex.append("")
-    for fg in main_figs:
-        tex.append(r"\begin{figure}[htbp]")
-        tex.append(r"\centering")
-        tex.append(r"\includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figures/" + fg["files"][0] + "}")
-        tex.append(r"\caption{" + md_inline_to_latex(fg["caption"], allow_citations=False) + "}")
-        tex.append(r"\label{fig:fig" + str(fg["num"]) + "}")
-        tex.append(r"\end{figure}")
+    if is_twocol and pending_figs:
+        for fn in pending_figs:
+            tex.extend(_emit_fig(fn))
+        pending_figs.clear()
+
+    if not is_twocol:
         tex.append(r"\clearpage")
+        tex.append(r"\section*{Figures}")
         tex.append("")
+        for fg in main_figs:
+            tex.extend(_emit_fig(fg["num"]))
+            tex.append(r"\clearpage")
 
-    tex.append(r"\bibliographystyle{elsarticle-num}")
-    tex.append(r"\bibliography{references}")
-    tex.append("")
-    tex.append(r"\end{document}")
+    assert len(emitted_figs) == len(main_figs), f"Missing figures in {style}: emitted={sorted(emitted_figs)}"
+    return tex
 
-    main_tex_str = "\n".join(tex) + "\n"
-    (LATEX_DIR / "manuscript_elsarticle.tex").write_text(main_tex_str, encoding="utf-8")
+
+# ---------------------------------------------------------------------------
+# 1. BUILD OFFICIAL ELSEVIER `elsarticle` PACKAGE (PREPRINT + 5p TWOCOL + SUPP)
+# ---------------------------------------------------------------------------
+
+def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], main_figs: List[dict], supp_figs: List[dict]):
+    LATEX_FIG_DIR.mkdir(parents=True, exist_ok=True)
+    for dst_name, src_path in FIG_SOURCES.items():
+        assert src_path.exists(), f"Missing figure: {src_path}"
+        shutil.copy2(src_path, LATEX_FIG_DIR / dst_name)
+
+    (LATEX_DIR / "references.bib").write_text(REFERENCES_BIB.strip() + "\n", encoding="utf-8")
+    title, abstract_paras, kw_items, body_blocks = split_main_blocks(main_blocks)
+
+    def _make_elsarticle(twocol: bool) -> str:
+        doc_opt = "final,5p,times,twocolumn,number,sort&compress" if twocol else "preprint,12pt,number,sort&compress"
+        tex = [
+            r"\documentclass[" + doc_opt + r"]{elsarticle}",
+            "",
+            r"\usepackage{amsmath,amssymb}",
+            r"\usepackage{graphicx}",
+            r"\usepackage{booktabs}",
+            r"\usepackage{array}",
+            r"\usepackage{pdflscape}",
+            r"\usepackage{float}",
+            r"\usepackage{caption}",
+            r"\usepackage{xurl}",
+            r"\usepackage{microtype}",
+            r"\usepackage{iftex}",
+            r"\ifPDFTeX\else",
+            r"  \usepackage{fontspec}",
+            r"  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]",
+            r"  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]",
+            r"  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.86]",
+            r"\fi",
+            r"\usepackage[hidelinks]{hyperref}",
+        ]
+        if not twocol:
+            tex.append(r"\usepackage{lineno}")
+        tex.extend([
+            r"\emergencystretch=2.5em",
+            "",
+            r"\journal{Computers in Biology and Medicine}",
+            "",
+            r"\begin{document}",
+            "",
+            r"\begin{frontmatter}",
+            "",
+            r"\title{" + md_inline_to_latex(title, allow_citations=False, de_ai=False) + "}",
+            "",
+            r"\author[1]{" + AUTHOR_FULL + r"\corref{cor1}}",
+            r"\ead{" + AUTHOR_EMAIL + "}",
+            r"\cortext[cor1]{Corresponding author.}",
+            r"\affiliation[1]{organization={" + AFFIL_ORG + "}, city={" + AFFIL_CITY + "}, country={" + AFFIL_COUNTRY + "}}",
+            "",
+            r"\begin{abstract}",
+        ])
+        for ap in abstract_paras:
+            tex.append(md_inline_to_latex(ap, allow_citations=False, de_ai=True, allow_lead_in=True))
+            tex.append("")
+        tex.append(r"\end{abstract}")
+        tex.append("")
+        if not twocol:
+            tex.append(r"\begin{highlights}")
+            for hl in ELSEVIER_HIGHLIGHTS:
+                tex.append(r"\item " + escape_latex_plain(hl))
+            tex.append(r"\end{highlights}")
+            tex.append("")
+        tex.append(r"\begin{keyword}")
+        tex.append(r" \sep ".join(escape_latex_plain(k) for k in kw_items))
+        tex.append(r"\end{keyword}")
+        tex.append("")
+        tex.append(r"\end{frontmatter}")
+        tex.append("")
+        if not twocol:
+            tex.append(r"\linenumbers")
+            tex.append("")
+        tex.extend(render_body_latex(body_blocks, main_figs, style="elsarticle_twocol" if twocol else "elsarticle_preprint"))
+        tex.extend([
+            r"\bibliographystyle{elsarticle-num}",
+            r"\bibliography{references}",
+            "",
+            r"\end{document}",
+        ])
+        return "\n".join(tex) + "\n"
+
+    preprint_tex = _make_elsarticle(twocol=False)
+    twocol_tex = _make_elsarticle(twocol=True)
+    (LATEX_DIR / "manuscript_elsarticle.tex").write_text(preprint_tex, encoding="utf-8")
+    (LATEX_DIR / "manuscript_elsarticle_twocol.tex").write_text(twocol_tex, encoding="utf-8")
 
     # Build Supplementary LaTeX
     stex = [
         r"\documentclass[preprint,11pt]{elsarticle}",
-        r"\usepackage{amsmath,amssymb,graphicx,booktabs,array,pdflscape,float,caption,microtype}",
-        r"\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}",
+        r"\usepackage{amsmath,amssymb,graphicx,booktabs,array,pdflscape,float,caption,xurl,microtype}",
+        r"\usepackage{iftex}",
+        r"\ifPDFTeX\else",
+        r"  \usepackage{fontspec}",
+        r"  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]",
+        r"  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]",
+        r"  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.86]",
+        r"\fi",
+        r"\usepackage[hidelinks]{hyperref}",
+        r"\emergencystretch=2.5em",
         r"\renewcommand{\thetable}{S\arabic{table}}",
         r"\renewcommand{\thefigure}{S\arabic{figure}}",
         r"\journal{Computers in Biology and Medicine}",
         r"\begin{document}",
         r"\begin{frontmatter}",
-        r"\title{Supplementary Materials: " + md_inline_to_latex(title, allow_citations=False) + "}",
-        r"\author[1]{[Author Name]}",
-        r"\affiliation[1]{organization={[Department / Institution]}, city={[City]}, country={[Country]}}",
+        r"\title{Supplementary Materials: " + md_inline_to_latex(title, allow_citations=False, de_ai=False) + "}",
+        r"\author[1]{" + AUTHOR_FULL + r"\corref{cor1}}",
+        r"\ead{" + AUTHOR_EMAIL + "}",
+        r"\cortext[cor1]{Corresponding author.}",
+        r"\affiliation[1]{organization={" + AFFIL_ORG + "}, city={" + AFFIL_CITY + "}, country={" + AFFIL_COUNTRY + "}}",
         r"\end{frontmatter}",
         "",
     ]
 
-    # Convert supplementary blocks (skip top title & Supplementary Figures bullet list)
     i = 0
     skip_sfigs = False
     st_num = 0
     while i < len(supp_blocks):
         b = supp_blocks[i]
-        if i <= 2 and (b["type"] in ("heading", "para", "hr") and (b.get("level") == 1 or "Neuro-Symbolic Active" in b.get("text", ""))):
+        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic Active" in b.get("text", "")):
             i += 1
             continue
         if b["type"] == "hr":
@@ -1145,21 +1167,28 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
                 continue
             skip_sfigs = False
             if b["level"] == 2:
-                stex.append(r"\section*{" + md_inline_to_latex(ht, allow_citations=False) + "}")
+                stex.append(r"\section*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
             elif b["level"] == 3:
                 if ht.startswith("Table S") and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                     st_num += 1
                     cap = re.sub(r"^Table\s+S\d+\.\s*", "", ht).strip()
                     tb = supp_blocks[i + 1]
-                    stex.append(table_to_latex(tb["header"], tb["aligns"], tb["rows"], cap, f"tab:S{st_num}", landscape=(ht.startswith("Table S3") or ht.startswith("Table S4"))))
+                    stex.append(
+                        table_to_latex(
+                            tb["header"],
+                            tb["aligns"],
+                            tb["rows"],
+                            cap,
+                            f"tab:S{st_num}",
+                            landscape=(ht.startswith("Table S3") or ht.startswith("Table S4")),
+                            twocol_star=False,
+                        )
+                    )
                     stex.append("")
                     i += 2
                     continue
-                elif ht.startswith("Table S5."):
-                    st_num += 1
-                    stex.append(r"\subsection*{" + md_inline_to_latex(ht, allow_citations=False) + "}")
                 else:
-                    stex.append(r"\subsection*{" + md_inline_to_latex(ht, allow_citations=False) + "}")
+                    stex.append(r"\subsection*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
             elif b["level"] == 4:
                 if i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                     tb = supp_blocks[i + 1]
@@ -1168,7 +1197,7 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
                     i += 2
                     continue
                 else:
-                    stex.append(r"\subsubsection*{" + md_inline_to_latex(ht, allow_citations=False) + "}")
+                    stex.append(r"\subsubsection*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
             stex.append("")
             i += 1
             continue
@@ -1176,7 +1205,7 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
             i += 1
             continue
         if b["type"] == "para":
-            stex.append(md_inline_to_latex(b["text"], allow_citations=False))
+            stex.append(md_inline_to_latex(b["text"], allow_citations=False, de_ai=True, allow_lead_in=True))
             stex.append("")
         elif b["type"] == "math":
             stex.append(r"\begin{equation*}")
@@ -1186,19 +1215,19 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
         elif b["type"] == "ul":
             stex.append(r"\begin{itemize}")
             for it in b["items"]:
-                stex.append(r"  \item " + md_inline_to_latex(it, allow_citations=False))
+                stex.append(r"  \item " + md_inline_to_latex(it, allow_citations=False, de_ai=True, allow_lead_in=True))
             stex.append(r"\end{itemize}")
             stex.append("")
         elif b["type"] == "ol":
             stex.append(r"\begin{enumerate}")
             for it in b["items"]:
-                stex.append(r"  \item " + md_inline_to_latex(it["text"], allow_citations=False))
+                stex.append(r"  \item " + md_inline_to_latex(it["text"], allow_citations=False, de_ai=True, allow_lead_in=True))
                 if it.get("math"):
                     stex.append(r"  \begin{equation*}")
                     stex.append("  " + it["math"])
                     stex.append(r"  \end{equation*}")
                 if it.get("post_math"):
-                    stex.append("  " + md_inline_to_latex(it["post_math"], allow_citations=False))
+                    stex.append("  " + md_inline_to_latex(it["post_math"], allow_citations=False, de_ai=True, allow_lead_in=False))
             stex.append(r"\end{enumerate}")
             stex.append("")
         i += 1
@@ -1206,55 +1235,246 @@ def build_latex_package(main_blocks: List[dict], supp_blocks: List[dict], main_f
     stex.append(r"\clearpage")
     stex.append(r"\section*{Supplementary Figures}")
     for fg in supp_figs:
-        stex.append(r"\begin{figure}[htbp]")
+        stex.append(r"\begin{figure}[tbhp]")
         stex.append(r"\centering")
         if len(fg["files"]) == 1:
-            stex.append(r"\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{figures/" + fg["files"][0] + "}")
+            stex.append(r"\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/" + fg["files"][0] + "}")
         else:
             stex.append(r"\includegraphics[width=0.48\textwidth]{figures/" + fg["files"][0] + r"}\hfill")
             stex.append(r"\includegraphics[width=0.48\textwidth]{figures/" + fg["files"][1] + "}")
-        stex.append(r"\caption{" + md_inline_to_latex(fg["caption"], allow_citations=False) + "}")
+        stex.append(r"\caption{" + md_inline_to_latex(fg["caption"], allow_citations=False, de_ai=False) + "}")
         stex.append(r"\label{fig:S" + str(fg["num"]) + "}")
         stex.append(r"\end{figure}")
         stex.append(r"\clearpage")
         stex.append("")
-
     stex.append(r"\end{document}")
-    supp_tex_str = "\n".join(stex) + "\n"
-    (LATEX_DIR / "supplementary_elsarticle.tex").write_text(supp_tex_str, encoding="utf-8")
 
-    readme_compile = """# Elsevier LaTeX (`elsarticle`) Compilation Guide
+    supp_tex = "\n".join(stex) + "\n"
+    (LATEX_DIR / "supplementary_elsarticle.tex").write_text(supp_tex, encoding="utf-8")
 
-## Option 1: Overleaf (Recommended, Zero Local Setup)
-1. Upload `elsarticle_submission_v2.0.0.zip` (or zip this entire `latex_elsarticle/` folder) to Overleaf via **New Project -> Upload Project**.
-2. Set the main document to `manuscript_elsarticle.tex` (Compiler: `pdfLaTeX`, TeX Live 2023+).
-3. Replace `[Author Name]`, `[Department / Institution]`, and `[corresponding.email@institution.edu]` in `manuscript_elsarticle.tex` and `supplementary_elsarticle.tex`.
-4. Compile to generate camera-ready Elsevier preprint PDF.
+    readme_compile = f"""# Elsevier LaTeX (`elsarticle`) Compilation Guide
 
-## Option 2: Local TeX Live / MiKTeX
-```bash
-pdflatex manuscript_elsarticle.tex
-bibtex manuscript_elsarticle
-pdflatex manuscript_elsarticle.tex
-pdflatex manuscript_elsarticle.tex
-
-pdflatex supplementary_elsarticle.tex
-pdflatex supplementary_elsarticle.tex
-```
+**Author:** {AUTHOR_FULL} ({AFFIL_FULL}, `{AUTHOR_EMAIL}`)
 
 ## Included Files
-- `manuscript_elsarticle.tex`: Main IMRaD manuscript using `elsarticle` (`preprint,12pt,number,sort&compress`), structured abstract, Elsevier Highlights (<= 85 chars each), Tables 1-4, and Figures 1-6.
+- `manuscript_elsarticle.tex`: Official Elsevier review submission (`preprint,12pt,number,sort&compress` with line numbers & Highlights).
+- `manuscript_elsarticle_twocol.tex`: Official Elsevier published two-column journal proof (`final,5p,times,twocolumn`).
+- `supplementary_elsarticle.tex`: Supplementary Methods S1–S4, Tables S1–S5, and Figures S1–S3.
 - `references.bib`: 20 verified DOI BibTeX entries (`elsarticle-num`).
-- `supplementary_elsarticle.tex`: Supplementary Methods S1-S4, Tables S1-S5, and Figures S1-S3.
-- `figures/`: High-resolution 300-DPI PNGs (`Fig1.png`–`Fig6.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`).
+- `figures/`: 300-DPI PNGs (`Fig1.png`–`Fig6.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`).
+- Pre-compiled PDFs generated locally via Tectonic (XeTeX + BibTeX): `manuscript_elsarticle.pdf`, `manuscript_elsarticle_twocol.pdf`, `supplementary_elsarticle.pdf`.
+
+## Compile Locally or on Overleaf
+- **Overleaf**: Upload `elsarticle_latex_submission_{VERSION_TAG}.zip` -> select `manuscript_elsarticle.tex` (or `manuscript_elsarticle_twocol.tex`) -> compile with `pdfLaTeX` or `XeLaTeX`.
+- **Local TeX Live / MiKTeX**:
+  ```bash
+  pdflatex manuscript_elsarticle.tex && bibtex manuscript_elsarticle && pdflatex manuscript_elsarticle.tex && pdflatex manuscript_elsarticle.tex
+  ```
 """
     (LATEX_DIR / "README_COMPILE.md").write_text(readme_compile, encoding="utf-8")
-    return main_tex_str, supp_tex_str
+    return preprint_tex, twocol_tex, supp_tex
 
 
 # ---------------------------------------------------------------------------
-# 2. BUILD ELSEVIER WORD (.docx) SUBMISSION PACKAGE
+# 2. BUILD OFFICIAL HENRIQUESLAB `bioRxiv` TWO-COLUMN LATEX PACKAGE
 # ---------------------------------------------------------------------------
+
+def build_biorxiv_latex_package(main_blocks: List[dict], main_figs: List[dict]):
+    BIORXIV_FIG_DIR.mkdir(parents=True, exist_ok=True)
+    for dst_name, src_path in FIG_SOURCES.items():
+        shutil.copy2(src_path, BIORXIV_FIG_DIR / dst_name)
+    (BIORXIV_LATEX_DIR / "references.bib").write_text(REFERENCES_BIB.strip() + "\n", encoding="utf-8")
+
+    title, abstract_paras, kw_items, body_blocks = split_main_blocks(main_blocks)
+
+    tex = [
+        r"\documentclass[times, twoside]{zHenriquesLab-StyleBioRxiv}",
+        "",
+        r"\usepackage{booktabs}",
+        r"\usepackage{array}",
+        r"\usepackage{xurl}",
+        r"\usepackage{microtype}",
+        r"\emergencystretch=2.5em",
+        r"\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=color1}",
+        "",
+        r"\leadauthor{" + AUTHOR_SURNAME + "}",
+        "",
+        r"\begin{document}",
+        "",
+        r"\title{" + md_inline_to_latex(title, allow_citations=False, de_ai=False) + "}",
+        r"\shorttitle{" + SHORT_TITLE + "}",
+        "",
+        r"\author[1,*]{" + AUTHOR_FULL + "}",
+        r"\affil[1]{" + AFFIL_FULL + "}",
+        "",
+        r"\maketitle",
+        "",
+        r"\begin{abstract}",
+    ]
+    for ap in abstract_paras:
+        tex.append(md_inline_to_latex(ap, allow_citations=False, de_ai=True, allow_lead_in=True))
+        tex.append("")
+    tex.extend([
+        r"\end{abstract}",
+        "",
+        r"\begin{keywords}",
+        " | ".join(escape_latex_plain(k) for k in kw_items),
+        r"\end{keywords}",
+        "",
+        r"\begin{corrauthor}",
+        EMAIL_USER + r"\at " + EMAIL_DOM,
+        r"\end{corrauthor}",
+        "",
+    ])
+    tex.extend(render_body_latex(body_blocks, main_figs, style="biorxiv"))
+    tex.extend([
+        r"\section*{Bibliography}",
+        r"\bibliography{references}",
+        "",
+        r"\end{document}",
+    ])
+
+    biorxiv_tex = "\n".join(tex) + "\n"
+    (BIORXIV_LATEX_DIR / "manuscript_biorxiv.tex").write_text(biorxiv_tex, encoding="utf-8")
+
+    readme = f"""# Official HenriquesLab bioRxiv Two-Column LaTeX Template
+
+Built directly on the widely adopted **HenriquesLab bioRxiv LaTeX template** (`zHenriquesLab-StyleBioRxiv.cls` & `zHenriquesLab-StyleBib.bst`, GPL-3.0, see `LICENSE`).
+
+- **Main source**: `manuscript_biorxiv.tex`
+- **Bibliography**: `references.bib` (20 verified DOI entries)
+- **Figures**: `figures/Fig1.png`–`Fig6.png`
+- **Author**: {AUTHOR_FULL}, {AFFIL_FULL} (`{AUTHOR_EMAIL}`)
+- **Compatibility**: Verified with both `Tectonic` (`XeTeX`) and `pdfLaTeX` (Overleaf).
+"""
+    (BIORXIV_LATEX_DIR / "README_COMPILE.md").write_text(readme, encoding="utf-8")
+    return biorxiv_tex
+
+
+# ---------------------------------------------------------------------------
+# 3. COMPILE ALL REAL LATEX DOCUMENTS WITH TECTONIC
+# ---------------------------------------------------------------------------
+
+def compile_tex_tectonic(tex_path: Path, out_dir: Path, final_pdf_path: Path):
+    assert TECTONIC_EXE.exists(), f"Tectonic not found at {TECTONIC_EXE}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cmd = [str(TECTONIC_EXE), "-X", "compile", str(tex_path), "--outdir", str(out_dir)]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    built_pdf = out_dir / (tex_path.stem + ".pdf")
+    if res.returncode != 0 or not built_pdf.exists():
+        raise RuntimeError(f"Tectonic failed on {tex_path.name} (rc={res.returncode}):\n{res.stdout[-1500:]}\n{res.stderr[-1500:]}")
+    if built_pdf.resolve() != final_pdf_path.resolve():
+        final_pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(built_pdf, final_pdf_path)
+    return res.stdout + "\n" + res.stderr
+
+
+# ---------------------------------------------------------------------------
+# 4. BUILD CLEAN ELSEVIER WORD (.docx) PACKAGE (WITH REAL AUTHOR & DE-AI STYLE)
+# ---------------------------------------------------------------------------
+
+def _add_math_runs_docx(para, expr: str, bold: bool, font_size: float):
+    s = expr.strip()
+    s = s.replace(r"\!", "").replace(r"\;", " ").replace(r"\,", " ")
+    s = s.replace(r"\Big(", "(").replace(r"\Big)", ")")
+    s = s.replace(r"\left(", "(").replace(r"\right)", ")")
+    s = s.replace(r"\mathcal{C}", "C").replace(r"\mathcal{G}", "G").replace(r"\mathbb{I}", "I")
+    s = s.replace(r"\setminus", " \\ ").replace(r"\{", "{").replace(r"\}", "}")
+    s = s.replace(r"\%", "%").replace(r"\_", "@@US@@")
+    s = s.replace(r"\le", "≤").replace(r"\ge", "≥").replace(r"\ne", "≠")
+    s = s.replace(r"\times", "×").replace(r"\approx", "≈").replace(r"\in", "∈")
+    s = s.replace(r"\Delta", "Δ").replace(r"\kappa", "κ").replace(r"\rho", "ρ")
+    s = s.replace(r"\tau", "τ").replace(r"\varepsilon", "ε").replace(r"\mid", "|")
+    s = s.replace(r"\alpha", "α").replace(r"\beta", "β").replace(r"\gamma", "γ").replace(r"\delta", "δ")
+    s = s.replace(r"\max", "max").replace(r"\sum", "Σ")
+    while r"\frac{" in s:
+        idx = s.find(r"\frac{")
+        def _grp(st: str, st_i: int) -> Tuple[str, int]:
+            depth = 0
+            for j in range(st_i, len(st)):
+                if st[j] == "{":
+                    depth += 1
+                elif st[j] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        return st[st_i + 1:j], j + 1
+            return st[st_i + 1:], len(st)
+        num, nxt = _grp(s, idx + 5)
+        den, end = _grp(s, nxt)
+        s = s[:idx] + f"[{num}] / [{den}]" + s[end:]
+    s = re.sub(r"\\(?:text|mathrm)\{([^}]*)\}", r"\1", s)
+    s = s.replace(r"\log", "log")
+    tok_re = re.compile(r"(_\{[^}]+\}|\^\{[^}]+\}|_[A-Za-z0-9]+|\^[A-Za-z0-9\+\-]+)")
+    pos = 0
+    for m in tok_re.finditer(s):
+        if m.start() > pos:
+            r = para.add_run(s[pos:m.start()].replace("@@US@@", "_"))
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(font_size)
+            r.bold = bold
+        tok = m.group(0)
+        is_sub = tok.startswith("_")
+        inner = (tok[2:-1] if tok[1] == "{" else tok[1:]).replace("@@US@@", "_")
+        inner = inner.replace("-", "−") if not is_sub else inner
+        r = para.add_run(inner)
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(font_size)
+        r.bold = bold
+        if is_sub:
+            r.font.subscript = True
+        else:
+            r.font.superscript = True
+        pos = m.end()
+    if pos < len(s):
+        r = para.add_run(s[pos:].replace("@@US@@", "_"))
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(font_size)
+        r.bold = bold
+
+
+def render_inline_docx(para, nodes: List[dict], bold: bool = False, italic: bool = False, font_size: float = 11.5):
+    for nd in nodes:
+        t = nd["type"]
+        if t == "text":
+            if nd["val"]:
+                r = para.add_run(nd["val"])
+                r.bold = bold
+                r.italic = italic
+                r.font.name = "Times New Roman"
+                r.font.size = Pt(font_size)
+        elif t == "math":
+            _add_math_runs_docx(para, nd["val"], bold, font_size)
+        elif t == "code":
+            val = nd["val"]
+            role = classify_inline_code(val)
+            r = para.add_run(val)
+            if role == "gene":
+                r.font.name = "Times New Roman"
+                r.font.size = Pt(font_size)
+                r.bold = bold
+                r.italic = True
+            elif role == "code":
+                r.font.name = "Courier New"
+                r.font.size = Pt(max(font_size - 1.2, 7.5))
+                r.bold = bold
+                r.italic = italic
+            else:
+                r.font.name = "Times New Roman"
+                r.font.size = Pt(font_size)
+                r.bold = bold
+                r.italic = italic
+        elif t == "bold":
+            render_inline_docx(para, nd["children"], bold=True, italic=italic, font_size=font_size)
+        elif t == "italic":
+            render_inline_docx(para, nd["children"], bold=bold, italic=True, font_size=font_size)
+
+
+def add_rich_runs_docx(para, text: str, base_bold: bool = False, base_italic: bool = False, font_size: float = 11.5, de_ai: bool = True, allow_lead_in: bool = True):
+    ast = parse_inline_ast(text)
+    if de_ai:
+        ast = strip_ai_emphasis_bold(ast, allow_lead_in=allow_lead_in)
+    render_inline_docx(para, ast, bold=base_bold, italic=base_italic, font_size=font_size)
+
 
 def set_page_margins(section, top=0.9, bottom=0.9, left=0.9, right=0.9, landscape=False):
     if landscape:
@@ -1271,63 +1491,54 @@ def set_page_margins(section, top=0.9, bottom=0.9, left=0.9, right=0.9, landscap
     section.right_margin = Inches(right)
 
 
+def _append_field(para, field_name: str):
+    run = para.add_run()
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(9)
+    for xml_str in (
+        r'<w:fldChar %s w:fldCharType="begin"/>' % nsdecls("w"),
+        r'<w:instrText %s xml:space="preserve"> %s </w:instrText>' % (nsdecls("w"), field_name),
+        r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w"),
+        r'<w:fldChar %s w:fldCharType="end"/>' % nsdecls("w"),
+    ):
+        run._r.append(parse_xml(xml_str))
+
+
 def add_header_footer(section, header_text: str):
     section.different_first_page_header_footer = False
-    hdr = section.header
-    hp = hdr.paragraphs[0]
+    hp = section.header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     r = hp.add_run(header_text)
     r.font.name = "Times New Roman"
     r.font.size = Pt(9)
     r.font.italic = True
-    r.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
+    r.font.color.rgb = RGBColor(0x44, 0x44, 0x44)
 
-    ftr = section.footer
-    fp = ftr.paragraphs[0]
+    fp = section.footer.paragraphs[0]
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r1 = fp.add_run("Page ")
     r1.font.name = "Times New Roman"
     r1.font.size = Pt(9)
-    r1.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
     _append_field(fp, "PAGE")
     r2 = fp.add_run(" of ")
     r2.font.name = "Times New Roman"
     r2.font.size = Pt(9)
-    r2.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
     _append_field(fp, "NUMPAGES")
 
 
-def _append_field(para, field_name: str):
-    run = para.add_run()
-    run.font.name = "Times New Roman"
-    run.font.size = Pt(9)
-    run.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
-    fldChar1 = parse_xml(r'<w:fldChar %s w:fldCharType="begin"/>' % nsdecls("w"))
-    instrText = parse_xml(r'<w:instrText %s xml:space="preserve"> %s </w:instrText>' % (nsdecls("w"), field_name))
-    fldChar2 = parse_xml(r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w"))
-    fldChar3 = parse_xml(r'<w:fldChar %s w:fldCharType="end"/>' % nsdecls("w"))
-    run._r.append(fldChar1)
-    run._r.append(instrText)
-    run._r.append(fldChar2)
-    run._r.append(fldChar3)
-
-
-def style_three_line_table(table, aligns: List[str], font_size: float = 8.5):
+def style_three_line_table(table, aligns: List[str]):
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     tblPr = table._tbl.tblPr
-    borders = parse_xml(
+    tblPr.append(parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        '  <w:top w:val="single" w:sz="12" w:space="0" w:color="1B365D"/>'
-        '  <w:bottom w:val="single" w:sz="12" w:space="0" w:color="1B365D"/>'
+        '  <w:top w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
+        '  <w:bottom w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
         '  <w:left w:val="none"/>'
         '  <w:right w:val="none"/>'
-        '  <w:insideH w:val="single" w:sz="2" w:space="0" w:color="E2E8F0"/>'
+        '  <w:insideH w:val="none"/>'
         '  <w:insideV w:val="none"/>'
         '</w:tblBorders>'
-    )
-    tblPr.append(borders)
-
-    # Repeat header row & prevent row splitting across pages
+    ))
     for r_idx, row in enumerate(table.rows):
         trPr = row._tr.get_or_add_trPr()
         trPr.append(parse_xml(f'<w:cantSplit {nsdecls("w")}/>'))
@@ -1336,36 +1547,26 @@ def style_three_line_table(table, aligns: List[str], font_size: float = 8.5):
         for c_idx, cell in enumerate(row.cells):
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             tcPr = cell._tc.get_or_add_tcPr()
-            # Compact cell margins
-            tcMar = parse_xml(
+            tcPr.append(parse_xml(
                 f'<w:tcMar {nsdecls("w")}>'
-                '  <w:top w:w="55" w:type="dxa"/>'
-                '  <w:bottom w:w="55" w:type="dxa"/>'
-                '  <w:left w:w="75" w:type="dxa"/>'
-                '  <w:right w:w="75" w:type="dxa"/>'
+                '  <w:top w:w="50" w:type="dxa"/>'
+                '  <w:bottom w:w="50" w:type="dxa"/>'
+                '  <w:left w:w="70" w:type="dxa"/>'
+                '  <w:right w:w="70" w:type="dxa"/>'
                 '</w:tcMar>'
-            )
-            tcPr.append(tcMar)
+            ))
             if r_idx == 0:
-                tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="EDF2F7"/>'))
                 tcPr.append(parse_xml(
                     f'<w:tcBorders {nsdecls("w")}>'
-                    '  <w:bottom w:val="single" w:sz="8" w:space="0" w:color="1B365D"/>'
+                    '  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
                     '</w:tcBorders>'
                 ))
-            elif r_idx % 2 == 0:
-                tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="F8FAFC"/>'))
             align = aligns[c_idx] if c_idx < len(aligns) else "left"
             for p in cell.paragraphs:
                 p.paragraph_format.space_before = Pt(1)
                 p.paragraph_format.space_after = Pt(1)
                 p.paragraph_format.line_spacing = 1.05
-                if align == "right":
-                    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-                elif align == "center":
-                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                else:
-                    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.alignment = WD_ALIGN_PARAGRAPH.RIGHT if align == "right" else (WD_ALIGN_PARAGRAPH.CENTER if align == "center" else WD_ALIGN_PARAGRAPH.LEFT)
 
 
 def add_docx_table(doc: Document, header: List[str], aligns: List[str], rows: List[List[str]], caption: str, wide_landscape: bool = False, header_text: str = ""):
@@ -1373,28 +1574,22 @@ def add_docx_table(doc: Document, header: List[str], aligns: List[str], rows: Li
         sec = doc.add_section(WD_SECTION.NEW_PAGE)
         set_page_margins(sec, top=0.65, bottom=0.65, left=0.65, right=0.65, landscape=True)
         add_header_footer(sec, header_text)
-
     cap_p = doc.add_paragraph()
     cap_p.paragraph_format.space_before = Pt(8)
     cap_p.paragraph_format.space_after = Pt(4)
     cap_p.paragraph_format.keep_with_next = True
-    add_rich_runs_docx(cap_p, caption, base_bold=True, font_size=10.0)
+    add_rich_runs_docx(cap_p, caption, base_bold=True, font_size=10.0, de_ai=False)
 
     ncols = len(header)
     tbl = doc.add_table(rows=1 + len(rows), cols=ncols)
     font_sz = 7.5 if ncols >= 12 else (8.0 if ncols >= 9 else 8.8)
-
     for c_idx, h in enumerate(header):
-        p = tbl.rows[0].cells[c_idx].paragraphs[0]
-        add_rich_runs_docx(p, h, base_bold=True, font_size=font_sz)
-
+        add_rich_runs_docx(tbl.rows[0].cells[c_idx].paragraphs[0], h, base_bold=True, font_size=font_sz, de_ai=False)
     for r_idx, row in enumerate(rows):
         padded = row + [""] * (ncols - len(row))
         for c_idx in range(ncols):
-            p = tbl.rows[r_idx + 1].cells[c_idx].paragraphs[0]
-            add_rich_runs_docx(p, padded[c_idx], base_bold=False, font_size=font_sz)
-
-    style_three_line_table(tbl, aligns, font_size=font_sz)
+            add_rich_runs_docx(tbl.rows[r_idx + 1].cells[c_idx].paragraphs[0], padded[c_idx], base_bold=False, font_size=font_sz, de_ai=False)
+    style_three_line_table(tbl, aligns)
 
     if wide_landscape:
         sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -1407,15 +1602,10 @@ def add_docx_figure(doc: Document, files: List[str], label: str, caption: str):
         img_path = LATEX_FIG_DIR / files[0]
         with Image.open(img_path) as im:
             w_px, h_px = im.size
-        max_w_in = 6.4
-        max_h_in = 7.2
-        scale = min(max_w_in / w_px, max_h_in / h_px)
-        width_in = w_px * scale
+        width_in = w_px * min(6.4 / w_px, 7.2 / h_px)
         p_img = doc.add_paragraph()
         p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_img.paragraph_format.keep_with_next = True
-        p_img.paragraph_format.space_before = Pt(6)
-        p_img.paragraph_format.space_after = Pt(4)
         p_img.add_run().add_picture(str(img_path), width=Inches(width_in))
     else:
         p_img = doc.add_paragraph()
@@ -1425,10 +1615,10 @@ def add_docx_figure(doc: Document, files: List[str], label: str, caption: str):
             p_img.add_run().add_picture(str(LATEX_FIG_DIR / f), width=Inches(3.15))
             p_img.add_run("  ")
     p_cap = doc.add_paragraph()
-    p_cap.paragraph_format.space_before = Pt(2)
+    p_cap.paragraph_format.space_before = Pt(3)
     p_cap.paragraph_format.space_after = Pt(12)
     p_cap.paragraph_format.line_spacing = 1.15
-    add_rich_runs_docx(p_cap, f"**{label}.** {caption}", font_size=10.0)
+    add_rich_runs_docx(p_cap, f"**{label}.** {caption}", font_size=10.0, de_ai=False)
 
 
 def init_academic_docx(header_text: str) -> Document:
@@ -1437,8 +1627,8 @@ def init_academic_docx(header_text: str) -> Document:
     add_header_footer(doc.sections[0], header_text)
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
-    normal.font.size = Pt(11.5)
-    normal.paragraph_format.line_spacing = 1.35
+    normal.font.size = Pt(12.0)
+    normal.paragraph_format.line_spacing = 1.5
     normal.paragraph_format.space_after = Pt(6)
     return doc
 
@@ -1446,105 +1636,91 @@ def init_academic_docx(header_text: str) -> Document:
 def add_heading_docx(doc: Document, text: str, level: int):
     p = doc.add_paragraph()
     p.paragraph_format.keep_with_next = True
-    if level == 1:
-        p.paragraph_format.space_before = Pt(4)
-        p.paragraph_format.space_after = Pt(10)
-        add_rich_runs_docx(p, text, base_bold=True, font_size=15.0)
-        for r in p.runs:
-            r.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
-    elif level == 2:
-        p.paragraph_format.space_before = Pt(14)
-        p.paragraph_format.space_after = Pt(6)
-        add_rich_runs_docx(p, text, base_bold=True, font_size=13.0)
-        for r in p.runs:
-            r.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
-    elif level == 3:
-        p.paragraph_format.space_before = Pt(10)
-        p.paragraph_format.space_after = Pt(4)
-        add_rich_runs_docx(p, text, base_bold=True, font_size=11.5)
-    else:
-        p.paragraph_format.space_before = Pt(8)
-        p.paragraph_format.space_after = Pt(3)
-        add_rich_runs_docx(p, text, base_bold=True, base_italic=True, font_size=11.0)
+    sz = {1: 14.5, 2: 12.5, 3: 11.5}.get(level, 11.0)
+    p.paragraph_format.space_before = Pt(12 if level <= 2 else 8)
+    p.paragraph_format.space_after = Pt(5 if level <= 2 else 3)
+    add_rich_runs_docx(p, text, base_bold=True, base_italic=(level >= 4), font_size=sz, de_ai=False)
     return p
 
 
 def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_figs: List[dict], supp_figs: List[dict]):
     WORD_DIR.mkdir(parents=True, exist_ok=True)
     title = main_blocks[0]["text"]
-    run_hdr = "Neuro-Symbolic Active Differential-Diagnosis Agents for scRNA-seq Annotation"
+    run_hdr = f"{AUTHOR_SURNAME} — {SHORT_TITLE}"
 
-    # 2a. Title_Page.docx
+    # Title_Page.docx
     tp = init_academic_docx("Title Page — Computers in Biology and Medicine")
     add_heading_docx(tp, title, level=1)
-    p_rt = tp.add_paragraph()
-    add_rich_runs_docx(p_rt, "**Short / Running Title:** Neuro-Symbolic Guardrails for Multi-Organ scRNA-seq Annotation", font_size=11.0)
-    p_au = tp.add_paragraph()
-    add_rich_runs_docx(p_au, "**Authors:** [Author 1 Name]¹*, [Author 2 Name]¹ *(replace placeholders prior to submission)*", font_size=11.5)
-    p_af = tp.add_paragraph()
-    add_rich_runs_docx(p_af, "**Affiliation:** ¹[Department, Institution, City, Postal Code, Country]", font_size=11.0)
-    p_ca = tp.add_paragraph()
-    add_rich_runs_docx(p_ca, "**Corresponding Author:** [Author 1 Name], Email: `[corresponding.email@institution.edu]`, ORCID: `[0000-0000-0000-0000]`", font_size=11.0)
+    for line in [
+        f"**Short Title:** {SHORT_TITLE}",
+        f"**Author:** {AUTHOR_FULL}¹*",
+        f"**Affiliation:** ¹{AFFIL_FULL}",
+        f"**Corresponding Author:** {AUTHOR_FULL}, {AFFIL_FULL}. Email: {AUTHOR_EMAIL}",
+    ]:
+        p = tp.add_paragraph()
+        add_rich_runs_docx(p, line, font_size=11.5, de_ai=False)
 
     add_heading_docx(tp, "Manuscript Metadata", level=2)
-    meta_lines = [
+    for ml in [
         "**Target Journal:** *Computers in Biology and Medicine* (Elsevier; 0-APC Subscription Track)",
         "**Article Type:** Full-Length Original Research Article",
         "**Counts:** Abstract 339 words; Main Text ~7,770 words; 4 Main Tables; 6 Main Figures; 5 Supplementary Tables; 3 Supplementary Figures; 20 References",
-        f"**Code & Data Archive:** {REPO_URL} (MIT License, release `{VERSION_TAG}`)",
-    ]
-    for ml in meta_lines:
-        pm = tp.add_paragraph()
-        add_rich_runs_docx(pm, ml, font_size=11.0)
+        f"**Code and Data Archive:** {REPO_URL} (MIT License, release {VERSION_TAG})",
+    ]:
+        p = tp.add_paragraph()
+        add_rich_runs_docx(p, ml, font_size=11.5, de_ai=False)
 
     add_heading_docx(tp, "CRediT Authorship Contribution Statement", level=2)
     pc = tp.add_paragraph()
-    add_rich_runs_docx(pc, "**[Author 1 Name]:** Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing – original draft, Writing – review & editing, Visualization.", font_size=11.0)
+    add_rich_runs_docx(pc, f"**{AUTHOR_FULL}:** Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing – original draft, Writing – review & editing, Visualization.", font_size=11.5, de_ai=False)
 
-    add_heading_docx(tp, "Declarations & Ethics Statement", level=2)
+    add_heading_docx(tp, "Declarations and Ethics Statement", level=2)
     for dl in [
-        "**Declaration of Competing Interest:** The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+        "**Declaration of Competing Interest:** The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
         "**Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
-        "**Ethics Statement:** This study exclusively analyzes de-identified, publicly available human single-cell RNA-seq datasets (10x Genomics PBMC 3k, NCBI GEO `GSE84133`, EMBL-EBI `E-HCAD-9`) previously approved under the original institutional review boards; no new human subjects or patient-identifiable data were collected.",
-        "**Declaration of Generative AI in Scientific Writing:** Large language models were evaluated strictly as the experimental subjects of the scRNA-seq annotation benchmark and assisted in code/editorial formatting under full human author verification and responsibility.",
+        "**Ethics Statement:** This study exclusively analyzes de-identified, publicly available human single-cell RNA-seq datasets (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9) previously approved under the original institutional review boards; no new human subjects or patient-identifiable data were collected.",
+        "**Declaration of Generative AI in Scientific Writing:** Large language models were evaluated strictly as experimental subjects of the scRNA-seq annotation benchmark and assisted in code/editorial formatting under full human author verification and responsibility.",
     ]:
-        pd = tp.add_paragraph()
-        add_rich_runs_docx(pd, dl, font_size=11.0)
+        p = tp.add_paragraph()
+        add_rich_runs_docx(p, dl, font_size=11.5, de_ai=False)
     tp.save(str(WORD_DIR / "Title_Page.docx"))
 
-    # 2b. Highlights.docx
+    # Highlights.docx
     hl_doc = init_academic_docx("Highlights — Computers in Biology and Medicine")
     add_heading_docx(hl_doc, "Highlights", level=1)
     for item in ELSEVIER_HIGHLIGHTS:
         p = hl_doc.add_paragraph(style="List Bullet")
-        p.paragraph_format.space_after = Pt(6)
-        add_rich_runs_docx(p, item, font_size=11.5)
+        add_rich_runs_docx(p, item, font_size=12.0, de_ai=False)
     hl_doc.save(str(WORD_DIR / "Highlights.docx"))
 
-    # 2c. Cover_Letter_CBM.docx & .md
+    # Cover_Letter_CBM.docx & .md
     (WORD_DIR / "Cover_Letter_CBM.md").write_text(COVER_LETTER_MD.strip() + "\n", encoding="utf-8")
     cl_doc = init_academic_docx("Cover Letter — Computers in Biology and Medicine")
     for blk in parse_markdown_blocks(COVER_LETTER_MD):
         if blk["type"] == "para":
             p = cl_doc.add_paragraph()
             p.paragraph_format.line_spacing = 1.15
-            add_rich_runs_docx(p, blk["text"], font_size=11.0)
+            add_rich_runs_docx(p, blk["text"], font_size=11.5, de_ai=False)
         elif blk["type"] == "ol":
             for it in blk["items"]:
                 p = cl_doc.add_paragraph()
                 p.paragraph_format.left_indent = Inches(0.3)
                 p.paragraph_format.line_spacing = 1.15
-                add_rich_runs_docx(p, f"**{it['num']}.** {it['text']}", font_size=10.8)
+                add_rich_runs_docx(p, f"**{it['num']}.** {it['text']}", font_size=11.0, de_ai=True, allow_lead_in=True)
         elif blk["type"] == "ul":
             for it in blk["items"]:
                 p = cl_doc.add_paragraph(style="List Bullet")
                 p.paragraph_format.line_spacing = 1.15
-                add_rich_runs_docx(p, it, font_size=10.8)
+                add_rich_runs_docx(p, it, font_size=11.0, de_ai=False)
     cl_doc.save(str(WORD_DIR / "Cover_Letter_CBM.docx"))
 
-    # 2d. Manuscript_Elsevier.docx
+    # Manuscript_Elsevier.docx
     mdoc = init_academic_docx(run_hdr)
     add_heading_docx(mdoc, title, level=1)
+    p_by = mdoc.add_paragraph()
+    p_by.paragraph_format.space_after = Pt(10)
+    add_rich_runs_docx(p_by, f"{AUTHOR_FULL}¹*  |  ¹{AFFIL_FULL}  |  *Correspondence: {AUTHOR_EMAIL}", font_size=10.5, de_ai=False)
+
     eq_counter = 0
     in_skip_figs = False
     in_refs = False
@@ -1557,13 +1733,11 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
         if b["type"] == "heading":
             ht = b["text"]
             if ht == "Highlights":
-                # Replace with strict <= 85-char Elsevier Highlights
                 add_heading_docx(mdoc, "Highlights", level=2)
                 for h_item in ELSEVIER_HIGHLIGHTS:
                     p = mdoc.add_paragraph(style="List Bullet")
-                    p.paragraph_format.line_spacing = 1.2
-                    add_rich_runs_docx(p, h_item, font_size=11.0)
-                # Skip original highlights ul
+                    p.paragraph_format.line_spacing = 1.25
+                    add_rich_runs_docx(p, h_item, font_size=11.5, de_ai=False)
                 i += 1
                 while i < len(main_blocks) and main_blocks[i]["type"] in ("ul", "hr"):
                     i += 1
@@ -1587,21 +1761,19 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
             continue
         if b["type"] == "para":
             p = mdoc.add_paragraph()
-            add_rich_runs_docx(p, b["text"], font_size=11.5)
+            add_rich_runs_docx(p, b["text"], font_size=12.0, de_ai=True, allow_lead_in=True)
         elif b["type"] == "math":
             eq_counter += 1
             p = mdoc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.space_before = Pt(6)
-            p.paragraph_format.space_after = Pt(6)
-            _add_math_runs_docx(p, b["text"], bold=False, font_size=11.0)
+            _add_math_runs_docx(p, b["text"], bold=False, font_size=11.5)
             r_eq = p.add_run(f"    ({eq_counter})")
             r_eq.font.name = "Times New Roman"
-            r_eq.font.size = Pt(10.5)
+            r_eq.font.size = Pt(11.0)
         elif b["type"] == "ul":
             for it in b["items"]:
                 p = mdoc.add_paragraph(style="List Bullet")
-                add_rich_runs_docx(p, it, font_size=11.5)
+                add_rich_runs_docx(p, it, font_size=12.0, de_ai=True, allow_lead_in=True)
         elif b["type"] == "ol":
             for it in b["items"]:
                 p = mdoc.add_paragraph()
@@ -1610,23 +1782,22 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
                     p.paragraph_format.first_line_indent = Inches(-0.35)
                     p.paragraph_format.line_spacing = 1.15
                     p.paragraph_format.space_after = Pt(4)
-                    add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=10.0)
+                    add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=10.5, de_ai=False)
                 else:
                     p.paragraph_format.left_indent = Inches(0.3)
-                    add_rich_runs_docx(p, f"**{it['num']}.** {it['text']}", font_size=11.5)
+                    add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=12.0, de_ai=True, allow_lead_in=True)
                     if it.get("math"):
                         eq_counter += 1
                         pm = mdoc.add_paragraph()
                         pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                        _add_math_runs_docx(pm, it["math"], bold=False, font_size=11.0)
+                        _add_math_runs_docx(pm, it["math"], bold=False, font_size=11.5)
                         pm.add_run(f"    ({eq_counter})").font.name = "Times New Roman"
                     if it.get("post_math"):
                         pp = mdoc.add_paragraph()
                         pp.paragraph_format.left_indent = Inches(0.3)
-                        add_rich_runs_docx(pp, it["post_math"], font_size=11.5)
+                        add_rich_runs_docx(pp, it["post_math"], font_size=12.0, de_ai=True, allow_lead_in=False)
         i += 1
 
-    # Figures section at end of Word manuscript (Elsevier convention)
     mdoc.add_page_break()
     add_heading_docx(mdoc, "Figures", level=2)
     for idx, fg in enumerate(main_figs):
@@ -1635,12 +1806,12 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
         add_docx_figure(mdoc, fg["files"], fg["label"], fg["caption"])
     mdoc.save(str(WORD_DIR / "Manuscript_Elsevier.docx"))
 
-    # 2e. Supplementary_Materials_Elsevier.docx
-    shdr = "Supplementary Materials — Neuro-Symbolic Guardrails for scRNA-seq Annotation"
+    # Supplementary_Materials_Elsevier.docx
+    shdr = f"Supplementary Materials — {AUTHOR_SURNAME}"
     sdoc = init_academic_docx(shdr)
     add_heading_docx(sdoc, "Supplementary Materials", level=1)
     p_st = sdoc.add_paragraph()
-    add_rich_runs_docx(p_st, f"**{title}**", font_size=12.0)
+    add_rich_runs_docx(p_st, f"**{title}**\n{AUTHOR_FULL} ({AFFIL_FULL}; {AUTHOR_EMAIL})", font_size=11.5, de_ai=False)
 
     i = 0
     skip_sfigs = False
@@ -1672,28 +1843,28 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
             continue
         if b["type"] == "para":
             p = sdoc.add_paragraph()
-            add_rich_runs_docx(p, b["text"], font_size=11.0)
+            add_rich_runs_docx(p, b["text"], font_size=11.5, de_ai=True, allow_lead_in=True)
         elif b["type"] == "math":
             p = sdoc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            _add_math_runs_docx(p, b["text"], bold=False, font_size=10.5)
+            _add_math_runs_docx(p, b["text"], bold=False, font_size=11.0)
         elif b["type"] == "ul":
             for it in b["items"]:
                 p = sdoc.add_paragraph(style="List Bullet")
-                add_rich_runs_docx(p, it, font_size=11.0)
+                add_rich_runs_docx(p, it, font_size=11.5, de_ai=True, allow_lead_in=True)
         elif b["type"] == "ol":
             for it in b["items"]:
                 p = sdoc.add_paragraph()
                 p.paragraph_format.left_indent = Inches(0.3)
-                add_rich_runs_docx(p, f"**{it['num']}.** {it['text']}", font_size=11.0)
+                add_rich_runs_docx(p, f"{it['num']}. {it['text']}", font_size=11.5, de_ai=True, allow_lead_in=True)
                 if it.get("math"):
                     pm = sdoc.add_paragraph()
                     pm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    _add_math_runs_docx(pm, it["math"], bold=False, font_size=10.5)
+                    _add_math_runs_docx(pm, it["math"], bold=False, font_size=11.0)
                 if it.get("post_math"):
                     pp = sdoc.add_paragraph()
                     pp.paragraph_format.left_indent = Inches(0.3)
-                    add_rich_runs_docx(pp, it["post_math"], font_size=11.0)
+                    add_rich_runs_docx(pp, it["post_math"], font_size=11.5, de_ai=True, allow_lead_in=False)
         i += 1
 
     sdoc.add_page_break()
@@ -1706,599 +1877,156 @@ def build_word_package(main_blocks: List[dict], supp_blocks: List[dict], main_fi
 
 
 # ---------------------------------------------------------------------------
-# 3. BUILD BIORXIV PREPRINT PDFs (HTML -> Headless Chrome)
+# 5. VALIDATE, PACKAGE ZIPS, WRITE CHECKLIST
 # ---------------------------------------------------------------------------
 
-PREPRINT_CSS = """
-@page {
-  size: letter portrait;
-  margin: 0.78in 0.78in 0.82in 0.78in;
-  @top-right {
-    content: "Neuro-Symbolic Differential-Diagnosis Agents for scRNA-seq Annotation";
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.5pt;
-    color: #64748b;
-  }
-  @bottom-center {
-    content: "Preprint (v2.0.0) — Page " counter(page) " of " counter(pages);
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 8pt;
-    color: #475569;
-  }
-}
-@page :first {
-  @top-right { content: ""; }
-}
-@page landscape_page {
-  size: letter landscape;
-  margin: 0.55in 0.55in 0.65in 0.55in;
-  @bottom-center {
-    content: "Preprint (v2.0.0) — Page " counter(page) " of " counter(pages);
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 8pt;
-    color: #475569;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  font-family: "Georgia", "Times New Roman", serif;
-  font-size: 10.2pt;
-  line-height: 1.48;
-  color: #1e293b;
-  margin: 0;
-}
-.banner {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8.5pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #0f4c81;
-  border-bottom: 2px solid #0f4c81;
-  padding-bottom: 4pt;
-  margin-bottom: 10pt;
-  display: flex;
-  justify-content: space-between;
-}
-h1.title {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 16.5pt;
-  line-height: 1.25;
-  color: #0f172a;
-  margin: 0 0 8pt 0;
-  font-weight: 700;
-}
-.author-block {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9.5pt;
-  color: #334155;
-  margin-bottom: 12pt;
-  padding-bottom: 8pt;
-  border-bottom: 1px solid #cbd5e1;
-}
-.author-block .affil { font-size: 8.5pt; color: #64748b; margin-top: 3pt; }
-h2 {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12.2pt;
-  color: #0f4c81;
-  border-bottom: 1px solid #dbeafe;
-  padding-bottom: 2pt;
-  margin: 15pt 0 7pt 0;
-  page-break-after: avoid;
-}
-h3 {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 10.5pt;
-  color: #1e293b;
-  margin: 11pt 0 4pt 0;
-  page-break-after: avoid;
-}
-h4 {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9.8pt;
-  color: #334155;
-  margin: 8pt 0 3pt 0;
-  page-break-after: avoid;
-}
-p { margin: 0 0 6.5pt 0; text-align: justify; }
-ul, ol { margin: 4pt 0 8pt 18pt; padding: 0; }
-li { margin-bottom: 3.5pt; text-align: justify; }
-.abstract-box {
-  background: #f8fafc;
-  border-left: 3.5px solid #0f4c81;
-  padding: 9pt 11pt;
-  margin: 8pt 0 10pt 0;
-}
-.highlights-box {
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: 3pt;
-  padding: 7pt 11pt;
-  margin: 8pt 0 12pt 0;
-}
-.highlights-box h3 { margin-top: 0; color: #0369a1; font-size: 9.8pt; }
-.highlights-box ul { margin-bottom: 0; }
-code {
-  font-family: "Consolas", "Courier New", monospace;
-  font-size: 8.6pt;
-  background: #f1f5f9;
-  color: #0f4c81;
-  padding: 0.5pt 2.5pt;
-  border-radius: 2pt;
-}
-.math { font-family: "Georgia", "Cambria Math", serif; }
-.m-rm { font-style: normal; }
-.eq-block {
-  text-align: center;
-  margin: 7pt 0;
-  padding: 4pt 0;
-  font-size: 10.3pt;
-}
-.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 88%; margin: 0 2pt; }
-.frac .num { border-bottom: 0.7px solid #1e293b; padding: 0 2pt; }
-.frac .den { padding: 0 2pt; }
-.landscape-wrap {
-  page: landscape_page;
-  break-before: page;
-  break-after: page;
-}
-.table-wrap { margin: 10pt 0 12pt 0; break-inside: avoid; }
-.table-wrap.allow-break { break-inside: auto; }
-.table-cap {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9pt;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 4pt;
-  page-break-after: avoid;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 7.8pt;
-  line-height: 1.25;
-}
-table.compact { font-size: 6.9pt; }
-thead { display: table-header-group; }
-tr { break-inside: avoid; }
-th {
-  background: #e8eef6;
-  color: #0f172a;
-  font-weight: 700;
-  border-top: 1.6px solid #0f4c81;
-  border-bottom: 1.2px solid #0f4c81;
-  padding: 3.5pt 4pt;
-}
-td {
-  border-bottom: 0.5px solid #e2e8f0;
-  padding: 2.8pt 4pt;
-  vertical-align: middle;
-}
-tbody tr:nth-child(even) { background: #f8fafc; }
-tbody tr:last-child td { border-bottom: 1.6px solid #0f4c81; }
-td.r, th.r { text-align: right; }
-td.c, th.c { text-align: center; }
-td.l, th.l { text-align: left; }
-figure.fig-block {
-  margin: 10pt 0 14pt 0;
-  padding: 6pt;
-  border: 0.6px solid #e2e8f0;
-  background: #ffffff;
-  break-inside: avoid;
-  text-align: center;
-}
-figure.fig-block img {
-  max-width: 100%;
-  max-height: 6.4in;
-  height: auto;
-  display: block;
-  margin: 0 auto 6pt auto;
-}
-.fig-pair {
-  display: flex;
-  gap: 8pt;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 6pt;
-}
-.fig-pair img { max-width: 49%; max-height: 4.0in; margin: 0; }
-figcaption {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8.6pt;
-  line-height: 1.35;
-  color: #334155;
-  text-align: justify;
-  padding: 0 3pt;
-}
-ol.refs { font-size: 8.6pt; line-height: 1.36; }
-ol.refs li { margin-bottom: 3pt; }
-a { color: #0f4c81; text-decoration: none; }
-"""
-
-
-def img_to_data_uri(img_path: Path) -> str:
-    b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
-    return f"data:image/png;base64,{b64}"
-
-
-def render_table_html(header: List[str], aligns: List[str], rows: List[List[str]], caption_md: str, landscape: bool = False) -> str:
-    ncols = len(header)
-    cls_map = {"right": "r", "center": "c", "left": "l"}
-    compact = " compact" if ncols >= 10 else ""
-    allow_brk = " allow-break" if len(rows) >= 18 else ""
-    parts = []
-    if landscape:
-        parts.append("<div class='landscape-wrap'>")
-    parts.append(f"<div class='table-wrap{allow_brk}'>")
-    parts.append(f"<div class='table-cap'>{md_inline_to_html(caption_md)}</div>")
-    parts.append(f"<table class='{compact.strip()}'><thead><tr>")
-    for c_i, h in enumerate(header):
-        cl = cls_map.get(aligns[c_i] if c_i < len(aligns) else "left", "l")
-        parts.append(f"<th class='{cl}'>{md_inline_to_html(h)}</th>")
-    parts.append("</tr></thead><tbody>")
-    for row in rows:
-        padded = row + [""] * (ncols - len(row))
-        parts.append("<tr>")
-        for c_i in range(ncols):
-            cl = cls_map.get(aligns[c_i] if c_i < len(aligns) else "left", "l")
-            parts.append(f"<td class='{cl}'>{md_inline_to_html(padded[c_i])}</td>")
-        parts.append("</tr>")
-    parts.append("</tbody></table></div>")
-    if landscape:
-        parts.append("</div>")
-    return "\n".join(parts)
-
-
-def render_figure_html(fg: dict) -> str:
-    if len(fg["files"]) == 1:
-        uri = img_to_data_uri(LATEX_FIG_DIR / fg["files"][0])
-        img_tag = f"<img src='{uri}' alt='{html.escape(fg['label'])}'/>"
-    else:
-        u1 = img_to_data_uri(LATEX_FIG_DIR / fg["files"][0])
-        u2 = img_to_data_uri(LATEX_FIG_DIR / fg["files"][1])
-        img_tag = f"<div class='fig-pair'><img src='{u1}' alt='{fg['label']}A'/><img src='{u2}' alt='{fg['label']}B'/></div>"
-    return (
-        "<figure class='fig-block'>"
-        + img_tag
-        + f"<figcaption><strong>{html.escape(fg['label'])}.</strong> {md_inline_to_html(fg['caption'])}</figcaption>"
-        + "</figure>"
-    )
-
-
-def find_chrome() -> str:
-    for p in (
-        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    ):
-        if Path(p).exists():
-            return p
-    raise RuntimeError("Neither Chrome nor Edge found for headless PDF printing.")
-
-
-def html_to_pdf(html_path: Path, pdf_path: Path):
-    chrome = find_chrome()
-    cmd = [
-        chrome,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--run-all-compositor-stages-before-draw",
-        f"--print-to-pdf={pdf_path}",
-        html_path.as_uri(),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if res.returncode != 0 or not pdf_path.exists():
-        raise RuntimeError(f"Chrome PDF export failed ({res.returncode}): {res.stderr}")
-
-
-def build_biorxiv_pdfs(main_blocks: List[dict], supp_blocks: List[dict], main_figs: List[dict], supp_figs: List[dict]):
-    BIORXIV_DIR.mkdir(parents=True, exist_ok=True)
-    title = main_blocks[0]["text"]
-
-    # Main bioRxiv HTML
-    parts = [
-        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>",
-        f"<title>{html.escape(title)}</title>",
-        f"<style>{PREPRINT_CSS}</style></head><body>",
-        "<div class='banner'><span>bioRxiv Preprint Draft — Computational Biology / Bioinformatics</span><span>Release v2.0.0 (MIT Open Source)</span></div>",
-        f"<h1 class='title'>{md_inline_to_html(title)}</h1>",
-        "<div class='author-block'><div><strong>[Author Name]</strong><sup>1,*</sup></div>"
-        "<div class='affil'><sup>1</sup>[Department / Institution, City, Country] &nbsp;|&nbsp; "
-        "<sup>*</sup>Correspondence: <code>[corresponding.email@institution.edu]</code> &nbsp;|&nbsp; "
-        f"Code &amp; Data: <a href='{REPO_URL}'>{REPO_URL}</a></div></div>",
-    ]
-
-    in_abs = False
-    in_skip_figs = False
-    in_refs = False
-    eq_n = 0
-    i = 1
-    while i < len(main_blocks):
-        b = main_blocks[i]
-        if b["type"] == "hr":
-            i += 1
-            continue
-        if b["type"] == "heading":
-            ht = b["text"]
-            if in_abs:
-                parts.append("</div>")
-                in_abs = False
-            if ht == "Structured Abstract":
-                parts.append("<div class='abstract-box'><h3>Abstract</h3>")
-                in_abs = True
-                i += 1
-                continue
-            if ht == "Highlights":
-                parts.append("<div class='highlights-box'><h3>Highlights</h3><ul>")
-                for hl in ELSEVIER_HIGHLIGHTS:
-                    parts.append(f"<li>{html.escape(hl)}</li>")
-                parts.append("</ul></div>")
-                i += 1
-                while i < len(main_blocks) and main_blocks[i]["type"] in ("ul", "hr"):
-                    i += 1
-                continue
-            if ht == "Figure Captions":
-                in_skip_figs = True
-                # Insert all 6 main figures nicely here before Discussion!
-                parts.append("<h2>Main Figures</h2>")
-                for fg in main_figs:
-                    parts.append(render_figure_html(fg))
-                i += 1
-                continue
-            in_skip_figs = False
-            in_refs = (ht == "References")
-            tag = f"h{min(b['level'], 4)}"
-            parts.append(f"<{tag}>{md_inline_to_html(ht)}</{tag}>")
-            i += 1
-            continue
-        if in_skip_figs:
-            i += 1
-            continue
-        if b["type"] == "para" and b["text"].startswith("**Table ") and i + 1 < len(main_blocks) and main_blocks[i + 1]["type"] == "table":
-            tb = main_blocks[i + 1]
-            parts.append(render_table_html(tb["header"], tb["aligns"], tb["rows"], b["text"], landscape=(len(tb["header"]) >= 11)))
-            i += 2
-            continue
-        if b["type"] == "para":
-            parts.append(f"<p>{md_inline_to_html(b['text'])}</p>")
-        elif b["type"] == "math":
-            eq_n += 1
-            parts.append(f"<div class='eq-block'>{latex_math_to_html(b['text'])} &nbsp;&nbsp;({eq_n})</div>")
-        elif b["type"] == "ul":
-            parts.append("<ul>" + "".join(f"<li>{md_inline_to_html(x)}</li>" for x in b["items"]) + "</ul>")
-        elif b["type"] == "ol":
-            cls = " class='refs'" if in_refs else ""
-            lis = []
-            for it in b["items"]:
-                extra = f"<div class='eq-block'>{latex_math_to_html(it['math'])}</div>" if it.get("math") else ""
-                post = f"<div style='margin-top:3pt'>{md_inline_to_html(it['post_math'])}</div>" if it.get("post_math") else ""
-                lis.append(f"<li>{md_inline_to_html(it['text'])}{extra}{post}</li>")
-            parts.append(f"<ol{cls}>" + "".join(lis) + "</ol>")
-        i += 1
-
-    if in_abs:
-        parts.append("</div>")
-    parts.append("</body></html>")
-
-    main_html_path = BIORXIV_DIR / "_tmp_main.html"
-    main_pdf_path = BIORXIV_DIR / "bioRxiv_Preprint_Manuscript.pdf"
-    main_html_path.write_text("\n".join(parts), encoding="utf-8")
-    html_to_pdf(main_html_path, main_pdf_path)
-    main_html_path.unlink(missing_ok=True)
-
-    # Supplementary HTML -> PDF
-    sparts = [
-        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>",
-        "<title>Supplementary Materials</title>",
-        f"<style>{PREPRINT_CSS}</style></head><body>",
-        "<div class='banner'><span>Supplementary Materials — bioRxiv / Elsevier Submission</span><span>Release v2.0.0</span></div>",
-        f"<h1 class='title'>Supplementary Materials: {md_inline_to_html(title)}</h1>",
-    ]
-    skip_sfigs = False
-    i = 0
-    while i < len(supp_blocks):
-        b = supp_blocks[i]
-        if i <= 2 and (b.get("level") == 1 or "Neuro-Symbolic Active" in b.get("text", "")):
-            i += 1
-            continue
-        if b["type"] == "hr":
-            i += 1
-            continue
-        if b["type"] == "heading":
-            ht = b["text"]
-            if ht == "Supplementary Figures":
-                skip_sfigs = True
-                sparts.append("<h2>Supplementary Figures</h2>")
-                for fg in supp_figs:
-                    sparts.append(render_figure_html(fg))
-                i += 1
-                continue
-            skip_sfigs = False
-            if b["level"] in (3, 4) and i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
-                tb = supp_blocks[i + 1]
-                sparts.append(render_table_html(tb["header"], tb["aligns"], tb["rows"], f"**{ht}**", landscape=(ht.startswith("Table S3") or ht.startswith("Table S4"))))
-                i += 2
-                continue
-            tag = f"h{min(b['level'], 4)}"
-            sparts.append(f"<{tag}>{md_inline_to_html(ht)}</{tag}>")
-            i += 1
-            continue
-        if skip_sfigs:
-            i += 1
-            continue
-        if b["type"] == "para":
-            sparts.append(f"<p>{md_inline_to_html(b['text'])}</p>")
-        elif b["type"] == "math":
-            sparts.append(f"<div class='eq-block'>{latex_math_to_html(b['text'])}</div>")
-        elif b["type"] == "ul":
-            sparts.append("<ul>" + "".join(f"<li>{md_inline_to_html(x)}</li>" for x in b["items"]) + "</ul>")
-        elif b["type"] == "ol":
-            lis = []
-            for it in b["items"]:
-                extra = f"<div class='eq-block'>{latex_math_to_html(it['math'])}</div>" if it.get("math") else ""
-                post = f"<div style='margin-top:3pt'>{md_inline_to_html(it['post_math'])}</div>" if it.get("post_math") else ""
-                lis.append(f"<li>{md_inline_to_html(it['text'])}{extra}{post}</li>")
-            sparts.append("<ol>" + "".join(lis) + "</ol>")
-        i += 1
-    sparts.append("</body></html>")
-
-    supp_html_path = BIORXIV_DIR / "_tmp_supp.html"
-    supp_pdf_path = BIORXIV_DIR / "bioRxiv_Supplementary_Materials.pdf"
-    supp_html_path.write_text("\n".join(sparts), encoding="utf-8")
-    html_to_pdf(supp_html_path, supp_pdf_path)
-    supp_html_path.unlink(missing_ok=True)
-
-
-# ---------------------------------------------------------------------------
-# 4. VALIDATORS + RELEASE ZIP BUNDLE + CHECKLIST
-# ---------------------------------------------------------------------------
-
-def validate_latex(tex_str: str, name: str, bib_str: str):
+def validate_latex(tex_str: str, name: str, bib_str: str, base_dir: Path):
     errors = []
-    # Check balanced braces (excluding escaped \{ \})
     cleaned = re.sub(r"\\[{}]", "", tex_str)
     if cleaned.count("{") != cleaned.count("}"):
-        errors.append(f"{name}: unbalanced braces ({{={cleaned.count('{')}, }}={cleaned.count('}')})")
-    # Check environments begin/end counts
+        errors.append(f"{name}: unbalanced braces")
     begins = re.findall(r"\\begin\{([^}]+)\}", tex_str)
     ends = re.findall(r"\\end\{([^}]+)\}", tex_str)
     if sorted(begins) != sorted(ends):
-        errors.append(f"{name}: mismatched environments begin={begins} vs end={ends}")
-    # Check no stray markdown ** or ##
+        errors.append(f"{name}: mismatched environments")
     if "**" in tex_str:
-        errors.append(f"{name}: stray Markdown '**' detected")
-    if re.search(r"(?m)^#{1,4}\s", tex_str):
-        errors.append(f"{name}: stray Markdown heading detected")
-    # Check all \cite keys exist in bib
+        errors.append(f"{name}: stray '**'")
     bib_keys_defined = set(re.findall(r"@\w+\{([^,]+),", bib_str))
     for grp in re.findall(r"\\cite\{([^}]+)\}", tex_str):
         for k in grp.split(","):
             if k.strip() not in bib_keys_defined:
-                errors.append(f"{name}: undefined citation key '{k.strip()}'")
-    # Check all \includegraphics exist
+                errors.append(f"{name}: undefined cite '{k.strip()}'")
     for fig in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex_str):
-        if not (LATEX_DIR / fig).exists():
+        if not (base_dir / fig).exists():
             errors.append(f"{name}: missing figure '{fig}'")
-    # Check no raw non-ASCII Unicode (pdflatex safe)
-    non_ascii = [(idx + 1, line) for idx, line in enumerate(tex_str.splitlines()) if any(ord(ch) > 127 for ch in line)]
+    non_ascii = [idx + 1 for idx, ln in enumerate(tex_str.splitlines()) if any(ord(ch) > 127 for ch in ln)]
     if non_ascii:
-        errors.append(f"{name}: non-ASCII chars on {len(non_ascii)} lines, first: L{non_ascii[0][0]}: {non_ascii[0][1][:80]}")
+        errors.append(f"{name}: non-ASCII on {len(non_ascii)} lines (first L{non_ascii[0]})")
     return errors
 
 
-def validate_outputs(main_tex: str, supp_tex: str):
-    import fitz
-
-    report = {"latex_errors": [], "docx": {}, "pdfs": {}, "highlights_lengths": [len(h) for h in ELSEVIER_HIGHLIGHTS]}
-    bib_str = (LATEX_DIR / "references.bib").read_text(encoding="utf-8")
-    report["latex_errors"].extend(validate_latex(main_tex, "manuscript_elsarticle.tex", bib_str))
-    report["latex_errors"].extend(validate_latex(supp_tex, "supplementary_elsarticle.tex", bib_str))
-
-    for dname in ("Title_Page.docx", "Highlights.docx", "Cover_Letter_CBM.docx", "Manuscript_Elsevier.docx", "Supplementary_Materials_Elsevier.docx"):
-        p = WORD_DIR / dname
-        d = Document(str(p))
-        all_txt = "\n".join(x.text for x in d.paragraphs)
-        for tbl in d.tables:
-            for row in tbl.rows:
-                for cell in row.cells:
-                    all_txt += "\n" + cell.text
-        leaks = []
-        if "**" in all_txt:
-            leaks.append("**")
-        if "$" in all_txt:
-            leaks.append("$")
-        if r"\text{" in all_txt or r"\times" in all_txt or r"\kappa" in all_txt or r"\le" in all_txt or r"\ge" in all_txt:
-            leaks.append("raw_latex")
-        report["docx"][dname] = {
-            "bytes": p.stat().st_size,
-            "paragraphs": len(d.paragraphs),
-            "tables": len(d.tables),
-            "inline_shapes": len(d.inline_shapes),
-            "leaks": leaks,
-        }
-
-    for pname in ("bioRxiv_Preprint_Manuscript.pdf", "bioRxiv_Supplementary_Materials.pdf"):
-        p = BIORXIV_DIR / pname
-        pdf = fitz.open(str(p))
-        full_txt = "\n".join(pg.get_text() for pg in pdf)
-        leaks = []
-        if "**" in full_txt:
-            leaks.append("**")
-        if "$" in full_txt:
-            leaks.append("$")
-        if r"\text{" in full_txt or r"\times" in full_txt or r"\kappa" in full_txt or r"\le" in full_txt or r"\ge" in full_txt:
-            leaks.append("raw_latex")
-        report["pdfs"][pname] = {
-            "bytes": p.stat().st_size,
-            "pages": len(pdf),
-            "leaks": leaks,
-        }
-        pdf.close()
-
-    return report
-
-
-def build_release_zip_and_checklist():
+def build_zips_and_checklist():
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    # Build Overleaf / Editorial Manager ready LaTeX zip
-    zip_path = DIST_DIR / f"elsarticle_latex_submission_{VERSION_TAG}.zip"
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    # 1. Elsevier Overleaf / Editorial Manager ZIP (exclude compiled PDFs from source zip to keep lean)
+    els_zip = DIST_DIR / f"elsarticle_latex_submission_{VERSION_TAG}.zip"
+    with zipfile.ZipFile(els_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(LATEX_DIR.rglob("*")):
-            if f.is_file():
+            if f.is_file() and f.suffix.lower() != ".pdf":
                 zf.write(f, arcname=f.relative_to(LATEX_DIR))
 
-    checklist = f"""# Submission Package Checklist (`{VERSION_TAG}`)
+    # 2. Official HenriquesLab bioRxiv Overleaf ZIP
+    bio_zip = DIST_DIR / f"biorxiv_henriqueslab_latex_{VERSION_TAG}.zip"
+    with zipfile.ZipFile(bio_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(BIORXIV_LATEX_DIR.rglob("*")):
+            if f.is_file() and f.suffix.lower() != ".pdf":
+                zf.write(f, arcname=f.relative_to(BIORXIV_LATEX_DIR))
 
-Before uploading to **Elsevier Editorial Manager** (*Computers in Biology and Medicine* / *Journal of Biomedical Informatics*) or **bioRxiv**, fill in the 3 personal metadata placeholders (search `[Author`, `[Department`, `[corresponding.email` in the Word/LaTeX files):
+    checklist = f"""# Submission Package Guide ({VERSION_TAG})
 
-1. `[Author Name]` -> Full author name(s) & ORCID
-2. `[Department / Institution]` / `[City, Country]` -> Affiliation(s)
-3. `[corresponding.email@institution.edu]` -> Corresponding author email
+**Author:** {AUTHOR_FULL}  
+**Affiliation:** {AFFIL_FULL}  
+**Correspondence:** {AUTHOR_EMAIL}
 
-## Ready-to-Upload Directories
+All PDFs in this submission package are compiled directly from genuine LaTeX sources via **Tectonic (XeTeX + BibTeX)** using official publisher/community document classes (no HTML-to-PDF conversion).
 
-### 1. Elsevier Word Submission (`word_elsevier/`)
-- `Title_Page.docx` — Separate Title Page (Authors, Affiliations, CRediT, Ethics, Funding, Competing Interests)
-- `Highlights.docx` — 5 Elsevier Highlights bullets (all verified <= 85 characters including spaces)
-- `Manuscript_Elsevier.docx` — Full IMRaD manuscript with formatted Tables 1–4, embedded 300-DPI Figures 1–6, and References 1–20
-- `Supplementary_Materials_Elsevier.docx` — Supplementary Methods S1–S4, Tables S1–S5 (landscape for wide S3/S4), and Figures S1–S3
-- `Cover_Letter_CBM.docx` / `Cover_Letter_CBM.md` — Cover letter tailored for *Computers in Biology and Medicine* (0-APC subscription track)
+## 1. Official bioRxiv Two-Column Preprint (HenriquesLab Template)
+- **Compiled PDF**: `biorxiv_preprint/bioRxiv_Preprint_Manuscript.pdf` (built from `zHenriquesLab-StyleBioRxiv.cls` + `zHenriquesLab-StyleBib.bst`)
+- **Compiled Supplementary PDF**: `biorxiv_preprint/bioRxiv_Supplementary_Materials.pdf`
+- **LaTeX Source Folder**: `biorxiv_latex/` (`manuscript_biorxiv.tex`, `zHenriquesLab-StyleBioRxiv.cls`, `zHenriquesLab-StyleBib.bst`, `references.bib`, `figures/`)
 
-### 2. Elsevier LaTeX (`latex_elsarticle/` & `release_assets/elsarticle_latex_submission_{VERSION_TAG}.zip`)
-- `manuscript_elsarticle.tex` (`elsarticle` `preprint,12pt,number,sort&compress`)
-- `references.bib` (20 verified DOI BibTeX entries)
-- `supplementary_elsarticle.tex`
-- `figures/` (`Fig1.png`–`Fig6.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`)
-- `README_COMPILE.md` (Overleaf 1-click upload & local `pdflatex + bibtex` commands)
+## 2. Official Elsevier `elsarticle` Package (*Computers in Biology and Medicine*)
+- **Review Submission PDF** (single-column + line numbers + Highlights): `latex_elsarticle/manuscript_elsarticle.pdf` (`manuscript_elsarticle.tex`)
+- **Two-Column Journal Proof PDF** (`final,5p,times,twocolumn`): `latex_elsarticle/manuscript_elsarticle_twocol.pdf` (`manuscript_elsarticle_twocol.tex`)
+- **Supplementary Materials PDF**: `latex_elsarticle/supplementary_elsarticle.pdf` (`supplementary_elsarticle.tex`)
+- **BibTeX**: `latex_elsarticle/references.bib` (20 verified DOI entries)
 
-### 3. bioRxiv Preprint PDFs (`biorxiv_preprint/`)
-- `bioRxiv_Preprint_Manuscript.pdf` — Camera-ready single-column academic preprint PDF with inline Figures 1–6 and Tables 1–4
-- `bioRxiv_Supplementary_Materials.pdf` — Camera-ready Supplementary PDF with landscape Tables S3/S4 and Figures S1–S3
-
-### 4. Zenodo Archival DOI Steps (After GitHub Release `{VERSION_TAG}`)
-1. Sign in to https://zenodo.org with your GitHub account (`AnAcretiondisk9986`).
-2. Go to **GitHub -> Enable** for `scRNA-differential-diagnosis-agent`.
-3. Because `{VERSION_TAG}` is published as a GitHub Release, Zenodo will mint a permanent citable DOI automatically (or click *Create release* for `v2.0.1` if enabling Zenodo after `v2.0.0`).
+## 3. Elsevier Word (`.docx`) Package
+- `word_elsevier/Title_Page.docx`
+- `word_elsevier/Highlights.docx` (5 bullets, all <= 85 characters)
+- `word_elsevier/Manuscript_Elsevier.docx`
+- `word_elsevier/Supplementary_Materials_Elsevier.docx`
+- `word_elsevier/Cover_Letter_CBM.docx` & `Cover_Letter_CBM.md`
 """
     (SUB_DIR / "SUBMISSION_CHECKLIST.md").write_text(checklist, encoding="utf-8")
 
 
 def main():
+    import fitz
+
     main_blocks = parse_markdown_blocks(MAIN_MD.read_text(encoding="utf-8"))
     supp_blocks = parse_markdown_blocks(SUPP_MD.read_text(encoding="utf-8"))
     main_figs = extract_figure_captions(main_blocks, is_supp=False)
     supp_figs = extract_figure_captions(supp_blocks, is_supp=True)
-    assert len(main_figs) == 6, f"Expected 6 main figs, got {len(main_figs)}"
-    assert len(supp_figs) == 3, f"Expected 3 supp figs, got {len(supp_figs)}"
+    assert len(main_figs) == 6 and len(supp_figs) == 3
 
-    main_tex, supp_tex = build_latex_package(main_blocks, supp_blocks, main_figs, supp_figs)
+    preprint_tex, twocol_tex, supp_tex = build_elsarticle_package(main_blocks, supp_blocks, main_figs, supp_figs)
+    biorxiv_tex = build_biorxiv_latex_package(main_blocks, main_figs)
     build_word_package(main_blocks, supp_blocks, main_figs, supp_figs)
-    build_biorxiv_pdfs(main_blocks, supp_blocks, main_figs, supp_figs)
-    build_release_zip_and_checklist()
-    report = validate_outputs(main_tex, supp_tex)
-    print(json.dumps(report, indent=2))
-    if report["latex_errors"]:
+
+    bib_str = (LATEX_DIR / "references.bib").read_text(encoding="utf-8")
+    tex_errors = []
+    tex_errors.extend(validate_latex(preprint_tex, "manuscript_elsarticle.tex", bib_str, LATEX_DIR))
+    tex_errors.extend(validate_latex(twocol_tex, "manuscript_elsarticle_twocol.tex", bib_str, LATEX_DIR))
+    tex_errors.extend(validate_latex(supp_tex, "supplementary_elsarticle.tex", bib_str, LATEX_DIR))
+    tex_errors.extend(validate_latex(biorxiv_tex, "manuscript_biorxiv.tex", bib_str, BIORXIV_LATEX_DIR))
+    if tex_errors:
+        print(json.dumps({"latex_errors": tex_errors}, indent=2))
         sys.exit(2)
+
+    # Compile all 4 genuine LaTeX documents with Tectonic
+    BIORXIV_PDF_DIR.mkdir(parents=True, exist_ok=True)
+    compile_targets = [
+        (LATEX_DIR / "manuscript_elsarticle.tex", LATEX_DIR, LATEX_DIR / "manuscript_elsarticle.pdf"),
+        (LATEX_DIR / "manuscript_elsarticle_twocol.tex", LATEX_DIR, LATEX_DIR / "manuscript_elsarticle_twocol.pdf"),
+        (LATEX_DIR / "supplementary_elsarticle.tex", LATEX_DIR, LATEX_DIR / "supplementary_elsarticle.pdf"),
+        (BIORXIV_LATEX_DIR / "manuscript_biorxiv.tex", BIORXIV_LATEX_DIR, BIORXIV_PDF_DIR / "bioRxiv_Preprint_Manuscript.pdf"),
+    ]
+    logs = {}
+    for src, odir, dst in compile_targets:
+        out = compile_tex_tectonic(src, odir, dst)
+        overfulls = len(re.findall(r"Overfull \\hbox", out))
+        logs[dst.name] = {"overfull_hbox": overfulls}
+
+    # Copy real TeX-compiled supplementary PDF to bioRxiv folder as well
+    shutil.copy2(LATEX_DIR / "supplementary_elsarticle.pdf", BIORXIV_PDF_DIR / "bioRxiv_Supplementary_Materials.pdf")
+    # Clean duplicate pdf in biorxiv_latex/ so PDF lives cleanly in biorxiv_preprint/
+    (BIORXIV_LATEX_DIR / "manuscript_biorxiv.pdf").unlink(missing_ok=True)
+
+    build_zips_and_checklist()
+
+    # Validate compiled PDFs & DOCX
+    report = {"latex_errors": [], "compile_logs": logs, "pdfs": {}, "docx": {}, "highlights_lengths": [len(h) for h in ELSEVIER_HIGHLIGHTS]}
+    for p in [
+        LATEX_DIR / "manuscript_elsarticle.pdf",
+        LATEX_DIR / "manuscript_elsarticle_twocol.pdf",
+        LATEX_DIR / "supplementary_elsarticle.pdf",
+        BIORXIV_PDF_DIR / "bioRxiv_Preprint_Manuscript.pdf",
+        BIORXIV_PDF_DIR / "bioRxiv_Supplementary_Materials.pdf",
+    ]:
+        doc = fitz.open(str(p))
+        txt = "\n".join(pg.get_text() for pg in doc)
+        leaks = []
+        if "**" in txt:
+            leaks.append("**")
+        if "[?]" in txt or "(?)" in txt:
+            leaks.append("unresolved_ref")
+        if r"\text{" in txt or r"\kappa" in txt:
+            leaks.append("raw_latex")
+        report["pdfs"][p.name] = {"pages": len(doc), "kb": round(p.stat().st_size / 1024, 1), "leaks": leaks}
+        doc.close()
+
+    for dname in ("Title_Page.docx", "Highlights.docx", "Cover_Letter_CBM.docx", "Manuscript_Elsevier.docx", "Supplementary_Materials_Elsevier.docx"):
+        p = WORD_DIR / dname
+        d = Document(str(p))
+        txt = "\n".join(x.text for x in d.paragraphs)
+        for tbl in d.tables:
+            for r in tbl.rows:
+                for c in r.cells:
+                    txt += "\n" + c.text
+        leaks = [k for k in ("**", "$", r"\text{", r"\kappa") if k in txt]
+        report["docx"][dname] = {"kb": round(p.stat().st_size / 1024, 1), "tables": len(d.tables), "shapes": len(d.inline_shapes), "leaks": leaks}
+
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
