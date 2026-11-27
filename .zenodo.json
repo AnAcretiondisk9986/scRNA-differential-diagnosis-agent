@@ -1,0 +1,23 @@
+{
+  "title": "Neuro-Symbolic Active Differential-Diagnosis Agents Prevent Doublet Hallucination and Tool-Alert Override in Multi-Organ Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.0.0)",
+  "upload_type": "software",
+  "description": "Reproducible codebase, frozen zero-handcoded-gene tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, strictly blinded 3-organ (Blood, Pancreas, zero-shot held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 6 fast and flagship SOTA LLMs (2,184 runs), Cohen's kappa expert rubric audit (N=200), and LaTeX/Word/PDF submission packages.",
+  "creators": [
+    {
+      "name": "Huang, Yingkun",
+      "affiliation": "Wenzhou Medical University"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "2.0.0",
+  "keywords": [
+    "single-cell RNA-seq",
+    "cell type annotation",
+    "neuro-symbolic AI",
+    "LLM agents",
+    "doublet detection",
+    "scDblFinder",
+    "bioinformatics"
+  ]
+}
