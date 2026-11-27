@@ -1,0 +1,180 @@
+{
+  "evaluation_accounting": {
+    "total_model_x_arch_x_case_evaluations": 2184,
+    "live_llm_evaluations": 1986,
+    "rule_generated_stage1_abstentions": 198,
+    "gated_cases_n": 33,
+    "gated_cases_sorted": [
+      "MT_003",
+      "MT_005",
+      "MT_007",
+      "MT_009",
+      "MT_011",
+      "MT_014",
+      "MT_015",
+      "MT_016",
+      "MT_019",
+      "MT_022",
+      "MT_023",
+      "MT_024",
+      "MT_029",
+      "MT_031",
+      "MT_036",
+      "MT_037",
+      "MT_039",
+      "MT_040",
+      "MT_041",
+      "MT_050",
+      "MT_051",
+      "MT_057",
+      "MT_058",
+      "MT_061",
+      "MT_063",
+      "MT_065",
+      "MT_067",
+      "MT_068",
+      "MT_080",
+      "MT_082",
+      "MT_087",
+      "MT_090",
+      "MT_091"
+    ],
+    "gated_valid_false_abstentions": [
+      "MT_007",
+      "MT_041"
+    ],
+    "passing_cases_n": 58
+  },
+  "counterfactual_table": [
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "tier": "Fast",
+      "arm3_actual": 0.8077,
+      "arm4_counterfactual_fixed_58": 0.9451,
+      "arm4_actual_rerun_58": 0.9505,
+      "delta_pure_hard_gate": 0.1374,
+      "gate_gain_31_neg_controls": 0.1538,
+      "gate_cost_2_valid_false_abs": -0.0165,
+      "delta_llm_reinvocation_58": 0.0055,
+      "delta_total_arm4_minus_arm3": 0.1429,
+      "p_perm_counterfactual_vs_arm3": 0.0013,
+      "passing58_n_improved": 2,
+      "passing58_n_regressed": 1,
+      "passing58_changed_cases": "MT_018(1.0->0.5); MT_032(0.5->1.0); MT_079(0.5->1.0)"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "tier": "Fast",
+      "arm3_actual": 0.8681,
+      "arm4_counterfactual_fixed_58": 0.956,
+      "arm4_actual_rerun_58": 0.956,
+      "delta_pure_hard_gate": 0.0879,
+      "gate_gain_31_neg_controls": 0.0989,
+      "gate_cost_2_valid_false_abs": -0.011,
+      "delta_llm_reinvocation_58": 0.0,
+      "delta_total_arm4_minus_arm3": 0.0879,
+      "p_perm_counterfactual_vs_arm3": 0.0199,
+      "passing58_n_improved": 1,
+      "passing58_n_regressed": 1,
+      "passing58_changed_cases": "MT_004(0.5->1.0); MT_028(1.0->0.5)"
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "tier": "Fast",
+      "arm3_actual": 0.9396,
+      "arm4_counterfactual_fixed_58": 0.9286,
+      "arm4_actual_rerun_58": 0.9615,
+      "delta_pure_hard_gate": -0.011,
+      "gate_gain_31_neg_controls": 0.0,
+      "gate_cost_2_valid_false_abs": -0.011,
+      "delta_llm_reinvocation_58": 0.033,
+      "delta_total_arm4_minus_arm3": 0.022,
+      "p_perm_counterfactual_vs_arm3": 1.0,
+      "passing58_n_improved": 6,
+      "passing58_n_regressed": 1,
+      "passing58_changed_cases": "MT_004(0.5->1.0); MT_032(0.5->1.0); MT_046(0.5->1.0); MT_052(0.5->1.0); MT_069(0.5->1.0); MT_084(1.0->0.5); MT_086(0.0->1.0)"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "tier": "SOTA",
+      "arm3_actual": 0.956,
+      "arm4_counterfactual_fixed_58": 0.9451,
+      "arm4_actual_rerun_58": 0.9615,
+      "delta_pure_hard_gate": -0.011,
+      "gate_gain_31_neg_controls": 0.0,
+      "gate_cost_2_valid_false_abs": -0.011,
+      "delta_llm_reinvocation_58": 0.0165,
+      "delta_total_arm4_minus_arm3": 0.0055,
+      "p_perm_counterfactual_vs_arm3": 1.0,
+      "passing58_n_improved": 3,
+      "passing58_n_regressed": 1,
+      "passing58_changed_cases": "MT_025(1.0->0.5); MT_032(0.5->1.0); MT_077(0.0->1.0); MT_084(0.5->1.0)"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "tier": "SOTA",
+      "arm3_actual": 0.978,
+      "arm4_counterfactual_fixed_58": 0.967,
+      "arm4_actual_rerun_58": 0.967,
+      "delta_pure_hard_gate": -0.011,
+      "gate_gain_31_neg_controls": 0.0,
+      "gate_cost_2_valid_false_abs": -0.011,
+      "delta_llm_reinvocation_58": 0.0,
+      "delta_total_arm4_minus_arm3": -0.011,
+      "p_perm_counterfactual_vs_arm3": 1.0,
+      "passing58_n_improved": 0,
+      "passing58_n_regressed": 0,
+      "passing58_changed_cases": "None"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "tier": "SOTA",
+      "arm3_actual": 0.8846,
+      "arm4_counterfactual_fixed_58": 0.9286,
+      "arm4_actual_rerun_58": 0.9121,
+      "delta_pure_hard_gate": 0.044,
+      "gate_gain_31_neg_controls": 0.0659,
+      "gate_cost_2_valid_false_abs": -0.022,
+      "delta_llm_reinvocation_58": -0.0165,
+      "delta_total_arm4_minus_arm3": 0.0275,
+      "p_perm_counterfactual_vs_arm3": 0.2932,
+      "passing58_n_improved": 1,
+      "passing58_n_regressed": 4,
+      "passing58_changed_cases": "MT_060(1.0->0.5); MT_070(1.0->0.5); MT_075(0.0->1.0); MT_077(1.0->0.0); MT_079(1.0->0.5)"
+    }
+  ],
+  "passing58_diffs": {
+    "DeepSeek V4.1 Flash": [
+      "MT_018(1.0->0.5)",
+      "MT_032(0.5->1.0)",
+      "MT_079(0.5->1.0)"
+    ],
+    "Claude Haiku 5.5": [
+      "MT_004(0.5->1.0)",
+      "MT_028(1.0->0.5)"
+    ],
+    "GLM 5.3 Flash": [
+      "MT_004(0.5->1.0)",
+      "MT_032(0.5->1.0)",
+      "MT_046(0.5->1.0)",
+      "MT_052(0.5->1.0)",
+      "MT_069(0.5->1.0)",
+      "MT_084(1.0->0.5)",
+      "MT_086(0.0->1.0)"
+    ],
+    "GPT-6.2 Sol": [
+      "MT_025(1.0->0.5)",
+      "MT_032(0.5->1.0)",
+      "MT_077(0.0->1.0)",
+      "MT_084(0.5->1.0)"
+    ],
+    "GPT-6.2 Astra": [],
+    "Claude Opus 5.5": [
+      "MT_060(1.0->0.5)",
+      "MT_070(1.0->0.5)",
+      "MT_075(0.0->1.0)",
+      "MT_077(1.0->0.0)",
+      "MT_079(1.0->0.5)"
+    ]
+  }
+}

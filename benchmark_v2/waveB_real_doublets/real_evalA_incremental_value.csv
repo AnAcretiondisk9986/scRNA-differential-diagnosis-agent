@@ -1,0 +1,8 @@
+stratum_key,stratum_label,n_clusters,scdbl_clust_050_alerts,scdbl_clust_030_alerts,stage1_guardrail_alerts,either_scdbl030_or_stage1_alerts,incremental_over_scdbl030,stage1_only_vs_scdbl030,scdbl030_only_vs_stage1,both_scdbl030_and_stage1,either_scdbl050_or_stage1_alerts,incremental_over_scdbl050,added_cluster_ids_over_030,scdbl030_only_cluster_ids,both_030_cluster_ids
+real_doublet_enriched_ge50,Doublets >=50%,3,1,3,3,3,0,0,0,3,3,2,,,GSE96583:res0.80_C14; GSE108313:res0.80_C10; GSE108313:res0.80_C9
+real_doublet_enriched_25_50,Doublets 25-50%,4,0,0,0,0,0,0,0,0,0,0,,,
+real_negative_lowqual_artifact,HTO-Neg / MT Artifacts,2,0,0,2,2,2,2,0,0,2,2,GSE108313:res0.80_C3; GSE108313:res0.80_C5,,
+real_mixed_cluster_stdres,Std-Res Mixed Clusters,4,1,1,3,3,2,2,0,1,3,2,GSE96583:res0.80_C12; GSE108313:res0.80_C12,,GSE96583:res0.80_C16
+other_cluster,Intermediate (15-24% Dbl),6,0,0,2,2,2,2,0,0,2,2,GSE96583:res0.80_C15; GSE108313:res0.80_C7,,
+pure_real_singlet,Singlet-Dominated Clusters,11,0,1,3,3,2,2,0,1,3,3,GSE96583:res0.80_C10; GSE96583:res0.80_C8,,GSE96583:res0.80_C11
+ALL_30_CLUSTERS,Total Flagged for Review (All 30),30,2,5,13,13,8,8,0,5,13,11,GSE96583:res0.80_C10; GSE96583:res0.80_C12; GSE96583:res0.80_C15; GSE96583:res0.80_C8; GSE108313:res0.80_C12; GSE108313:res0.80_C3; GSE108313:res0.80_C5; GSE108313:res0.80_C7,,GSE96583:res0.80_C11; GSE96583:res0.80_C14; GSE96583:res0.80_C16; GSE108313:res0.80_C10; GSE108313:res0.80_C9

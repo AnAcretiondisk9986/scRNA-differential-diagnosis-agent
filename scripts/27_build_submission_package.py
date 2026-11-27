@@ -66,7 +66,7 @@ AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
 EMAIL_USER, EMAIL_DOM = AUTHOR_EMAIL.split("@")
 SHORT_TITLE = "Neuro-Symbolic Guardrails for scRNA-seq Annotation"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
-VERSION_TAG = "v2.3.0"
+VERSION_TAG = "v2.3.1"
 
 TECTONIC_EXE = Path(os.environ.get("USERPROFILE", r"C:\Users\AnAcretiondisk")) / ".local" / "bin" / "tectonic.exe"
 
@@ -75,8 +75,8 @@ ELSEVIER_HIGHLIGHTS = [
     "Blinded 3-organ, 91-cluster scRNA-seq benchmark across 42 methods (3,822 calls).",
     "Passive LLMs and 6-model static consensus hallucinate on 81.8%-90.9% of doublets.",
     "Soft conflict alerts induce Tool-Alert Override Bias even in flagship LLMs (22.7%).",
-    "Frozen database-mined guardrails reach 0.912-0.967 pooled and up to 1.000 Liver.",
-    "Wet-lab PBMC res=0.80: 3/3 >=50% doublets, 2/2 artifacts, 0/4 25-50%, 72.7% spec.",
+    "Hard gating yields +0.044-0.137 pure gain in override models; 0.952-1.000 Liver.",
+    "PBMC res=0.80 vs scDblFinder(0.30): +0 >=50% dbl, +6 non-sng alerts, +2 sng FA.",
 ]
 for _h in ELSEVIER_HIGHLIGHTS:
     assert len(_h) <= 85, f"Highlight exceeds 85 chars ({len(_h)}): {_h}"
@@ -430,20 +430,20 @@ COVER_LETTER_MD = rf"""November 27, 2026
 Editor-in-Chief
 *Computers in Biology and Medicine* (Elsevier)
 
-**Manuscript Title:** Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation
+**Manuscript Title:** Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation
 
 Dear Editor-in-Chief,
 
-I am pleased to submit our original research manuscript, *"Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
+I am pleased to submit our original research manuscript, *"Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"*, for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine*.
 
-Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus frameworks. However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) evaluating 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines including 6-model static consensus; 2,184 blinded LLM runs with 0 API/JSON parse errors; 3,822 scored predictions), and further perform multi-detector benchmarking (`scDblFinder`, `Scrublet`, `scds`), donor-stratified validation across the 10 individual donors, and zero-retuning external cluster-gating validation on **28,814 real wet-lab PBMCs** from two orthogonal experimental doublet cohorts (genetic SNP Demuxlet `GSE96583` and antibody-oligo Cell Hashing `GSE108313`).
+Automated cell-type annotation in single-cell RNA sequencing (scRNA-seq) is rapidly shifting toward large language models (LLMs) such as GPTCelltype and multi-model consensus frameworks. However, existing evaluations predominantly test clean, unperturbed clusters and overlook whether passive LLMs or tool-using agents can abstain safely on heterotypic doublets, technical marker dropout, and dying-cell artifacts under strict blinding. In this work, we construct a globally blinded 3-organ human scRNA-seq stress-test benchmark ($N = 91$ clusters across Blood, Pancreas, and a held-out Liver cohort evaluated under frozen panel-mining rules; 21,801 cells across 10 donors) evaluating 42 method configurations (24 LLM arms across 6 fast and flagship models + 18 external/composite baselines including 6-model static consensus; 2,184 model $\times$ architecture $\times$ cluster evaluations comprising 1,986 live LLM executions with 0 API/JSON parse errors and 198 rule-generated Stage-1 abstentions; 3,822 scored predictions), and further perform multi-detector benchmarking (`scDblFinder`, `Scrublet`, `scds`), donor-stratified validation across the 10 individual donors, and a primary descriptive zero-retuning external cluster-gating assessment on **28,814 real wet-lab PBMCs** from two orthogonal experimental doublet cohorts (genetic SNP Demuxlet `GSE96583` and antibody-oligo Cell Hashing `GSE108313`).
 
 This study contributes four advances closely aligned with the scope of *Computers in Biology and Medicine*:
 
 1. **Failure of Passive Scaling and 6-Model Static Consensus on Doublets:** Both single-turn passive LLMs (0.670–0.753) and 6-model static consensus (0.736 majority vote, distinct from the multi-round iterative discussion protocol of mLLMCelltype) hallucinate single-cell labels on 81.8%–90.9% of in-silico heterotypic doublets, while entropy gating (0.670) induces 23.3% (14/60) false abstentions on valid clusters.
 2. **Characterization of Two Unrecognized Agentic Failure Modes:** Trace analysis and causal ablation uncover *Genome-Annotation Missingness Misattribution* (conflating missing reference-genome rows such as `TRAC` in hg19 with biological absence) and cross-tier *Tool-Alert Override Bias*, wherein even flagship models (Claude Opus 5.5: 22.7% [95% CI 7.8%–45.4%]; Claude Haiku 5.5: 40.9%; DeepSeek V4.1 Flash: 63.6%) rationalize away explicit deterministic doublet warnings.
-3. **Database-Mined Neuro-Symbolic Gating with Frozen-Rule Cross-Organ Transfer:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\text{{glob}}}} \le 0.10$, $\ge 3\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]), yields observed fast-tier scores of 0.951–0.962 alongside flagship scores of 0.912–0.967 (`Claude Opus 5.5`: 0.912, `GPT-6.2 Sol`: 0.962, `GPT-6.2 Astra`: 0.967; no formal tier-equivalence test conducted), and transfers under frozen rules to held-out Liver (0.952–1.000; 54-comparison cluster-blocked permutation FDR $q \le 0.0024$ vs. all four classical baselines and 6-model static consensus, invariant under strict-synonym sensitivity checks).
-4. **Multi-Detector Complementarity, Routine Unsupervised Wet-Lab Validation, and Exploratory Tool #5 Review Indicator:** Head-to-head against `scDblFinder`, `Scrublet`, and `scds`, frozen symbolic gating catches asymmetric-UMI/solid-organ doublets and 100% of noise/MT controls on the 91-cluster suite, retains 98.2% (53/54) within-donor doublet recall in donor-stratified validation across the 10 individual donors (while candidly quantifying solid-organ single-donor ambient RNA effects at 72.5% [50/69] valid specificity; 75.3% [58/77] pooled with Blood PBMC), and generalizes without retuning to `GSE96583` Demuxlet and `GSE108313` Cell Hashing PBMCs: across all 30 routine unsupervised `res = 0.80` clusters, frozen gating detects 100.0% (3/3) of $\ge 50\%$ doublet clusters and 100.0% (2/2) of real HTO-negative/MT artifacts (vs. 1/3 and 0/2 for default statistical detectors), while transparently documenting operating limits on 25%–50% doublet clusters (0/4), pure-singlet specificity (72.7% [8/11] vs. 100.0% [11/11] for default droplet detectors), and mixed-partner Louvain doublet clouds (1/5 vs. 5/5). For Stage-1-flagged clusters, our ambient-robust co-expression diagnostic (Tool #5) serves strictly as an exploratory manual-review indicator (never for automated cluster deletion), achieving synthetic AUROC 0.985 and 3/4 real solid-organ Louvain specificity while exhibiting 0/1 Stage-1-flagged and 6/10 (60.0%; 40.0% false-doublet flags) blind Jaccard-deduplicated specificity on real PBMC coarse singlet mixtures.
+3. **Database-Mined Neuro-Symbolic Gating with Fixed-Output Counterfactual Attribution:** Dynamically mining tissue-adaptive mutually exclusive lineage panels from CellMarker 2.0 and PanglaoDB ($u_{{\text{{glob}}}} \le 0.10$, $\ge 3\times$ exclusivity, zero manually curated lineage marker-gene lists) and enforcing a deterministic Stage-1 guardrail eliminates alert overrides across all six tested backbones (0/31 negative-control hallucinations; doublet recall 100.0% [95% CI 84.6%–100.0%]; pooled 0.912–0.967; held-out Liver 0.952–1.000; 54-comparison cluster-blocked permutation FDR $q \le 0.0024$ vs. all four classical baselines and 6-model static consensus). A fixed-output counterfactual audit separating Stage-1 rules on the 33 gated clusters from LLM re-invocation on the 58 passing clusters verifies pure deterministic gating gains of $+0.044$ to $+0.137$ in override-prone models (`DeepSeek`, `Haiku`, `Opus`) versus $-0.011$ (1 valid false abstention) in zero-override models (`GLM`, `Sol`, `Astra`).
+4. **Incremental External Value Over Droplet QC & Exploratory Tool #5 Review Indicator:** Across all 30 routine unsupervised `res = 0.80` real wet-lab PBMC clusters (`GSE96583` Demuxlet + `GSE108313` Cell Hashing; labels used exclusively for post hoc evaluation stratification and never to modify frozen panels, thresholds, Stage-1 alerts, or the Tool #5 cutoff), Stage-1 gating detects 3/3 $\ge 50\%$ doublet clusters, 2/2 HTO-negative/MT artifacts, and 0/4 moderate 25%–50% doublet clusters, with 8/11 (72.7%) specificity on singlet-dominated clusters. Directly quantifying incremental value over cluster-aggregated `scDblFinder` (paper-defined 0.30 threshold), Stage 1 adds 0 extra $\ge 50\%$ doublet clusters while flagging 6 extra non-singlet anomalies/mixtures (+2 artifacts, +2 mixed, +2 intermediate) alongside 2 extra singlet-dominated false alerts (+8 total clusters for manual review), clearly defining the anomaly-versus-review-cost trade-off. Tool #5 remains strictly an exploratory manual-review indicator (not validated for automated deletion).
 
 We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The manuscript is submitted to *Computers in Biology and Medicine* under the subscription (non-APC) publication track. This study exclusively analyzes de-identified, publicly available human scRNA-seq cohorts (10x Genomics PBMC 3k, NCBI GEO GSE84133, EMBL-EBI E-HCAD-9, NCBI GEO GSE96583, NCBI GEO GSE108313), requiring no new institutional review board approval. The author declares no competing financial or personal interests. All source code, frozen tool definitions (`bio_tools.py` v2.2), SHA-256 provenance manifests, raw LLM audit traces, and reproducible scripts are openly archived under the MIT License at {REPO_URL}/releases/tag/{VERSION_TAG} (release `{VERSION_TAG}`).
 
@@ -602,6 +602,10 @@ def parse_inline_ast(text: str) -> List[dict]:
 
     while i < n:
         ch = text[i]
+        if ch == "\\" and i + 1 < n and text[i + 1] in ("*", "_", "`", "$"):
+            buf.append(text[i + 1])
+            i += 2
+            continue
         if ch == "$" and (i == 0 or text[i - 1] != "\\"):
             end = text.find("$", i + 1)
             if end != -1:
@@ -630,6 +634,9 @@ def parse_inline_ast(text: str) -> List[dict]:
             found = -1
             while j < n:
                 cj = text[j]
+                if cj == "\\" and not in_m and not in_c and j + 1 < n and text[j + 1] in ("*", "_", "`", "$"):
+                    j += 2
+                    continue
                 if cj == "`" and not in_m:
                     in_c = not in_c
                 elif cj == "$" and not in_c:
@@ -886,6 +893,13 @@ def format_display_math_latex(
     return out
 
 
+def _is_table_note_block(blocks: List[dict], idx: int) -> bool:
+    if idx >= len(blocks) or blocks[idx]["type"] != "para":
+        return False
+    t = blocks[idx]["text"].strip()
+    return t.startswith("*") and not t.startswith("**") and t.endswith("*")
+
+
 def table_to_latex(
     header: List[str],
     aligns: List[str],
@@ -895,6 +909,7 @@ def table_to_latex(
     landscape: bool = False,
     twocol_star: bool = False,
     table_tag: Optional[str] = None,
+    note_md: Optional[str] = None,
 ) -> str:
     ncols = len(header)
     col_spec = "".join("r" if a == "right" else ("c" if a == "center" else "l") for a in aligns)
@@ -920,7 +935,11 @@ def table_to_latex(
         padded = row + [""] * (ncols - len(row))
         if any("4. Guardrail" in c for c in padded) and idx > 0 and not any("4. Guardrail" in c for c in rows[idx - 1]):
             lines.append(r"\midrule")
-        if padded and ("**Total**" in padded[0] or "**Pooled Total**" in padded[0]):
+        if padded and (
+            "**Total**" in padded[0]
+            or padded[0].startswith("**Total ")
+            or ("**Pooled Total**" in padded[0] and (idx == 0 or "**Pooled Total**" not in rows[idx - 1][0]))
+        ):
             lines.append(r"\midrule")
         row_tex = " & ".join(md_inline_to_latex(c, allow_citations=False, de_ai=False, in_table=True) for c in padded[:ncols])
         lines.append(row_tex + r" \\")
@@ -928,6 +947,12 @@ def table_to_latex(
     lines.append(r"\end{tabular}%")
     lines.append(r"}%")
     lines.append(r"\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi")
+    if note_md:
+        note_sz = r"\scriptsize" if landscape else r"\footnotesize"
+        lines.append(r"\par\vspace{4pt}")
+        lines.append(r"\begin{minipage}{\linewidth}" + note_sz + r"\raggedright")
+        lines.append(md_inline_to_latex(note_md, allow_citations=False, de_ai=False, in_table=True))
+        lines.append(r"\end{minipage}")
     lines.append(r"\end{" + env + "}")
     if landscape and not twocol_star:
         lines.append(r"\end{landscape}")
@@ -1058,6 +1083,7 @@ def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str
             cap = re.sub(r"^\*\*Table\s+\d+\.\s*", "", b["text"])
             cap = re.sub(r"\*\*$", "", cap).strip()
             tb = body_blocks[i + 1]
+            note_md = body_blocks[i + 2]["text"].strip() if _is_table_note_block(body_blocks, i + 2) else None
             tex.append(
                 table_to_latex(
                     tb["header"],
@@ -1067,10 +1093,11 @@ def render_body_latex(body_blocks: List[dict], main_figs: List[dict], style: str
                     f"tab:table{table_num}",
                     landscape=(not is_twocol and len(tb["header"]) >= 11),
                     twocol_star=is_twocol,
+                    note_md=note_md,
                 )
             )
             tex.append("")
-            i += 2
+            i += 3 if note_md else 2
             continue
 
         if b["type"] == "para":
@@ -1267,6 +1294,9 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                     s_num = int(m_ts.group(1))
                     cap = re.sub(r"^Table\s+S\d+\.\s*", "", ht).strip()
                     tb = supp_blocks[i + 1]
+                    note_md = supp_blocks[i + 2]["text"].strip() if _is_table_note_block(supp_blocks, i + 2) else None
+                    if s_num == 11:
+                        stex.append(r"\clearpage")
                     stex.append(
                         table_to_latex(
                             tb["header"],
@@ -1277,10 +1307,11 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                             landscape=ht.startswith(("Table S3", "Table S6", "Table S7", "Table S8", "Table S9", "Table S10")),
                             twocol_star=False,
                             table_tag=f"S{s_num}",
+                            note_md=note_md,
                         )
                     )
                     stex.append("")
-                    i += 2
+                    i += 3 if note_md else 2
                     continue
                 else:
                     if m_ts:
@@ -1291,6 +1322,9 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
             elif b["level"] == 4:
                 if i + 1 < len(supp_blocks) and supp_blocks[i + 1]["type"] == "table":
                     tb = supp_blocks[i + 1]
+                    note_md = supp_blocks[i + 2]["text"].strip() if _is_table_note_block(supp_blocks, i + 2) else None
+                    if cur_sub_table_num == 10 and cur_sub_idx > 0:
+                        stex.append(r"\clearpage")
                     letter = chr(ord("A") + cur_sub_idx)
                     cur_sub_idx += 1
                     tag = f"S{cur_sub_table_num}{letter}" if cur_sub_table_num else f"Ssub{cur_sub_idx}"
@@ -1304,10 +1338,11 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
                             landscape=False,
                             twocol_star=False,
                             table_tag=tag,
+                            note_md=note_md,
                         )
                     )
                     stex.append("")
-                    i += 2
+                    i += 3 if note_md else 2
                     continue
                 else:
                     stex.append(r"\subsubsection*{" + md_inline_to_latex(ht, allow_citations=False, de_ai=False) + "}")
@@ -1377,7 +1412,7 @@ def build_elsarticle_package(main_blocks: List[dict], supp_blocks: List[dict], m
 ## Included Files
 - `manuscript_elsarticle.tex`: Official Elsevier review submission (`preprint,12pt,number,sort&compress` with line numbers & Highlights).
 - `manuscript_elsarticle_twocol.tex`: Official Elsevier published two-column journal proof (`final,5p,times,twocolumn`).
-- `supplementary_elsarticle.tex`: Supplementary Methods S1–S4, Tables S1–S10, and Figures S1–S3.
+- `supplementary_elsarticle.tex`: Supplementary Methods S1–S4, Tables S1–S11, and Figures S1–S3.
 - `references.bib`: 23 verified DOI BibTeX entries (`elsarticle-num`).
 - `figures/`: 300-DPI PNGs (`Fig1.png`–`Fig7.png`, `FigS1.png`, `FigS2.png`, `FigS3A.png`, `FigS3B.png`).
 - Pre-compiled PDFs generated locally via Tectonic (XeTeX + BibTeX): `manuscript_elsarticle.pdf`, `manuscript_elsarticle_twocol.pdf`, `supplementary_elsarticle.pdf`.
@@ -1504,6 +1539,7 @@ def _add_math_runs_docx(para, expr: str, bold: bool, font_size: float):
     s = s.replace(r"\Delta", "Δ").replace(r"\kappa", "κ").replace(r"\rho", "ρ")
     s = s.replace(r"\tau", "τ").replace(r"\varepsilon", "ε").replace(r"\mid", "|")
     s = s.replace(r"\alpha", "α").replace(r"\beta", "β").replace(r"\gamma", "γ").replace(r"\delta", "δ")
+    s = s.replace(r"\dagger", "†").replace(r"\ast", "*")
     s = s.replace(r"\max", "max").replace(r"\sum", "Σ")
     while r"\frac{" in s:
         idx = s.find(r"\frac{")
@@ -1522,7 +1558,7 @@ def _add_math_runs_docx(para, expr: str, bold: bool, font_size: float):
         s = s[:idx] + f"[{num}] / [{den}]" + s[end:]
     s = re.sub(r"\\(?:text|mathrm)\{([^}]*)\}", r"\1", s)
     s = s.replace(r"\log", "log")
-    tok_re = re.compile(r"(_\{[^}]+\}|\^\{[^}]+\}|_[A-Za-z0-9]+|\^[A-Za-z0-9\+\-]+)")
+    tok_re = re.compile(r"(_\{[^}]+\}|\^\{[^}]+\}|_[A-Za-z0-9]+|\^[A-Za-z0-9\+\-\*†]+)")
     pos = 0
     for m in tok_re.finditer(s):
         if m.start() > pos:
@@ -2029,6 +2065,13 @@ def validate_latex(tex_str: str, name: str, bib_str: str, base_dir: Path):
         errors.append(f"{name}: mismatched environments")
     if "**" in tex_str:
         errors.append(f"{name}: stray '**'")
+    if r"\textbackslash" in tex_str:
+        errors.append(f"{name}: visible '\\textbackslash' escape residue")
+    for lno, ln in enumerate(tex_str.splitlines(), 1):
+        if re.search(r"\\textit\{\\textbackslash|\{\\textbackslash", ln):
+            errors.append(f"{name}: TeX escape leak on L{lno}")
+        if re.search(r"[.)]\*\s*$", ln):
+            errors.append(f"{name}: dangling trailing markdown '*' on L{lno}")
     bib_keys_defined = set(re.findall(r"@\w+\{([^,]+),", bib_str))
     for grp in re.findall(r"\\cite\{([^}]+)\}", tex_str):
         for k in grp.split(","):

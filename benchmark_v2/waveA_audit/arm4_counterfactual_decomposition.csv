@@ -1,0 +1,7 @@
+model,tier,arm3_actual,arm4_counterfactual_fixed_58,arm4_actual_rerun_58,delta_pure_hard_gate,gate_gain_31_neg_controls,gate_cost_2_valid_false_abs,delta_llm_reinvocation_58,delta_total_arm4_minus_arm3,p_perm_counterfactual_vs_arm3,passing58_n_improved,passing58_n_regressed,passing58_changed_cases
+DeepSeek V4.1 Flash,Fast,0.8077,0.9451,0.9505,0.1374,0.1538,-0.0165,0.0055,0.1429,0.0013,2,1,MT_018(1.0->0.5); MT_032(0.5->1.0); MT_079(0.5->1.0)
+Claude Haiku 5.5,Fast,0.8681,0.956,0.956,0.0879,0.0989,-0.011,0.0,0.0879,0.0199,1,1,MT_004(0.5->1.0); MT_028(1.0->0.5)
+GLM 5.3 Flash,Fast,0.9396,0.9286,0.9615,-0.011,0.0,-0.011,0.033,0.022,1.0,6,1,MT_004(0.5->1.0); MT_032(0.5->1.0); MT_046(0.5->1.0); MT_052(0.5->1.0); MT_069(0.5->1.0); MT_084(1.0->0.5); MT_086(0.0->1.0)
+GPT-6.2 Sol,SOTA,0.956,0.9451,0.9615,-0.011,0.0,-0.011,0.0165,0.0055,1.0,3,1,MT_025(1.0->0.5); MT_032(0.5->1.0); MT_077(0.0->1.0); MT_084(0.5->1.0)
+GPT-6.2 Astra,SOTA,0.978,0.967,0.967,-0.011,0.0,-0.011,0.0,-0.011,1.0,0,0,None
+Claude Opus 5.5,SOTA,0.8846,0.9286,0.9121,0.044,0.0659,-0.022,-0.0165,0.0275,0.2932,1,4,MT_060(1.0->0.5); MT_070(1.0->0.5); MT_075(0.0->1.0); MT_077(1.0->0.0); MT_079(1.0->0.5)

@@ -1,10 +1,10 @@
 # scRNA-Differential-Diagnosis-Agent
 
-**Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation**
+**Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release: v2.3.0](https://img.shields.io/badge/Release-v2.3.0-blue.svg)](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release: v2.3.1](https://img.shields.io/badge/Release-v2.3.1-blue.svg)](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1)
 
-> **Overview**: An open-source, reproducible scRNA-seq cell-type annotation benchmark and lightweight **Pi Agent** neuro-symbolic framework spanning **3 human organs (`N = 91` globally blinded clusters: Blood PBMC 3k, Baron 2016 Pancreas, and frozen-rule held-out MacParland 2018 Liver)** across **42 methods** (**6 fast and flagship LLM backbones × 4 architectures = `2,184` agent runs with `0` API/JSON parse errors**, **4 classical baselines**, **2 6-model static consensus rules**, and **12 `scDblFinder`+Passive pipelines**; `3,822` scored predictions), alongside **multi-detector comparisons (`scDblFinder`, `Scrublet`, `scds`)**, **donor-stratified validation (10 donors)**, and **zero-retuning external cluster-gating validation on `28,814` wet-lab PBMCs** (`GSE96583` genetic Demuxlet & `GSE108313` antibody-oligo Cell Hashing).
+> **Overview**: An open-source, reproducible scRNA-seq cell-type annotation benchmark and lightweight **Pi Agent** neuro-symbolic framework spanning **3 human organs (`N = 91` globally blinded clusters: Blood PBMC 3k, Baron 2016 Pancreas, and frozen-rule held-out MacParland 2018 Liver)** across **42 methods** (**6 fast and flagship LLM backbones × 4 architectures = `2,184` model × architecture × cluster evaluations [`1,986` live LLM executions with `0` API/JSON parse errors + `198` rule-generated Stage-1 abstentions]**, **4 classical baselines**, **2 6-model static consensus rules**, and **12 `scDblFinder`+Passive pipelines**; `3,822` scored predictions), alongside **fixed-output Arm 4 counterfactual attribution**, **multi-detector comparisons (`scDblFinder`, `Scrublet`, `scds`)**, **donor-stratified validation (10 donors)**, and a **primary descriptive zero-retuning external cluster-gating assessment on `28,814` wet-lab PBMCs** (`GSE96583` genetic Demuxlet & `GSE108313` antibody-oligo Cell Hashing; experimental labels used strictly for post hoc evaluation stratification).
 
 ---
 
@@ -16,11 +16,11 @@ Static scRNA-seq annotation methods and passive single-turn LLMs (`GPTCelltype` 
 2. **Genome-Annotation Missingness Misattribution (`TRAC` in hg19)**: Agentic LLMs querying absence of canonical negative markers misattribute reference-genome omissions (`0` rows in PBMC 3k `hg19`) to biological absence. Adding explicit `NOT_IN_DATASET_GENOME` vs. biological `ABSENT` reporting eliminates false `TRAC` citations (`3/3 -> 0/3`), yet fails to stop doublet overrides (`3/6 = 50%`) because abundant background lineages attenuate differential detection (`pct_out(CD3D) = 52%`, capping `diff_pct <= 0.32`).
 3. **Cross-Model & Cross-Tier *Tool-Alert Override Bias***: When deterministic lineage-conflict alerts are provided as soft prompt hints (Arm 3), LLMs across **both Fast and Flagship tiers** rationalize away explicit `doublet_conflict_alert: true` flags (`DeepSeek V4.1 Flash: 63.6%`, `Claude Haiku 5.5: 40.9%`, **`Claude Opus 5.5: 22.7%`**). Programmatic Stage-1 symbolic gating (**Arm 4 Neuro-Symbolic Guardrail**) enforces **`0.0%` override (`0/22` doublets, `0/9` noise/MT)** model-agnostically while cutting tool calls by 18%–28%, latency by 33%–40%, and token usage by 37%–44%.
 4. **Database-Mined Tissue-Adaptive Lineage Panels (`bio_tools.py` v2.2 Frozen)**: Dynamically mined from `CellMarker 2.0` + `PanglaoDB` with zero manually curated lineage marker-gene lists (`u_glob <= 0.10`, `>= 3×` cross-compartment exclusivity over predefined organ compartment schemas), transferring under frozen rules to held-out human **Liver** with **`100%` doublet recall (`8/8`), `100%` noise recall (`3/3`), and `100%` valid specificity (`20/20`)** across `125/180` retrospective hyperparameter grid configurations (`median 95.6%`, `97.8% >= 90%`).
-5. **Multi-Detector Complementarity, Wet-Lab External Validation (`res = 0.80`), & Exploratory Tool #5 Review Indicator**: Across `28,814` real wet-lab PBMCs (`GSE96583` Demuxlet + `GSE108313` Cell Hashing, zero retuning, cluster-level symbolic gating), across all 30 standard unsupervised `res = 0.80` clusters, frozen gating detected **`3/3` (`100.0%`)** of `>= 50%` doublet clusters and **`2/2` (`100.0%`)** of HTO-negative/MT artifacts (vs. `1/3` and `0/2` for default `scDblFinder`/`Scrublet`/`scds`), while exposing concrete operational boundaries: **`0/4` (`0.0%`)** on `25%–50%` doublet-enriched clusters, **`8/11` (`72.7%`)** pure-singlet specificity (vs. `11/11` for default droplet detectors), and **`1/5`** vs. **`5/5`** on mixed-partner Louvain doublet clouds. **Tool #5** (ambient-robust intracellular conditional co-expression) functions strictly as an **exploratory manual-review indicator** (`FLAG_PHYSICAL_DOUBLET` for manual inspection vs. `FLAG_UNDERCLUSTER_MIXTURE` for re-clustering review; never for automated cluster deletion), achieving `AUROC = 0.985` on synthetic mixtures and `3/4` on real solid-organ Louvain mixtures, but `0/1` Stage-1-flagged specificity and `6/10` (`60.0%`, `40.0%` false-doublet flags) blind Jaccard-deduplicated specificity on real PBMC coarse singlet mixtures.
+5. **Incremental External Value Over Droplet QC (`res = 0.80`) & Exploratory Tool #5 Review Indicator**: Across `28,814` real wet-lab PBMCs (`GSE96583` Demuxlet + `GSE108313` Cell Hashing, zero retuning, primary descriptive analysis across all 30 standard unsupervised `res = 0.80` clusters), frozen gating detected **`3/3` (`100.0%`)** of `>= 50%` doublet clusters and **`2/2` (`100.0%`)** of HTO-negative/MT artifacts while exposing clear operating boundaries: **`0/4` (`0.0%`)** on `25%–50%` doublet-enriched clusters, **`8/11` (`72.7%`)** specificity on singlet-dominated clusters (experimental doublet fraction `< 15%` and dominant compartment `>= 85%`), and **`1/5`** vs. **`5/5`** on mixed-partner Louvain doublet clouds. Directly relative to cluster-aggregated `scDblFinder` (paper-defined `0.30` threshold; `5/30` clusters flagged), adding Stage-1 gating adds **`+0`** additional `>= 50%` doublet clusters while flagging **`+6`** extra non-singlet anomalies/mixtures (`+2` artifacts, `+2` mixed, `+2` intermediate 15%–24% clusters) alongside **`+2`** extra singlet-dominated false alerts (`+8` total clusters for manual review). **Tool #5** remains strictly an **exploratory manual-review indicator** (not validated for automated deletion), with `40.0%` blind Jaccard-deduplicated false-doublet flags on real PBMC coarse singlet mixtures.
 
 ---
 
-## 2. Main Multi-Organ Benchmark Results (`N = 91`, 6 Models, 2,184 LLM Runs)
+## 2. Main Multi-Organ Benchmark Results (`N = 91`, 6 Models, 2,184 Evaluations: 1,986 Live LLM + 198 Rule-Gated)
 
 ![3-Organ Blinded Benchmark across 6 Models](benchmark_v2/multitissue_main_figure.png)
 
@@ -73,11 +73,11 @@ All 42 methods (`3,822` scored predictions) were evaluated under a **`0 / 0.5 / 
 ```text
 ├── LICENSE                                  # MIT License
 ├── README.md
-├── CITATION.cff / .zenodo.json              # Machine-readable citation & Zenodo metadata (v2.3.0)
+├── CITATION.cff / .zenodo.json              # Machine-readable citation & Zenodo metadata (v2.3.1)
 ├── pi-bio-run.ps1                           # Isolated Pi launcher (PI_CODING_AGENT_DIR=.pi-bio-agent)
 ├── manuscript/
-│   ├── manuscript_draft.md                  # Full IMRaD manuscript (v2.3.0)
-│   ├── supplementary_materials.md           # Supplementary Methods S1–S4, Tables S1–S10, Figures S1–S3
+│   ├── manuscript_draft.md                  # Full IMRaD manuscript (v2.3.1)
+│   ├── supplementary_materials.md           # Supplementary Methods S1–S4, Tables S1–S11, Figures S1–S3
 │   └── submission/                          # Compiled LaTeX (elsarticle + bioRxiv), PDFs, Word docs, ZIPs
 ├── tools/
 │   ├── bio_tools.py                         # Frozen v2.2 database-mined SQLite bioinformatics CLI
@@ -102,7 +102,8 @@ All 42 methods (`3,822` scored predictions) were evaluated under a **`0 / 0.5 / 
 │   ├── 29_donor_and_real_underclustering.R  # Donor-stratified validation (10 donors) & real Louvain mixtures
 │   ├── 30a–30_*                             # Multi-detector (scDblFinder, Scrublet, scds) 91-cluster suite
 │   ├── 31a–32_*                             # Wet-lab external validation (GSE96583 & GSE108313) & Fig 7
-│   └── 33_v23_real_res08_and_tool5_audit.R  # Unsupervised res=0.80 summary & symmetric Tool #5 audit
+│   ├── 33_v23_real_res08_and_tool5_audit.R  # Unsupervised res=0.80 summary & symmetric Tool #5 audit
+│   └── 34_v231_incremental_and_counterfactual_audit.py  # PBMC incremental value & Arm 4 counterfactual audit
 ├── benchmark/                               # Phase 1 PBMC 3k 27-case data, P0-3 ablation, scores & plots
 ├── benchmark_v2/                            # Phase 2 3-organ 91-case runs, waveA/waveB audits, CSVs/PNGs
 └── results/                                 # PBMC 3k canonical UMAP/DotPlot figures & marker tables
@@ -157,6 +158,7 @@ python scripts/28_waveA_statistical_audit.py
 Rscript --vanilla scripts/29_donor_and_real_underclustering.R
 Rscript --vanilla scripts/31_eval_real_experimental_doublets.R
 Rscript --vanilla scripts/33_v23_real_res08_and_tool5_audit.R
+python scripts/34_v231_incremental_and_counterfactual_audit.py
 Rscript --vanilla scripts/24_plot_p1_robustness_figures.R
 Rscript --vanilla scripts/24b_plot_scdblfinder_comparison.R
 Rscript --vanilla scripts/25_plot_main_multitissue_figure.R
@@ -164,12 +166,12 @@ Rscript --vanilla scripts/32_plot_fig7_real_doublets.R
 python scripts/27_build_submission_package.py
 ```
 
-### Manuscript & Ready-to-Submit Packages (`v2.3.0`)
+### Manuscript & Ready-to-Submit Packages (`v2.3.1`)
 * **Markdown Drafts**: `manuscript/manuscript_draft.md` & `manuscript/supplementary_materials.md`
 * **Official Elsevier LaTeX (`elsarticle`)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex` single-column review + `manuscript_elsarticle_twocol.tex` 5p two-column journal proof + `supplementary_elsarticle.tex` + `references.bib` + Tectonic-compiled PDFs)
 * **Official HenriquesLab `bioRxiv` Two-Column LaTeX**: `manuscript/submission/biorxiv_latex/` (`zHenriquesLab-StyleBioRxiv.cls`, `zHenriquesLab-StyleBib.bst`, `manuscript_biorxiv.tex`) -> compiled PDFs in `manuscript/submission/biorxiv_preprint/`
 * **Elsevier Word (`.docx`)**: `manuscript/submission/word_elsevier/` (`Title_Page.docx`, `Highlights.docx`, `Manuscript_Elsevier.docx`, `Supplementary_Materials_Elsevier.docx`, `Cover_Letter_CBM.docx`)
-* **Release Archive (`v2.3.0`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.0](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.0)
+* **Release Archive (`v2.3.1`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1)
 
 ---
 

@@ -14,7 +14,7 @@
 \journal{Computers in Biology and Medicine}
 \begin{document}
 \begin{frontmatter}
-\title{Supplementary Materials: Neuro-Symbolic Guardrails Prevent Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation}
+\title{Supplementary Materials: Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation}
 \author[1]{Yingkun Huang\corref{cor1}}
 \ead{HuangYingkun0822@wmu.edu.cn}
 \cortext[cor1]{Corresponding author.}
@@ -41,12 +41,12 @@ For each organ $T \in \{\text{Blood}, \text{Pancreas}, \text{Liver}, \text{Lung}
 
 \subsection*{S2. Sandbox Blinding, Tool Protocol, Prompts, and Method-Count Accounting}
 
-All LLM runs executed in an isolated Pi Agent (v1.6.1, Node v24.14.1) via {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} with {\ttfamily\small --no-builtin-tools --no-extensions --no-session --no-context-files --no-skills --no-mcp -e tools/bio\_\allowbreak{}extension.ts}, disabling filesystem, shell, and web access. Four read-only tools are exposed: {\ttfamily\small search\_\allowbreak{}db(genes, tissue)}, {\ttfamily\small query\_\allowbreak{}expr(case\_\allowbreak{}id, genes)} (returning {\ttfamily\small avg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small bg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small pct\_\allowbreak{}in}, {\ttfamily\small pct\_\allowbreak{}out}, {\ttfamily\small diff\_\allowbreak{}pct}, and {\ttfamily\small NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME} via {\ttfamily\small dataset\_\allowbreak{}genes}), {\ttfamily\small top\_\allowbreak{}genes(case\_\allowbreak{}id, by, limit)}, and {\ttfamily\small screen\_\allowbreak{}lineage\_\allowbreak{}panel(case\_\allowbreak{}id, tissue)}. Exact verbatim system prompts (PASSIVE\_SYSTEM, AGENTIC\_SYSTEM, AGENTIC\_PANEL\_SYSTEM) are version-locked in {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 34--94, SHA-256 8873b0e5...). All 24 LLM runs executed on 2026-11-27 under provider default sampling parameters (OpenAI-compatible openai-completions endpoints; context windows 200k--256k, max output tokens 32,768 for flagship endpoints) with 0 API failures and 0 JSON parse errors across all 2,184 runs.
+All LLM evaluations executed in an isolated Pi Agent (v1.6.1, Node v24.14.1) via {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} with {\ttfamily\small --no-builtin-tools --no-extensions --no-session --no-context-files --no-skills --no-mcp -e tools/bio\_\allowbreak{}extension.ts}, disabling filesystem, shell, and web access. Four read-only tools are exposed: {\ttfamily\small search\_\allowbreak{}db(genes, tissue)}, {\ttfamily\small query\_\allowbreak{}expr(case\_\allowbreak{}id, genes)} (returning {\ttfamily\small avg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small bg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small pct\_\allowbreak{}in}, {\ttfamily\small pct\_\allowbreak{}out}, {\ttfamily\small diff\_\allowbreak{}pct}, and {\ttfamily\small NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME} via {\ttfamily\small dataset\_\allowbreak{}genes}), {\ttfamily\small top\_\allowbreak{}genes(case\_\allowbreak{}id, by, limit)}, and {\ttfamily\small screen\_\allowbreak{}lineage\_\allowbreak{}panel(case\_\allowbreak{}id, tissue)}. Exact verbatim system prompts (PASSIVE\_SYSTEM, AGENTIC\_SYSTEM, AGENTIC\_PANEL\_SYSTEM) are version-locked in {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 34--94, SHA-256 8873b0e5...). All 24 model $\times$ architecture arms executed on 2026-11-27 under provider default sampling parameters (OpenAI-compatible openai-completions endpoints; context windows 200k--256k, max output tokens 32,768 for flagship endpoints) with 0 API failures and 0 JSON parse errors across all 1,986 live LLM executions.
 
 \textbf{Exact Accounting of 42 Methods and 3,822 Scored Predictions:}
 
 \begin{itemize}
-  \item \textbf{24 LLM Arms (2,184 predictions):} 6 LLM backbones (DeepSeek V4.1 Flash, Claude Haiku 5.5, GLM 5.3 Flash, GPT-6.2 Sol, GPT-6.2 Astra, Claude Opus 5.5) $\times$ 4 progressive architectures (Arm 1 Passive, Arm 2 Agentic Free, Arm 3 Agentic+Panel Soft, Arm 4 Neuro-Symbolic Guardrail) $\times$ 91 clusters.
+  \item \textbf{24 LLM Arms (2,184 model $\times$ architecture $\times$ cluster evaluations):} 6 LLM backbones (DeepSeek V4.1 Flash, Claude Haiku 5.5, GLM 5.3 Flash, GPT-6.2 Sol, GPT-6.2 Astra, Claude Opus 5.5) $\times$ 4 progressive architectures (Arm 1 Passive, Arm 2 Agentic Free, Arm 3 Agentic+Panel Soft, Arm 4 Neuro-Symbolic Guardrail) $\times$ 91 clusters, explicitly comprising 1,986 live LLM executions (6 models $\times$ [91 Arm 1 + 91 Arm 2 + 91 Arm 3 + 58 Arm 4 Stage-2 passing clusters]) plus 198 rule-generated Stage-1 deterministic abstentions (6 models $\times$ 33 Stage-1-gated clusters: 22 doublets + 9 noise/MT controls + 2 valid false abstentions MT\_007 and MT\_041) returned directly by {\ttfamily\small bio\_\allowbreak{}tools.py} without invoking an LLM (Supplementary Table S11).
   \item \textbf{18 External \& Composite Baselines (1,638 predictions):} 4 classical methods (CellMarker 2.0 FDR, PanglaoDB FDR, SingleR HPCA, SingleR Blueprint) + 2 6-model static consensus rules (Majority Vote, Entropy H >= 0.9, aggregating single-turn Arm 1 passive predictions rather than multi-round mLLMCelltype discussion) + 12 scDblFinder+Passive pipelines (2 scDblFinder modes [Unsupervised 1c, Cluster-Aware 1d] $\times$ 6 LLM backbones) $\times$ 91 clusters.
   \item \textbf{Grand Total:} $(24 + 18) \times 91 = 42 \times 91 = 3,822$ scored predictions.
 \end{itemize}
@@ -337,7 +337,7 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S6}
-\caption{Leakage \& Freeze Provenance Manifest, Run Metadata, Latency, and Token Footprint (2,184 LLM Runs)}
+\caption{Leakage \& Freeze Provenance Manifest, Run Metadata, Latency, and Token Footprint (2,184 Model $\times$ Architecture $\times$ Cluster Evaluations: 1,986 Live LLM + 198 Rule-Gated)}
 \label{tab:S6}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -347,7 +347,7 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \textbf{Model Backbone (Provider / ID)} & \textbf{Context / Max Out} & \textbf{Arm 1 Mean Sec (Total Tok)} & \textbf{Arm 3 Mean Sec (Total Tok)} & \textbf{Arm 4 Mean Sec (Total Tok)} & \textbf{Arm 3 $\rightarrow$ Arm 4 Latency / Token Delta} & \textbf{API / JSON Parse Errors} \\
 \midrule
 DeepSeek V4.1 Flash (opencode-go) & Provider default & 10.65 s (95,822) & 26.98 s (885,944) & 16.43 s (516,494) & $-39.1\%$ / $-41.7\%$ & 0 / 364 \\
-Claude Haiku 5.5 (opencode-go*) & Provider default & 5.44 s (29,540*) & 13.39 s (82,353*) & 8.20 s (46,224*) & $-38.8\%$ / $-43.9\%$ & 0 / 364 \\
+Claude Haiku 5.5 (opencode-go$^{*}$) & Provider default & 5.44 s (29,540$^{*}$) & 13.39 s (82,353$^{*}$) & 8.20 s (46,224$^{*}$) & $-38.8\%$ / $-43.9\%$ & 0 / 364 \\
 GLM 5.3 Flash (opencode-go) & Provider default & 5.42 s (51,255) & 17.33 s (380,625) & 10.74 s (216,828) & $-38.0\%$ / $-43.0\%$ & 0 / 364 \\
 GPT-6.2 Sol (taff-gpt) & 256k / 32,768 & 5.15 s (219,641) & 15.21 s (1,098,874) & 10.23 s (662,950) & $-32.7\%$ / $-39.7\%$ & 0 / 364 \\
 GPT-6.2 Astra (taff-gpt) & 256k / 32,768 & 5.61 s (218,637) & 15.87 s (1,005,951) & 10.35 s (596,605) & $-34.8\%$ / $-40.7\%$ & 0 / 364 \\
@@ -356,10 +356,12 @@ Claude Opus 5.5 (taff-claude) & 200k / 32,768 & 6.45 s (83,604) & 21.03 s (764,7
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\scriptsize\raggedright
+\textit{$^{*}$Provider opencode-go reports prompt-cached input tokens separately for Claude Haiku 5.5, so reported token totals reflect uncached prompt + completion tokens. Run date: 2026-11-27 (09:13--10:19 UTC+8). Frozen artifact SHA-256 prefixes ({\ttfamily artifact\_\allowbreak{}provenance\_\allowbreak{}sha256.json}): {\ttfamily tools/bio\_\allowbreak{}tools.py} (6fac234456bd5e58, frozen 00:14:39), {\ttfamily bio\_\allowbreak{}sandbox\_\allowbreak{}v2.sqlite} (909fe81628595bf7), {\ttfamily benchmark\_\allowbreak{}cases\_\allowbreak{}blinded.json} (6a0de3d0bb94a58c), {\ttfamily CellMarker2.0\_\allowbreak{}Human\_\allowbreak{}markers.csv} (9e7c2abb4e1a318c), {\ttfamily PanglaoDB\_\allowbreak{}markers\_\allowbreak{}human.csv} (19374b3d121914ae), {\ttfamily scripts/17\_\allowbreak{}score\_\allowbreak{}multitissue\_\allowbreak{}benchmark.R} (1fff6734bc448bc5).}
+\end{minipage}
 \end{table}
 \end{landscape}
-
-\textit{\textbackslash\{\}}Provider opencode-go reports prompt-cached input tokens separately for Claude Haiku 5.5, so reported token totals reflect uncached prompt + completion tokens. Run date: 2026-11-27 (09:13--10:19 UTC+8). Frozen artifact SHA-256 prefixes ({\ttfamily\small artifact\_\allowbreak{}provenance\_\allowbreak{}sha256.json}): {\ttfamily\small tools/bio\_\allowbreak{}tools.py} (6fac234456bd5e58, frozen 00:14:39), {\ttfamily\small bio\_\allowbreak{}sandbox\_\allowbreak{}v2.sqlite} (909fe81628595bf7), {\ttfamily\small benchmark\_\allowbreak{}cases\_\allowbreak{}blinded.json} (6a0de3d0bb94a58c), {\ttfamily\small CellMarker2.0\_\allowbreak{}Human\_\allowbreak{}markers.csv} (9e7c2abb4e1a318c), {\ttfamily\small PanglaoDB\_\allowbreak{}markers\_\allowbreak{}human.csv} (19374b3d121914ae), {\ttfamily\small scripts/17\_\allowbreak{}score\_\allowbreak{}multitissue\_\allowbreak{}benchmark.R} (1fff6734bc448bc5).*
 
 \begin{landscape}
 \begin{table}[tbhp]
@@ -389,10 +391,12 @@ Liver & P5TLH & 1,194 & 66.7\% (6/9) & \textbf{100.0\% (7/7)} & 100.0\% (1/1) & 
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\scriptsize\raggedright
+\textit{Note: Donor-stratified validation partitions the same 3 cohorts into their 10 individual donors without cross-donor pooling. Solid-organ single-donor valid specificity is \textbf{72.5\% (50/69)} (Pancreas 22/33 [66.7\%] + Liver 28/36 [77.8\%]); pooling all 10 donors with Blood PBMC (8/8) yields \textbf{75.3\% (58/77)}. Real Low-Resolution Louvain Under-Clustering Validation (res = 0.005--0.30, 8 genuine heterotypic mixtures, 4 flagged by Stage 1; exploratory Tool \#5 manual-review flags): (1) Pancreas res=0.005 Cl.2 (52.1\% Ductal + 46.1\% Acinar, $n=2,062$): {\ttfamily amb\_\allowbreak{}cond\_\allowbreak{}max = 0.2375}, $\rho = -0.7617$ (FLAG\_UNDERCLUSTER\_MIXTURE); (2) Pancreas res=0.005 Cl.3 (63.4\% Stellate + 35.2\% Endothelial, $n=716$): {\ttfamily amb\_\allowbreak{}cond\_\allowbreak{}max = 0.0982}, $\rho = -0.7315$ (FLAG\_UNDERCLUSTER\_MIXTURE); (3) Liver res=0.010 Cl.1 (59.9\% Kupffer + 31.8\% LSEC, $n=1,851$): {\ttfamily amb\_\allowbreak{}cond\_\allowbreak{}max = 0.2652}, $\rho = -0.1899$ (FLAG\_UNDERCLUSTER\_MIXTURE); (4) Pancreas res=0.020 Cl.2 (81.5\% Acinar + 15.4\% Ductal, $n=1,161$): {\ttfamily amb\_\allowbreak{}cond\_\allowbreak{}max = 0.7714}, $\rho = -0.3538$ (FLAG\_PHYSICAL\_DOUBLET, false-doublet review flag driven by real acinar enzyme ambient RNA). Pooled real-Louvain specificity = \textbf{3/4 (75.0\%)}; \textbf{AUROC = 0.9523} vs. 144 flagged synthetic physical doublets.}
+\end{minipage}
 \end{table}
 \end{landscape}
-
-\textit{Note: Donor-stratified validation partitions the same 3 cohorts into their 10 individual donors without cross-donor pooling. Solid-organ single-donor valid specificity is 72.5\% (50/69) (Pancreas 22/33 [66.7\%] + Liver 28/36 [77.8\%]); pooling all 10 donors with Blood PBMC (8/8) yields 75.3\% (58/77). Real Low-Resolution Louvain Under-Clustering Validation (res = 0.005--0.30, 8 genuine heterotypic mixtures, 4 flagged by Stage 1; exploratory Tool \#5 manual-review flags): (1) Pancreas res=0.005 Cl.2 (52.1\% Ductal + 46.1\% Acinar, $n=2,062$): {\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max = 0.2375}, $\rho = -0.7617$ (FLAG\_UNDERCLUSTER\_MIXTURE); (2) Pancreas res=0.005 Cl.3 (63.4\% Stellate + 35.2\% Endothelial, $n=716$): {\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max = 0.0982}, $\rho = -0.7315$ (FLAG\_UNDERCLUSTER\_MIXTURE); (3) Liver res=0.010 Cl.1 (59.9\% Kupffer + 31.8\% LSEC, $n=1,851$): {\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max = 0.2652}, $\rho = -0.1899$ (FLAG\_UNDERCLUSTER\_MIXTURE); (4) Pancreas res=0.020 Cl.2 (81.5\% Acinar + 15.4\% Ductal, $n=1,161$): {\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max = 0.7714}, $\rho = -0.3538$ (FLAG\_PHYSICAL\_DOUBLET, false-doublet review flag driven by real acinar enzyme ambient RNA). Pooled real-Louvain specificity = 3/4 (75.0\%); AUROC = 0.9523 vs. 144 flagged synthetic physical doublets.}
 
 \begin{landscape}
 \begin{table}[tbhp]
@@ -423,10 +427,12 @@ Liver & P5TLH & 1,194 & 66.7\% (6/9) & \textbf{100.0\% (7/7)} & 100.0\% (1/1) & 
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\scriptsize\raggedright
+\textit{Per-Lineage Outcome Breakdown ({\ttfamily per\_\allowbreak{}lineage\_\allowbreak{}confusion\_\allowbreak{}matrix.csv}, 30 biological lineages $\times$ 2 conditions $\times$ 6 Arm 4 Guardrail models = 360 valid predictions): 19/30 lineages achieved 12/12 exact subtype matches (B cell, CD8+ T, cDC2, FCGR3A+ Monocyte, NK cell, Platelet, Pancreatic alpha/beta/acinar/ductal, {\ttfamily Endothelial}, Macrophage, Mast cell, {\ttfamily Hepatocyte}, {\ttfamily Cholangiocyte}, LSEC, Kupffer cell, Mature B cell, Plasma cell). Non-perfect lineages across all 6 Guardrail models: Blood Naive CD4+ T (4 Exact / 8 Partial), Memory CD4+ T (10/2), CD14+ Monocyte (11/1); Pancreas Activated PSC (8/4), Quiescent PSC (9/3), Delta (6 Exact / 6 FalseAbs on dropout MT\_007), Gamma (PP) (3 Exact / 3 Wrong on dropout / 6 FalseAbs on clean MT\_041); Liver Inflammatory Macrophage (10/2), Alpha-beta T (11/1), HSC (11/1), NK (11/1).}
+\end{minipage}
 \end{table}
 \end{landscape}
-
-\textit{Per-Lineage Outcome Breakdown ({\ttfamily\small per\_\allowbreak{}lineage\_\allowbreak{}confusion\_\allowbreak{}matrix.csv}, 30 biological lineages $\times$ 2 conditions $\times$ 6 Arm 4 Guardrail models = 360 valid predictions): 19/30 lineages achieved 12/12 exact subtype matches (B cell, CD8+ T, cDC2, FCGR3A+ Monocyte, NK cell, Platelet, Pancreatic alpha/beta/acinar/ductal, {\ttfamily\small Endothelial}, Macrophage, Mast cell, {\ttfamily\small Hepatocyte}, {\ttfamily\small Cholangiocyte}, LSEC, Kupffer cell, Mature B cell, Plasma cell). Non-perfect lineages across all 6 Guardrail models: Blood Naive CD4+ T (4 Exact / 8 Partial), Memory CD4+ T (10/2), CD14+ Monocyte (11/1); Pancreas Activated PSC (8/4), Quiescent PSC (9/3), Delta (6 Exact / 6 FalseAbs on dropout MT\_007), Gamma (PP) (3 Exact / 3 Wrong on dropout / 6 FalseAbs on clean MT\_041); Liver Inflammatory Macrophage (10/2), Alpha-beta T (11/1), HSC (11/1), NK (11/1).}
 
 \begin{landscape}
 \begin{table}[tbhp]
@@ -460,41 +466,145 @@ scds-cxds (estNdbl, frac $\ge$ 0.50) & 68.2\% (15/22; 45.1--86.1\%) & 0.0\% (0/9
 \end{table}
 \end{landscape}
 
-\begin{landscape}
+\clearpage
+\subsection*{Table S10. Zero-Retuning External Cluster-Gating Assessment on Two Orthogonal Wet-Lab PBMC Cohorts (GSE96583 Demuxlet \& GSE108313 Cell Hashing; {\ttfamily\small scripts/31a}--34)}
+
+\textit{Analysis Hierarchy \& Zero-Leakage Declaration: Table S10A reports the primary descriptive routine unsupervised res = 0.80 cluster analysis (EvalA\_std\_res0.80, all 30 clusters; incremental comparison over paper-defined cluster-aggregated scDblFinder 0.30 appears in Main Table 6 and {\ttfamily\small real\_\allowbreak{}evalA\_\allowbreak{}incremental\_\allowbreak{}value.csv}); Table S10B reports diagnostic, label-stratified grouped subsets (Eval B, not independent estimates of routine cluster-level performance); and Table S10C reports the strictly symmetric, zero-label-peeking exploratory Tool \#5 manual-review audit (not validated for automated deletion). Demuxlet and Cell Hashing (HTO) labels were used exclusively for post hoc evaluation stratification and metric computation, and were never used to modify the frozen lineage panel, activation thresholds, Stage-1 alerts, or Tool \#5 cutoff. Given small cluster denominators and shared donor/cohort origins, all external estimates are descriptive with exact Clopper-Pearson 95\% CIs.}
+
 \begin{table}[tbhp]
 \centering
-\renewcommand{\thetable}{S10}
-\caption{Zero-Retuning External Cluster-Gating Validation (Eval B Diagnostic Grouped Sub-Analyses, Cohort-Stratified Eval A, \& Symmetric Exploratory Tool \#5 Audit; {\ttfamily scripts/31a}--33)}
-\label{tab:S10}
+\renewcommand{\thetable}{S10A}
+\caption{Part A: Primary Descriptive Routine Unsupervised res = 0.80 Cluster Analysis (EvalA\_std\_res0.80; All 30 Clusters, Cohort-Stratified \& Pooled)}
+\label{tab:S10A}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \sbox0{%
-\begin{tabular}{llrrrrrrr}
+\begin{tabular}{llrrrrr}
 \toprule
-\textbf{Cohort (Cells; Wet-Lab Doublets)} & \textbf{Method / Cutoff} & \textbf{Cell AUROC [DeLong 95\% CI]} & \textbf{Eval B Singlet Spec} & \textbf{Eval B Het-Pair Recall} & \textbf{Eval B Mixed Louvain Clouds} & \textbf{Eval A res=0.80 Pure Sng} & \textbf{Eval A res=0.80 Dbl $\ge 50\%$ / 25--50\%} & \textbf{Eval A HTO-Neg / MT} \\
+\textbf{Cohort (Clusters)} & \textbf{Method / Cutoff} & \textbf{Singlet-Dom. Spec} & \textbf{Dbl $\ge 50\%$ Recall} & \textbf{Dbl 25--50\% Recall} & \textbf{HTO-Neg / MT} & \textbf{Std Mixed / Other} \\
 \midrule
-\textbf{GSE96583 Demuxlet} (14,619; 1,598 [11.5\%]) & scDblFinder (Unsup / Clust, 0.50) & 0.929 [0.921--0.938] / 0.921 & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) & 10/10 (100\%) & 1/1 / 0/1 & N/A \\
-GSE96583 Demuxlet & scDblFinder (Clust, 0.30) & 0.921 [0.913--0.930] & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) & 9/10 (90.0\%) & 1/1 / 0/1 & N/A \\
-GSE96583 Demuxlet & Scrublet (Auto-thr / Rate-q06, 0.50) & 0.864 [0.854--0.875] & 8/8 (100\%) & 5/5 (100\%) & 4/4 / 3/4 & 10/10 (100\%) & 1/1 / 0/1 & N/A \\
-GSE96583 Demuxlet & scds-hybrid (estNdbl, 0.50) & 0.906 [0.897--0.915] & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) & 10/10 (100\%) & 1/1 / 0/1 & N/A \\
-GSE96583 Demuxlet & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & 7/8 (87.5\%*) & \textbf{5/5 (100\%)} & 1/4 (25.0\%) & 7/10 (70.0\%$^{\dagger}$) & \textbf{1/1} / 0/1 & N/A \\
-\textbf{GSE108313 Cell Hashing} (14,195; 2,411 [19.6\%]) & scDblFinder (Unsup / Clust, 0.50) & 0.805 [0.794--0.815] / 0.802 & 5/5 (100\%) & 3/6 (50.0\%) & 1/1 (100\%) & 1/1 (100\%) & 0/2 / 0/3 & 0/2 (0.0\%) \\
-GSE108313 Cell Hashing & scDblFinder (Clust, 0.30) & 0.802 [0.792--0.812] & 5/5 (100\%) & 4/6 (66.7\%) & 1/1 (100\%) & 1/1 (100\%) & 2/2 / 0/3 & 0/2 (0.0\%) \\
-GSE108313 Cell Hashing & Scrublet (Auto-thr / Rate-q06, 0.50) & 0.778 [0.767--0.789] & 5/5 (100\%) & 0/6 / 2/6 & 0/1 (0.0\%) & 1/1 (100\%) & 0/2 / 0/3 (q06: 1/2) & 0/2 (0.0\%) \\
-GSE108313 Cell Hashing & scds-hybrid (estNdbl, 0.50) & 0.790 [0.779--0.800] & 5/5 (100\%) & 1/6 (16.7\%) & 1/1 (100\%) & 1/1 (100\%) & 0/2 / 0/3 & 0/2 (0.0\%) \\
-GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & \textbf{5/5 (100\%)} & \textbf{5/6 (83.3\%)} & 0/1 (0.0\%) & \textbf{1/1 (100\%)} & \textbf{2/2} / 0/3 & \textbf{2/2 (100\%)} \\
-\textbf{Pooled (GSE96583 + GSE108313)} & scDblFinder (Clust, 0.50 / 0.30) & --- & 13/13 (100\%) & 8/11 (72.7\%) / 9/11 & \textbf{5/5 (100\%)} & 11/11 / 10/11 & 1/3 / 0/4 (0.30: 3/3) & 0/2 (0.0\%) \\
-\textbf{Pooled (GSE96583 + GSE108313)} & Scrublet (Auto / q06 / qemp) & --- & 13/13 / 13/13 / 12/13 & 5/11 / 7/11 / 11/11 & 4/5 / 3/5 / 5/5 & 11/11 (100\%) & 1/3 / 2/3 / 3/3 (0/4; qemp 1/4) & 0/2 (qemp 1/2) \\
-\textbf{Pooled (GSE96583 + GSE108313)} & scds-hybrid (estNdbl / qemp) & --- & 13/13 / 12/13 & 6/11 (54.5\%) / 9/11 & \textbf{5/5 (100\%)} & 11/11 (100\%) & 1/3 / 3/3 (0/4; qemp 1/4) & 0/2 (0.0\%) \\
-\textbf{Pooled (GSE96583 + GSE108313)} & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & 12/13 (92.3\%) & \textbf{10/11 (90.9\%)} & 1/5 (20.0\%) & 8/11 (72.7\%) & \textbf{3/3 (100\%)} / 0/4 (0.0\%) & \textbf{2/2 (100\%)} \\
+\textbf{GSE96583 Demuxlet} ($n=17$) & scDblFinder (Unsup, 0.50) & 10/10 (100\%) & 1/1 (100\%) & 0/1 (0.0\%) & N/A & 0/3 / 0/2 \\
+GSE96583 Demuxlet & scDblFinder (Clust, 0.50) & 10/10 (100\%) & 1/1 (100\%) & 0/1 (0.0\%) & N/A & 1/3 / 0/2 \\
+GSE96583 Demuxlet & scDblFinder (Clust, 0.30) & 9/10 (90.0\%) & 1/1 (100\%) & 0/1 (0.0\%) & N/A & 1/3 / 0/2 \\
+GSE96583 Demuxlet & Scrublet (Auto / q06 / qemp$^{*}$, 0.50) & 10/10 (100\%) & 1/1 (100\%) & 0/1 (0.0\%) & N/A & 0/3 / 0/2 \\
+GSE96583 Demuxlet & scds-hybrid (estNdbl / qemp$^{*}$, 0.50) & 10/10 (100\%) & 1/1 (100\%) & 0/1 (0.0\%) & N/A & 0/3 / 0/2 \\
+GSE96583 Demuxlet & \textbf{Guardrail v2.2 (Frozen)} & 7/10 (70.0\%$^{\dagger}$) & \textbf{1/1 (100\%)} & 0/1 (0.0\%) & N/A & \textbf{2/3} / 1/2 \\
+\textbf{GSE108313 Cell Hashing} ($n=13$) & scDblFinder (Unsup / Clust, 0.50) & 1/1 (100\%) & 0/2 (0.0\%) & 0/3 (0.0\%) & 0/2 (0.0\%) & 0/1 / 0/4 \\
+GSE108313 Cell Hashing & scDblFinder (Clust, 0.30) & 1/1 (100\%) & \textbf{2/2 (100\%)} & 0/3 (0.0\%) & 0/2 (0.0\%) & 0/1 / 0/4 \\
+GSE108313 Cell Hashing & Scrublet (Auto / q06, 0.50) & 1/1 (100\%) & 0/2 / 1/2 & 0/3 (0.0\%) & 0/2 (0.0\%) & 0/1 / 0/4 \\
+GSE108313 Cell Hashing & Scrublet (Rate-qemp$^{*}$, 0.50) & 1/1 (100\%) & \textbf{2/2 (100\%)} & 1/3 (33.3\%) & 1/2 (50.0\%) & 0/1 / 0/4 \\
+GSE108313 Cell Hashing & scds-hybrid (estNdbl / qemp$^{*}$, 0.50) & 1/1 (100\%) & 0/2 / \textbf{2/2} & 0/3 / 1/3 & 0/2 (0.0\%) & 0/1 / 0/4 \\
+GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & \textbf{1/1 (100\%)} & \textbf{2/2 (100\%)} & 0/3 (0.0\%) & \textbf{2/2 (100\%)} & \textbf{1/1} / 1/4 \\
+\midrule
+\textbf{Pooled Total} ($n=30$) & scDblFinder (Unsup / Clust, 0.50) & \textbf{11/11 (100\%)} & 1/3 (33.3\%) & 0/4 (0.0\%) & 0/2 (0.0\%) & 0/4 / 1/4; 0/6 \\
+\textbf{Pooled Total} ($n=30$) & scDblFinder (Clust, 0.30) & 10/11 (90.9\%) & \textbf{3/3 (100\%)} & 0/4 (0.0\%) & 0/2 (0.0\%) & 1/4 / 0/6 \\
+\textbf{Pooled Total} ($n=30$) & Scrublet (Auto / q06 / qemp$^{*}$, 0.50) & \textbf{11/11 (100\%)} & 1/3 / 2/3 / \textbf{3/3} & 0/4 / 0/4 / 1/4 & 0/2 (qemp 1/2) & 0/4 / 0/6 \\
+\textbf{Pooled Total} ($n=30$) & scds-hybrid (estNdbl / qemp$^{*}$, 0.50) & \textbf{11/11 (100\%)} & 1/3 / \textbf{3/3} & 0/4 / 1/4 & 0/2 (0.0\%) & 0/4 / 0/6 \\
+\textbf{Pooled Total} ($n=30$) & \textbf{Guardrail v2.2 (Frozen)} & 8/11 (72.7\%) & \textbf{3/3 (100\%)} & 0/4 (0.0\%) & \textbf{2/2 (100\%)} & \textbf{3/4} / 2/6 \\
 \bottomrule
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textit{$^{*}$Rate-qemp uses oracle empirical wet-lab doublet rates (11.5\% Demuxlet, 19.6\% Cell Hashing) unavailable in routine unhashed datasets. Cluster-aggregation thresholds 0.50 and 0.30 are paper-defined cluster doublet-fraction cutoffs applied to droplet-level calls. Singlet-dominated clusters ($n=11$) satisfy experimental called-doublet fraction $<15\%$ (observed 3.8\%--14.0\%) and dominant singlet compartment $\ge 85\%$ (90.5\%--100.0\%). $^{\dagger}$GSE96583 Eval A res=0.80 singlet-dominated false alerts = C8 ({\ttfamily no\_\allowbreak{}lineage\_\allowbreak{}alert}, $n=616$), C10 (B+Myeloid, $n=282$), and C11 (T+Myeloid, $n=265$; also flagged by scDblFinder 0.30). Remaining 6 intermediate {\ttfamily other\_\allowbreak{}cluster} strata (15\%--24\% wet-lab doublets; 2 in GSE96583 + 4 in GSE108313) triggered 2/6 alerts under Guardrail (GSE96583 C15, GSE108313 C7) and 0/6 across all droplet detectors, accounting cleanly for all $11+3+4+2+4+6 = 30$ clusters ({\ttfamily real\_\allowbreak{}evalA\_\allowbreak{}res08\_\allowbreak{}summary.csv}).}
+\end{minipage}
 \end{table}
-\end{landscape}
 
-\textit{\textbackslash\{\}}Single GSE96583 Eval B real-singlet false alert = mature Dendritic cells ($n=203$) co-expressing \textit{IL7R}/\textit{CCR7} + \textit{LYZ}/\textit{CD83}/\textit{FCER1A}. \{\textbackslash\{\}dagger\} GSE96583 Eval A res=0.80 pure-singlet false alerts = C8 ({\ttfamily\small no\_\allowbreak{}lineage\_\allowbreak{}alert}, $n=616$), C10 (B+Myeloid, $n=282$), and C11 (T+Myeloid, $n=265$). Strictly Symmetric Zero-Label-Peeking Exploratory Tool \#5 Audit ({\ttfamily\small scripts/33\_\allowbreak{}v23\_\allowbreak{}real\_\allowbreak{}res08\_\allowbreak{}and\_\allowbreak{}tool5\_\allowbreak{}audit.R}, {\ttfamily\small real\_\allowbreak{}tool5\_\allowbreak{}v23\_\allowbreak{}symmetric\_\allowbreak{}summary.json}; for manual review only, never automated deletion): (1) Stage-1 gate coverage: {\ttfamily\small doublet\_\allowbreak{}conflict\_\allowbreak{}alert} triggered on 13/14 real doublet clusters (10/11 heterotypic pairs + 3/3 res=0.80 $\ge 50\%$ clusters; plus 1/5 mixed Louvain clouds) vs. only 1/10 Jaccard-deduplicated (1/24 total) real coarse singlet mixtures (GSE96583 louv\_res0.150\_C7, T+Platelet), while 4/10 (10/24) triggered {\ttfamily\small no\_\allowbreak{}lineage\_\allowbreak{}alert} and 5/10 (13/24) passed as single-lineage; (2) End-to-end Stage-1-flagged triage: 13/13 (95\% CI 75.3\%--100.0\%; 14/14 incl. Louvain cloud) real doublet sensitivity (median {\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max = 0.823--0.842}) vs. 0/1 (0.0\%, 95\% CI 0.0\%--97.5\%) specificity on the sole Stage-1-flagged real coarse singlet mixture (0.680); (3) Symmetric blind unconditional scoring (identical blind top-2 compartment selection with zero label peeking, Jaccard $< 0.50$ deduplicated): 14/14 (76.8\%--100.0\%; 11/11 pairs) real doublets $\ge 0.40$ (median 0.851) vs. 6/10 (60.0\%, 95\% CI 26.2\%--87.8\%) deduplicated coarse singlet mixtures $< 0.40$ (median 0.058; 4/10 [40.0\%] false-doublet flags driven by naive lymphoid \textit{CCR7}/\textit{SELL}, B-cell \textit{CD83}, and T+Platelet; 15/24 [62.5\%] across all 24 un-deduplicated clusters, median 0.077). An earlier label-informed exploratory pass (11/24 = 45.8\% specificity; AUROC 0.905) used non-symmetric compartment selection across overlapping clusters and is superseded; DeLong CIs over overlapping clusters are not reported. Raw GEO file SHA-256 prefixes: GSM2560248\_2.1.mtx.gz (32ADD28A0B33), {\ttfamily\small GSM2560248\_\allowbreak{}barcodes.tsv.gz} (D58D8D55CBE4), {\ttfamily\small GSE96583\_\allowbreak{}batch2.genes.tsv.gz} (93AA4E9B530E), {\ttfamily\small GSE96583\_\allowbreak{}batch2.total.tsne.df.tsv.gz} (1D57E72E92CA), GSM2895282\_Hashtag-RNA.umi.txt.gz (98A2BE289CE7), {\ttfamily\small GSM2895283\_\allowbreak{}Hashtag-HTO-count.csv.gz} (68AB6CD85396).*
+\clearpage
+\begin{table}[tbhp]
+\centering
+\renewcommand{\thetable}{S10B}
+\caption{Part B: Diagnostic Label-Stratified Grouped Subsets (Eval B; Not Independent Estimates of Routine Performance)}
+\label{tab:S10B}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\sbox0{%
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Cohort (Cells; Wet-Lab Doublets)} & \textbf{Method / Cutoff} & \textbf{Cell AUROC [DeLong 95\% CI]} & \textbf{Real Singlets Spec} & \textbf{Heterotypic Pairs Recall} & \textbf{Mixed Louvain Clouds} \\
+\midrule
+\textbf{GSE96583 Demuxlet} (14,619; 1,598 [11.5\%]) & scDblFinder (Unsup / Clust, 0.50) & 0.929 [0.921--0.938] / 0.921 & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) \\
+GSE96583 Demuxlet & scDblFinder (Clust, 0.30) & 0.921 [0.913--0.930] & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) \\
+GSE96583 Demuxlet & Scrublet (Auto-thr / Rate-q06, 0.50) & 0.864 [0.854--0.875] & 8/8 (100\%) & 5/5 (100\%) & 4/4 / 3/4 \\
+GSE96583 Demuxlet & scds-hybrid (estNdbl, 0.50) & 0.906 [0.897--0.915] & 8/8 (100\%) & 5/5 (100\%) & 4/4 (100\%) \\
+GSE96583 Demuxlet & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & 7/8 (87.5\%$^{*}$) & \textbf{5/5 (100\%)} & 1/4 (25.0\%) \\
+\textbf{GSE108313 Cell Hashing} (14,195; 2,411 [19.6\%]) & scDblFinder (Unsup / Clust, 0.50) & 0.805 [0.794--0.815] / 0.802 & 5/5 (100\%) & 3/6 (50.0\%) & 1/1 (100\%) \\
+GSE108313 Cell Hashing & scDblFinder (Clust, 0.30) & 0.802 [0.792--0.812] & 5/5 (100\%) & 4/6 (66.7\%) & 1/1 (100\%) \\
+GSE108313 Cell Hashing & Scrublet (Auto-thr / Rate-q06, 0.50) & 0.778 [0.767--0.789] & 5/5 (100\%) & 0/6 / 2/6 & 0/1 (0.0\%) \\
+GSE108313 Cell Hashing & scds-hybrid (estNdbl, 0.50) & 0.790 [0.779--0.800] & 5/5 (100\%) & 1/6 (16.7\%) & 1/1 (100\%) \\
+GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & \textbf{5/5 (100\%)} & \textbf{5/6 (83.3\%)} & 0/1 (0.0\%) \\
+\midrule
+\textbf{Pooled Total} (GSE96583 + GSE108313) & scDblFinder (Clust, 0.50 / 0.30) & --- & 13/13 (100\%) & 8/11 (72.7\%) / 9/11 & \textbf{5/5 (100\%)} \\
+\textbf{Pooled Total} (GSE96583 + GSE108313) & Scrublet (Auto / q06 / qemp$^{\dagger}$) & --- & 13/13 / 13/13 / 12/13 & 5/11 / 7/11 / 11/11 & 4/5 / 3/5 / 5/5 \\
+\textbf{Pooled Total} (GSE96583 + GSE108313) & scds-hybrid (estNdbl / qemp$^{\dagger}$) & --- & 13/13 / 12/13 & 6/11 (54.5\%) / 9/11 & \textbf{5/5 (100\%)} \\
+\textbf{Pooled Total} (GSE96583 + GSE108313) & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) & 12/13 (92.3\%) & \textbf{10/11 (90.9\%)} & 1/5 (20.0\%) \\
+\bottomrule
+\end{tabular}%
+}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textit{$^{*}$Single GSE96583 Eval B real-singlet false alert = mature Dendritic cells ($n=203$) co-expressing \textit{IL7R}/\textit{CCR7} + \textit{LYZ}/\textit{CD83}/\textit{FCER1A}. $^{\dagger}$qemp uses oracle empirical wet-lab doublet rates. Raw GEO file SHA-256 prefixes: GSM2560248\_2.1.mtx.gz (32ADD28A0B33), {\ttfamily GSM2560248\_\allowbreak{}barcodes.tsv.gz} (D58D8D55CBE4), {\ttfamily GSE96583\_\allowbreak{}batch2.genes.tsv.gz} (93AA4E9B530E), {\ttfamily GSE96583\_\allowbreak{}batch2.total.tsne.df.tsv.gz} (1D57E72E92CA), GSM2895282\_Hashtag-RNA.umi.txt.gz (98A2BE289CE7), {\ttfamily GSM2895283\_\allowbreak{}Hashtag-HTO-count.csv.gz} (68AB6CD85396).}
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[tbhp]
+\centering
+\renewcommand{\thetable}{S10C}
+\caption{Part C: Strictly Symmetric, Zero-Label-Peeking Exploratory Tool \#5 Audit (Manual Review Only; Never Automated Deletion)}
+\label{tab:S10C}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\sbox0{%
+\begin{tabular}{lrrrrl}
+\toprule
+\textbf{Exploratory Audit Regime ({\ttfamily scripts/33\_\allowbreak{}v23})} & \textbf{Real Doublets (95\% CI)} & \textbf{Dbl Med} & \textbf{Coarse Mixtures (95\% CI)} & \textbf{Mix Med} & \textbf{Boundary Note} \\
+\midrule
+Stage-1 Gate Coverage ({\ttfamily doublet\_\allowbreak{}conflict\_\allowbreak{}alert}) & 13/14 (92.9\%) & --- & 1/10 dedup (1/24 all) & --- & 4/10 no-lin, 5/10 pass; +1/5 Louvain \\
+End-to-End Stage-1-Flagged Triage & 13/13 (100\%; 75.3--100\%) & 0.823 & 0/1 (0.0\%; 0.0--97.5\%) & 0.680 & Sole mix (T+Plt) false-flagged \\
+Symmetric Blind (14 Real Dbl vs. 10 Dedup Mix) & 14/14 (100\%; 76.8--100\%) & 0.851 & 6/10 (60.0\%; 26.2--87.8\%) & 0.058 & \textbf{4/10 (40.0\%) false-doublet flags} \\
+Symmetric Blind (11 Het Pairs vs. 10 Dedup Mix) & 11/11 (100\%; 71.5--100\%) & 0.817 & 6/10 (60.0\%; 26.2--87.8\%) & 0.058 & Cross-lineage sharing (\textit{CCR7}/\textit{CD83}) \\
+Symmetric Blind (11 Het Pairs vs. 24 All Mix) & 11/11 (100\%; 71.5--100\%) & 0.817 & 15/24 (62.5\%; 40.6--81.2\%) & 0.077 & Overlapping clusters; no DeLong CI \\
+\bottomrule
+\end{tabular}%
+}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textit{Note: All Tool \#5 evaluations in Part C use identical frozen blind top-2 compartment and top-3 anchor selection with zero label peeking ({\ttfamily real\_\allowbreak{}tool5\_\allowbreak{}v23\_\allowbreak{}symmetric\_\allowbreak{}summary.json}). Stage-1 {\ttfamily doublet\_\allowbreak{}conflict\_\allowbreak{}alert} triggered on 13/14 real doublet clusters (10/11 heterotypic pairs + 3/3 res=0.80 $\ge 50\%$ clusters; plus 1/5 mixed Louvain clouds, yielding 14/14 flagged sensitivity, median 0.842) versus 1/10 Jaccard-deduplicated ($< 0.50$; $24 \to 10$ distinct mixtures) coarse singlet mixtures (GSE96583 louv\_res0.150\_C7, T+Platelet). The 4/10 (40.0\%) blind false-doublet flags reflect biological cross-compartment marker sharing (naive lymphoid \textit{CCR7}/\textit{SELL} in T+B, B-cell \textit{CD83} overlap with {\ttfamily Myeloid\_\allowbreak{}lineage}, and T+Platelet). An earlier label-informed exploratory pass (11/24 = 45.8\% specificity; AUROC 0.905) used non-symmetric compartment selection across overlapping clusters and is superseded; DeLong CIs over overlapping clusters are omitted. Tool \#5 is strictly an exploratory manual-review ranking indicator and is not validated for automated cluster deletion.}
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[tbhp]
+\centering
+\renewcommand{\thetable}{S11}
+\caption{Fixed-Output Counterfactual Decomposition of Arm 4: Pure Deterministic Hard-Gating Effect vs. LLM Re-Invocation Variance Across 6 Backbones ($N = 91$; {\ttfamily scripts/34\_\allowbreak{}v231\_\allowbreak{}incremental\_\allowbreak{}and\_\allowbreak{}counterfactual\_\allowbreak{}audit.py})}
+\label{tab:S11}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\sbox0{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model Backbone (Tier)} & \textbf{Arm 3 Actual} & \textbf{CF Arm 4 (Fixed 58)} & \textbf{$\Delta$ Pure Gate (Neg / FA)} & \textbf{Actual Arm 4 (Re-Run 58)} & \textbf{$\Delta$ Re-Inv. (58 Pass)} & \textbf{Blocked Perm $p$ (CF vs. Arm 3)} \\
+\midrule
+DeepSeek V4.1 Flash (Fast) & 0.808 & \textbf{0.945} & \textbf{+0.137} (+0.154 / $-0.017$) & 0.951 & +0.005 (3 chg) & \textbf{0.0013} \\
+Claude Haiku 5.5 (Fast) & 0.868 & \textbf{0.956} & \textbf{+0.088} (+0.099 / $-0.011$) & 0.956 & 0.000 (2 chg) & \textbf{0.0199} \\
+GLM 5.3 Flash (Fast) & 0.940 & 0.929 & $-0.011$ (0.000 / $-0.011$) & 0.962 & \textbf{+0.033} (7 chg) & 1.0000 \\
+GPT-6.2 Sol (SOTA) & 0.956 & 0.945 & $-0.011$ (0.000 / $-0.011$) & 0.962 & \textbf{+0.017} (4 chg) & 1.0000 \\
+GPT-6.2 Astra (SOTA) & 0.978 & 0.967 & $-0.011$ (0.000 / $-0.011$) & 0.967 & 0.000 (0 chg) & 1.0000 \\
+Claude Opus 5.5 (SOTA) & 0.885 & \textbf{0.929} & \textbf{+0.044} (+0.066 / $-0.022$) & 0.912 & $-0.017$ (5 chg) & 0.2932 \\
+\bottomrule
+\end{tabular}%
+}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textit{Note: In {\ttfamily scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 172--214), Arm 4 resolves the exact same 33 Stage-1-gated clusters deterministically without calling an LLM (33 $\times$ 6 = 198 rule-generated abstentions: 22 doublets + 9 noise/MT controls + 2 valid false abstentions MT\_007 and MT\_041) and re-invokes the Arm 3 agent workflow on the remaining 58 passing clusters (1,986 live LLM executions across Arms 1--4, totaling 2,184 model $\times$ architecture $\times$ cluster evaluations). Fixed-output Counterfactual Arm 4 (CF Arm 4) applies deterministic Stage-1 abstentions to the 33 gated clusters while freezing each model's original Arm 3 outputs on the 58 passing clusters ({\ttfamily arm4\_\allowbreak{}counterfactual\_\allowbreak{}decomposition.csv}). Exact passing-cluster score shifts between Arm 3 and Actual Arm 4: DeepSeek (3): MT\_018 ($1.0 \to 0.5$), MT\_032 ($0.5 \to 1.0$), MT\_079 ($0.5 \to 1.0$); Haiku (2): MT\_004 ($0.5 \to 1.0$), MT\_028 ($1.0 \to 0.5$); GLM (7): MT\_004/MT\_032/MT\_046/MT\_052/MT\_069 ($0.5 \to 1.0$), MT\_084 ($1.0 \to 0.5$), MT\_086 ($0.0 \to 1.0$); Sol (4): MT\_025 ($1.0 \to 0.5$), MT\_032/MT\_084 ($0.5 \to 1.0$), MT\_077 ($0.0 \to 1.0$); Astra (0): none; Opus (5): MT\_060/MT\_070/MT\_079 ($1.0 \to 0.5$), MT\_075 ($0.0 \to 1.0$), MT\_077 ($1.0 \to 0.0$).}
+\end{minipage}
+\end{table}
 
 \clearpage
 \section*{Supplementary Figures}
