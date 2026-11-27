@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 license: MIT
-version: "2.3.1"
+version: "2.3.2"
 date-released: "2026-11-27"
 keywords:
   - single-cell RNA-seq
@@ -29,4 +29,4 @@ preferred-citation:
       family-names: Huang
       affiliation: Wenzhou Medical University
   year: 2026
-  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1"
+  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.2"

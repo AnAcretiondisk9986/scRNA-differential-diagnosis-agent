@@ -8,8 +8,8 @@ v2.3.1 Reproducible Audit Script:
 2. Fixed-output counterfactual decomposition of Arm 4 (Neuro-Symbolic Guardrail)
    across all 6 LLM backbones: separating pure deterministic hard-gating gain
    (applying Stage-1 rules to the 33 alerted cases while keeping Arm 3's exact
-   original outputs on the 58 passing cases) from LLM re-invocation run-to-run
-   variance on the 58 passing cases, plus exact accounting of the 2,184
+   original outputs on the 58 passing cases) from the observed score change
+   after re-invocation on the 58 passing cases, plus exact accounting of the 2,184
    model x architecture x cluster evaluations (1,986 live LLM + 198 rule-gated).
 """
 

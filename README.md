@@ -2,7 +2,7 @@
 
 **Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release: v2.3.1](https://img.shields.io/badge/Release-v2.3.1-blue.svg)](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Release: v2.3.2](https://img.shields.io/badge/Release-v2.3.2-blue.svg)](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.2)
 
 > **Overview**: An open-source, reproducible scRNA-seq cell-type annotation benchmark and lightweight **Pi Agent** neuro-symbolic framework spanning **3 human organs (`N = 91` globally blinded clusters: Blood PBMC 3k, Baron 2016 Pancreas, and frozen-rule held-out MacParland 2018 Liver)** across **42 methods** (**6 fast and flagship LLM backbones × 4 architectures = `2,184` model × architecture × cluster evaluations [`1,986` live LLM executions with `0` API/JSON parse errors + `198` rule-generated Stage-1 abstentions]**, **4 classical baselines**, **2 6-model static consensus rules**, and **12 `scDblFinder`+Passive pipelines**; `3,822` scored predictions), alongside **fixed-output Arm 4 counterfactual attribution**, **multi-detector comparisons (`scDblFinder`, `Scrublet`, `scds`)**, **donor-stratified validation (10 donors)**, and a **primary descriptive zero-retuning external cluster-gating assessment on `28,814` wet-lab PBMCs** (`GSE96583` genetic Demuxlet & `GSE108313` antibody-oligo Cell Hashing; experimental labels used strictly for post hoc evaluation stratification).
 
@@ -73,10 +73,10 @@ All 42 methods (`3,822` scored predictions) were evaluated under a **`0 / 0.5 / 
 ```text
 ├── LICENSE                                  # MIT License
 ├── README.md
-├── CITATION.cff / .zenodo.json              # Machine-readable citation & Zenodo metadata (v2.3.1)
+├── CITATION.cff / .zenodo.json              # Machine-readable citation & Zenodo metadata (v2.3.2)
 ├── pi-bio-run.ps1                           # Isolated Pi launcher (PI_CODING_AGENT_DIR=.pi-bio-agent)
 ├── manuscript/
-│   ├── manuscript_draft.md                  # Full IMRaD manuscript (v2.3.1)
+│   ├── manuscript_draft.md                  # Full IMRaD manuscript (v2.3.2)
 │   ├── supplementary_materials.md           # Supplementary Methods S1–S4, Tables S1–S11, Figures S1–S3
 │   └── submission/                          # Compiled LaTeX (elsarticle + bioRxiv), PDFs, Word docs, ZIPs
 ├── tools/
@@ -166,12 +166,12 @@ Rscript --vanilla scripts/32_plot_fig7_real_doublets.R
 python scripts/27_build_submission_package.py
 ```
 
-### Manuscript & Ready-to-Submit Packages (`v2.3.1`)
+### Manuscript & Ready-to-Submit Packages (`v2.3.2`)
 * **Markdown Drafts**: `manuscript/manuscript_draft.md` & `manuscript/supplementary_materials.md`
 * **Official Elsevier LaTeX (`elsarticle`)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex` single-column review + `manuscript_elsarticle_twocol.tex` 5p two-column journal proof + `supplementary_elsarticle.tex` + `references.bib` + Tectonic-compiled PDFs)
 * **Official HenriquesLab `bioRxiv` Two-Column LaTeX**: `manuscript/submission/biorxiv_latex/` (`zHenriquesLab-StyleBioRxiv.cls`, `zHenriquesLab-StyleBib.bst`, `manuscript_biorxiv.tex`) -> compiled PDFs in `manuscript/submission/biorxiv_preprint/`
 * **Elsevier Word (`.docx`)**: `manuscript/submission/word_elsevier/` (`Title_Page.docx`, `Highlights.docx`, `Manuscript_Elsevier.docx`, `Supplementary_Materials_Elsevier.docx`, `Cover_Letter_CBM.docx`)
-* **Release Archive (`v2.3.1`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.1)
+* **Release Archive (`v2.3.2`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.2](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.2)
 
 ---
 

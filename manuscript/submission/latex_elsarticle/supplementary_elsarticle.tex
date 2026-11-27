@@ -581,14 +581,14 @@ Symmetric Blind (11 Het Pairs vs. 24 All Mix) & 11/11 (100\%; 71.5--100\%) & 0.8
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S11}
-\caption{Fixed-Output Counterfactual Decomposition of Arm 4: Pure Deterministic Hard-Gating Effect vs. LLM Re-Invocation Variance Across 6 Backbones ($N = 91$; {\ttfamily scripts/34\_\allowbreak{}v231\_\allowbreak{}incremental\_\allowbreak{}and\_\allowbreak{}counterfactual\_\allowbreak{}audit.py})}
+\caption{Fixed-Output Counterfactual Decomposition of Arm 4: Pure Deterministic Hard-Gating Effect vs. Observed Score Change After Re-Invocation Across 6 Backbones ($N = 91$; {\ttfamily scripts/34\_\allowbreak{}v231\_\allowbreak{}incremental\_\allowbreak{}and\_\allowbreak{}counterfactual\_\allowbreak{}audit.py})}
 \label{tab:S11}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \sbox0{%
 \begin{tabular}{lrrrrrr}
 \toprule
-\textbf{Model Backbone (Tier)} & \textbf{Arm 3 Actual} & \textbf{CF Arm 4 (Fixed 58)} & \textbf{$\Delta$ Pure Gate (Neg / FA)} & \textbf{Actual Arm 4 (Re-Run 58)} & \textbf{$\Delta$ Re-Inv. (58 Pass)} & \textbf{Blocked Perm $p$ (CF vs. Arm 3)} \\
+\textbf{Model Backbone (Tier)} & \textbf{Arm 3 Actual} & \textbf{CF Arm 4 (Fixed 58)} & \textbf{$\Delta$ Pure Gate (Neg / FA)} & \textbf{Actual Arm 4 (Re-Run 58)} & \textbf{$\Delta$ Re-Inv. (58 Pass)} & \textbf{Blocked Perm $p^{*}$ (CF vs. Arm 3)} \\
 \midrule
 DeepSeek V4.1 Flash (Fast) & 0.808 & \textbf{0.945} & \textbf{+0.137} (+0.154 / $-0.017$) & 0.951 & +0.005 (3 chg) & \textbf{0.0013} \\
 Claude Haiku 5.5 (Fast) & 0.868 & \textbf{0.956} & \textbf{+0.088} (+0.099 / $-0.011$) & 0.956 & 0.000 (2 chg) & \textbf{0.0199} \\
@@ -602,7 +602,7 @@ Claude Opus 5.5 (SOTA) & 0.885 & \textbf{0.929} & \textbf{+0.044} (+0.066 / $-0.
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\footnotesize\raggedright
-\textit{Note: In {\ttfamily scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 172--214), Arm 4 resolves the exact same 33 Stage-1-gated clusters deterministically without calling an LLM (33 $\times$ 6 = 198 rule-generated abstentions: 22 doublets + 9 noise/MT controls + 2 valid false abstentions MT\_007 and MT\_041) and re-invokes the Arm 3 agent workflow on the remaining 58 passing clusters (1,986 live LLM executions across Arms 1--4, totaling 2,184 model $\times$ architecture $\times$ cluster evaluations). Fixed-output Counterfactual Arm 4 (CF Arm 4) applies deterministic Stage-1 abstentions to the 33 gated clusters while freezing each model's original Arm 3 outputs on the 58 passing clusters ({\ttfamily arm4\_\allowbreak{}counterfactual\_\allowbreak{}decomposition.csv}). Exact passing-cluster score shifts between Arm 3 and Actual Arm 4: DeepSeek (3): MT\_018 ($1.0 \to 0.5$), MT\_032 ($0.5 \to 1.0$), MT\_079 ($0.5 \to 1.0$); Haiku (2): MT\_004 ($0.5 \to 1.0$), MT\_028 ($1.0 \to 0.5$); GLM (7): MT\_004/MT\_032/MT\_046/MT\_052/MT\_069 ($0.5 \to 1.0$), MT\_084 ($1.0 \to 0.5$), MT\_086 ($0.0 \to 1.0$); Sol (4): MT\_025 ($1.0 \to 0.5$), MT\_032/MT\_084 ($0.5 \to 1.0$), MT\_077 ($0.0 \to 1.0$); Astra (0): none; Opus (5): MT\_060/MT\_070/MT\_079 ($1.0 \to 0.5$), MT\_075 ($0.0 \to 1.0$), MT\_077 ($1.0 \to 0.0$).}
+\textit{$^{*}$The six two-sided cluster-blocked permutation $p$-values (10,000 permutations across $N_{\text{eff}} = 61$ biological cluster blocks) comparing CF Arm 4 against Arm 3 are nominal and unadjusted for multiple comparisons. Note: In {\ttfamily scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 172--214), Arm 4 resolves the exact same 33 Stage-1-gated clusters deterministically without calling an LLM (33 $\times$ 6 = 198 rule-generated abstentions: 22 doublets + 9 noise/MT controls + 2 valid false abstentions MT\_007 and MT\_041) and re-invokes the Arm 3 agent workflow on the remaining 58 passing clusters (1,986 live LLM executions across Arms 1--4, totaling 2,184 model $\times$ architecture $\times$ cluster evaluations). Fixed-output Counterfactual Arm 4 (CF Arm 4) applies deterministic Stage-1 abstentions to the 33 gated clusters while freezing each model's original Arm 3 outputs on the 58 passing clusters ({\ttfamily arm4\_\allowbreak{}counterfactual\_\allowbreak{}decomposition.csv}). $\Delta$ Re-Inv. (58 Pass) quantifies the observed score change after re-invocation between the single Arm 3 and Actual Arm 4 runs (estimating run-to-run variance would require repeated runs). Exact passing-cluster score shifts between Arm 3 and Actual Arm 4: DeepSeek (3): MT\_018 ($1.0 \to 0.5$), MT\_032 ($0.5 \to 1.0$), MT\_079 ($0.5 \to 1.0$); Haiku (2): MT\_004 ($0.5 \to 1.0$), MT\_028 ($1.0 \to 0.5$); GLM (7): MT\_004/MT\_032/MT\_046/MT\_052/MT\_069 ($0.5 \to 1.0$), MT\_084 ($1.0 \to 0.5$), MT\_086 ($0.0 \to 1.0$); Sol (4): MT\_025 ($1.0 \to 0.5$), MT\_032/MT\_084 ($0.5 \to 1.0$), MT\_077 ($0.0 \to 1.0$); Astra (0): none; Opus (5): MT\_060/MT\_070/MT\_079 ($1.0 \to 0.5$), MT\_075 ($0.0 \to 1.0$), MT\_077 ($1.0 \to 0.0$).}
 \end{minipage}
 \end{table}
 

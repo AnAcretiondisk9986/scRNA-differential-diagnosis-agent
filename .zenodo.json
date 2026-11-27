@@ -1,7 +1,7 @@
 {
-  "title": "Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.3.1)",
+  "title": "Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.3.2)",
   "upload_type": "software",
-  "description": "Reproducible codebase, frozen database-mined tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 42 methods (2,184 model x architecture x cluster evaluations = 1,986 live LLM + 198 rule-gated; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), fixed-output Arm 4 counterfactual attribution, 54-comparison hierarchical cluster-blocked FDR audit, internal rubric fidelity & strict-synonym sensitivity audit, donor-stratified validation (10 donors), multi-detector benchmarking (scDblFinder, Scrublet, scds), primary descriptive zero-retuning external cluster-gating, incremental value over scDblFinder (0.30), & symmetric exploratory Tool #5 assessment on 28,814 wet-lab Demuxlet (GSE96583) and Cell Hashing (GSE108313) PBMCs, and LaTeX/Word/PDF submission packages (v2.3.1).",
+  "description": "Reproducible codebase, frozen database-mined tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 42 methods (2,184 model x architecture x cluster evaluations = 1,986 live LLM + 198 rule-gated; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), fixed-output Arm 4 counterfactual attribution, 54-comparison hierarchical cluster-blocked FDR audit, internal rubric fidelity & strict-synonym sensitivity audit, donor-stratified validation (10 donors), multi-detector benchmarking (scDblFinder, Scrublet, scds), primary descriptive zero-retuning external cluster-gating, incremental value over scDblFinder (0.30), & symmetric exploratory Tool #5 assessment on 28,814 wet-lab Demuxlet (GSE96583) and Cell Hashing (GSE108313) PBMCs, and LaTeX/Word/PDF submission packages (v2.3.2).",
   "creators": [
     {
       "name": "Huang, Yingkun",
@@ -10,7 +10,7 @@
   ],
   "license": "MIT",
   "access_right": "open",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "keywords": [
     "single-cell RNA-seq",
     "cell type annotation",
