@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"
-message: "If you use this benchmark, frozen lineage panel, or Pi Agent bioinformatics extension, please cite it using the metadata below."
+title: "A Deterministic Cluster-Level Abstention Layer for LLM-Based Single-Cell RNA-seq Annotation"
+message: "If you use this abstention layer, standalone CLI, frozen lineage panel, or benchmark, please cite it using the metadata below."
 type: software
 authors:
   - given-names: Yingkun
@@ -10,23 +10,23 @@ authors:
 repository-code: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 license: MIT
-version: "2.3.2"
-date-released: "2026-11-27"
+version: "2.4.1"
+date-released: "2026-11-30"
 keywords:
   - single-cell RNA-seq
   - cell type annotation
-  - neuro-symbolic AI
+  - deterministic abstention
   - large language model agents
-  - heterotypic doublet detection
+  - heterotypic doublet screening
+  - quality control software
   - bioinformatics benchmark
-  - safe abstention
-abstract: "A globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver), 91-cluster scRNA-seq stress-test benchmark and database-mined neuro-symbolic differential-diagnosis framework evaluated across 42 methods (2,184 model x architecture x cluster evaluations = 1,986 live LLM + 198 rule-gated; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), with fixed-output Arm 4 counterfactual attribution, multi-detector comparisons, donor-stratified validation (10 donors), and primary descriptive zero-retuning external cluster-gating assessment on 28,814 wet-lab Demuxlet and Cell Hashing PBMCs."
+abstract: "A zero-dependency pure-Python deterministic cluster-level abstention layer (scddx-guardrail v2.4.1, with --features three-way missing-gene attribution and minimal Seurat/Scanpy examples) built on frozen database-mined lineage panels (bio_tools.py v2.2.1; CellMarker 2.0 + PanglaoDB; zero hand-curated marker lists) to prevent LLM advisory tool-alert overrides rather than replace droplet doublet detectors. Evaluated across 91 blinded clusters (Blood, Pancreas, held-out Liver; 6 LLMs; 42 methods; 2,184 model x architecture x cluster evaluations = 1,986 live LLM [331/model, 0/331 errors] + 198 deterministic short-circuits) with fixed-output counterfactual attribution, fixed-annotator upstream gate swaps, independent-QC auditing across 30 routine res=0.80 wet-lab PBMC clusters (28,814 cells; GSE96583 Demuxlet, GSE108313 Cell Hashing), and 10-donor single-donor specificity analysis."
 preferred-citation:
   type: article
-  title: "Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation"
+  title: "A Deterministic Cluster-Level Abstention Layer for LLM-Based Single-Cell RNA-seq Annotation"
   authors:
     - given-names: Yingkun
       family-names: Huang
       affiliation: Wenzhou Medical University
   year: 2026
-  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.3.2"
+  url: "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.4.1"

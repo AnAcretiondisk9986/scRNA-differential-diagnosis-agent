@@ -1,0 +1,59 @@
+{
+  "per_model": [
+    {
+      "model": "opencode-go_claude-haiku-5-5",
+      "arm4_label": "4. Guardrail [opencode-go_claude-haiku-5-5]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [opencode-go_claude-haiku-5-5]",
+      "arm4": 0.956,
+      "arm1d": 0.8736,
+      "gap_pp": 8.24
+    },
+    {
+      "model": "opencode-go_deepseek-v4.1-flash",
+      "arm4_label": "4. Guardrail [opencode-go_deepseek-v4.1-flash]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [opencode-go_deepseek-v4.1-flash]",
+      "arm4": 0.9505,
+      "arm1d": 0.8462,
+      "gap_pp": 10.44
+    },
+    {
+      "model": "opencode-go_glm-5.3-flash",
+      "arm4_label": "4. Guardrail [opencode-go_glm-5.3-flash]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [opencode-go_glm-5.3-flash]",
+      "arm4": 0.9615,
+      "arm1d": 0.8407,
+      "gap_pp": 12.09
+    },
+    {
+      "model": "taff-claude_claude-opus-5-5",
+      "arm4_label": "4. Guardrail [taff-claude_claude-opus-5-5]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [taff-claude_claude-opus-5-5]",
+      "arm4": 0.9121,
+      "arm1d": 0.8242,
+      "gap_pp": 8.79
+    },
+    {
+      "model": "taff-gpt_gpt-6.2-astra",
+      "arm4_label": "4. Guardrail [taff-gpt_gpt-6.2-astra]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-astra]",
+      "arm4": 0.967,
+      "arm1d": 0.8956,
+      "gap_pp": 7.14
+    },
+    {
+      "model": "taff-gpt_gpt-6.2-sol",
+      "arm4_label": "4. Guardrail [taff-gpt_gpt-6.2-sol]",
+      "arm1d_label": "1d. scDblFinder(C)+Passive [taff-gpt_gpt-6.2-sol]",
+      "arm4": 0.9615,
+      "arm1d": 0.8901,
+      "gap_pp": 7.14
+    }
+  ],
+  "pooled_6model_mean": {
+    "arm4": 0.9514,
+    "arm1d": 0.8617,
+    "gap_pp": 8.97,
+    "min_gap_pp": 7.14,
+    "max_gap_pp": 12.09
+  }
+}

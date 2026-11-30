@@ -1,0 +1,14 @@
+gate_key,gate_label,total_flagged_of91,review_burden_pct,doublet_caught_of22,doublet_recall_pct,noise_caught_of9,noise_recall_pct,neg_ctrl_caught_of31,valid_false_abs_of60,valid_spec_pct,flagged_valid_cases,flagged_noise_cases
+G0_No_Gate,No Gate (Annotator Alone),0,0.0,0,0.0,0,0.0,0,0,100.0,,
+G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),24,26.4,8,36.4,2,22.2,10,14,76.7,MT_006; MT_010; MT_017; MT_018; MT_026; MT_033; MT_048; MT_052; MT_053; MT_056; MT_066; MT_074; MT_079; MT_086,MT_051; MT_082
+G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),4,4.4,0,0.0,2,22.2,2,2,96.7,MT_047; MT_083,MT_031; MT_082
+G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),4,4.4,0,0.0,2,22.2,2,2,96.7,MT_047; MT_083,MT_031; MT_082
+G2_scDbl050,"scDblFinder(C, 0.50)",16,17.6,16,72.7,0,0.0,16,0,100.0,,
+G3_scDbl030,"scDblFinder(C, 0.30)",26,28.6,22,100.0,0,0.0,22,4,93.3,MT_002; MT_025; MT_049; MT_081,
+G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",35,38.5,19,86.4,2,22.2,21,14,76.7,MT_006; MT_010; MT_017; MT_018; MT_026; MT_033; MT_048; MT_052; MT_053; MT_056; MT_066; MT_074; MT_079; MT_086,MT_051; MT_082
+G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",20,22.0,16,72.7,2,22.2,18,2,96.7,MT_047; MT_083,MT_031; MT_082
+G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",42,46.2,22,100.0,2,22.2,24,18,70.0,MT_002; MT_006; MT_010; MT_017; MT_018; MT_025; MT_026; MT_033; MT_048; MT_049; MT_052; MT_053; MT_056; MT_066; MT_074; MT_079; MT_081; MT_086,MT_051; MT_082
+G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",30,33.0,22,100.0,2,22.2,24,6,90.0,MT_002; MT_025; MT_047; MT_049; MT_081; MT_083,MT_031; MT_082
+G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",30,33.0,22,100.0,2,22.2,24,6,90.0,MT_002; MT_025; MT_047; MT_049; MT_081; MT_083,MT_031; MT_082
+G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),33,36.3,22,100.0,9,100.0,31,2,96.7,MT_007; MT_041,MT_003; MT_016; MT_031; MT_039; MT_040; MT_051; MT_065; MT_067; MT_082
+G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,39,42.9,22,100.0,9,100.0,31,8,86.7,MT_002; MT_007; MT_025; MT_041; MT_047; MT_049; MT_081; MT_083,MT_003; MT_016; MT_031; MT_039; MT_040; MT_051; MT_065; MT_067; MT_082

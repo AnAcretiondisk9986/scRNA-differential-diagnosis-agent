@@ -1,7 +1,7 @@
 {
-  "title": "Neuro-Symbolic Guardrails Reduce Doublet Hallucination and Tool-Alert Override in Single-Cell RNA-seq Annotation (Code, Benchmark & Preprint v2.3.2)",
+  "title": "A Deterministic Cluster-Level Abstention Layer for LLM-Based Single-Cell RNA-seq Annotation (Code, Standalone CLI & Preprint Package v2.4.1)",
   "upload_type": "software",
-  "description": "Reproducible codebase, frozen database-mined tissue-adaptive lineage panel (bio_tools.py v2.2), isolated Pi Agent bioinformatics extension, globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver) 91-cluster scRNA-seq stress-test benchmark across 42 methods (2,184 model x architecture x cluster evaluations = 1,986 live LLM + 198 rule-gated; 4 classical baselines; 6-model static consensus; scDblFinder+Passive), fixed-output Arm 4 counterfactual attribution, 54-comparison hierarchical cluster-blocked FDR audit, internal rubric fidelity & strict-synonym sensitivity audit, donor-stratified validation (10 donors), multi-detector benchmarking (scDblFinder, Scrublet, scds), primary descriptive zero-retuning external cluster-gating, incremental value over scDblFinder (0.30), & symmetric exploratory Tool #5 assessment on 28,814 wet-lab Demuxlet (GSE96583) and Cell Hashing (GSE108313) PBMCs, and LaTeX/Word/PDF submission packages (v2.3.2).",
+  "description": "Reproducible codebase, frozen database-mined tissue-adaptive lineage panel core (bio_tools.py v2.2.1, SHA-256 prefix de1d36e464971090), zero-dependency standalone Stage-1 abstention CLI (scddx-guardrail / run_guardrail_standalone.py v2.4.1) with --features three-way missing-gene attribution (NOT_IN_DATASET_GENOME, UNEXPORTED_IN_CSV_TABLE, ABSENT/MEASURED_ZERO), minimal Seurat/Scanpy 4-cluster examples, 5/5 automated CLI tests, isolated Pi Agent extension, globally blinded 3-organ (Blood, Pancreas, frozen-rule held-out Liver) 91-cluster scRNA-seq benchmark across 42 methods (6 LLMs x 4 architectures = 1,986 live LLM calls [331/model, 0/331 errors] + 198 deterministic Stage-1 short-circuits; 18 baselines), fixed-output counterfactual attribution, controlled fixed-annotator upstream gate swaps against conventional QC and scDblFinder, independent-QC wet-lab review-burden audit across 30 routine res=0.80 PBMC clusters (28,814 cells; GSE96583 Demuxlet & GSE108313 Cell Hashing), 10-donor single-donor specificity evaluation (solid-organ pooled 50/69 [72.5%]), and synchronized CMPB elsarticle, Word, and HenriquesLab bioRxiv v2.4.1 manuscript packages.",
   "creators": [
     {
       "name": "Huang, Yingkun",
@@ -10,14 +10,15 @@
   ],
   "license": "MIT",
   "access_right": "open",
-  "version": "2.3.2",
+  "version": "2.4.1",
   "keywords": [
     "single-cell RNA-seq",
     "cell type annotation",
-    "neuro-symbolic AI",
+    "deterministic abstention",
     "LLM agents",
-    "doublet detection",
+    "heterotypic doublet screening",
     "scDblFinder",
+    "quality control software",
     "bioinformatics"
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "n_cases": 91,
+  "panel_mining_ms": {
+    "Blood": 123.5,
+    "Pancreas": 188.93,
+    "Liver": 150.52,
+    "Lung": 228.32,
+    "Kidney": 203.93
+  },
+  "panel_sizes": {
+    "Blood": {
+      "n_compartments": 5,
+      "n_unique_genes": 50
+    },
+    "Pancreas": {
+      "n_compartments": 9,
+      "n_unique_genes": 90
+    },
+    "Liver": {
+      "n_compartments": 7,
+      "n_unique_genes": 70
+    },
+    "Lung": {
+      "n_compartments": 8,
+      "n_unique_genes": 80
+    },
+    "Kidney": {
+      "n_compartments": 7,
+      "n_unique_genes": 70
+    }
+  },
+  "screen_91_total_ms": 16827.5,
+  "total_profiled_wall_ms": 17724.37,
+  "screen_per_case_mean_ms": 184.92,
+  "screen_per_case_median_ms": 176.27,
+  "screen_per_case_p95_ms": 223.61,
+  "screen_per_case_min_ms": 146.49,
+  "screen_per_case_max_ms": 251.66,
+  "doublet_alerts_count": 23,
+  "no_specific_lineage_alerts_count": 10,
+  "mt_stress_alerts_count": 0,
+  "total_gated_count": 33,
+  "total_routed_live_count": 58,
+  "peak_python_heap_mb": 2.97,
+  "sqlite_db_size_mb": 117.47
+}

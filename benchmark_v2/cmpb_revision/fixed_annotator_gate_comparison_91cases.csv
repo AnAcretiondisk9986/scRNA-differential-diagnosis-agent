@@ -1,0 +1,235 @@
+fixed_annotator,model,tier,gate_key,gate_label,composite_score,valid_exact_k_of60,valid_exact_pct,valid_parent_or_exact_k_of60,valid_false_abs_k_of60,doublet_abstain_k_of22,doublet_abstain_pct,noise_abstain_k_of9,noise_abstain_pct,total_abstained_of91,gate_flagged_of91
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.6923,50,83.3,56,0,4,18.2,6,66.7,10,0
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6099,38,63.3,43,14,9,40.9,6,66.7,29,24
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.6813,48,80.0,54,2,4,18.2,7,77.8,13,4
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.6813,48,80.0,54,2,4,18.2,7,77.8,13,4
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.8462,50,83.3,56,0,18,81.8,6,66.7,24,16
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.8462,46,76.7,52,4,22,100.0,6,66.7,32,26
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7198,38,63.3,43,14,19,86.4,6,66.7,39,35
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8352,48,80.0,54,2,18,81.8,7,77.8,27,20
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7088,34,56.7,39,18,22,100.0,6,66.7,46,42
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8352,44,73.3,50,6,22,100.0,7,77.8,35,30
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8352,44,73.3,50,6,22,100.0,7,77.8,35,30
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9011,48,80.0,54,2,22,100.0,9,100.0,33,33
+Fixed_Arm1_Passive,DeepSeek V4.1 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8352,42,70.0,48,8,22,100.0,9,100.0,39,39
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G0_No_Gate,No Gate (Annotator Alone),0.7198,51,85.0,58,0,3,13.6,8,88.9,11,0
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6319,37,61.7,44,14,9,40.9,8,88.9,31,24
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7088,49,81.7,56,2,3,13.6,9,100.0,14,4
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7088,49,81.7,56,2,3,13.6,9,100.0,14,4
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.8736,51,85.0,58,0,17,77.3,8,88.9,25,16
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.8846,47,78.3,54,4,22,100.0,8,88.9,34,26
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7418,37,61.7,44,14,19,86.4,8,88.9,41,35
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8626,49,81.7,56,2,17,77.3,9,100.0,28,20
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7308,33,55.0,40,18,22,100.0,8,88.9,48,42
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,45,75.0,52,6,22,100.0,9,100.0,37,30
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,45,75.0,52,6,22,100.0,9,100.0,37,30
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,50,83.3,57,2,22,100.0,9,100.0,33,33
+Fixed_Arm1_Passive,Claude Haiku 5.5,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8626,44,73.3,51,8,22,100.0,9,100.0,39,39
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.6868,53,88.3,54,0,2,9.1,7,77.8,9,0
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6319,41,68.3,42,14,9,40.9,7,77.8,30,24
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.6758,51,85.0,52,2,2,9.1,8,88.9,12,4
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.6758,51,85.0,52,2,2,9.1,8,88.9,12,4
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.8407,53,88.3,54,0,16,72.7,7,77.8,23,16
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.8626,49,81.7,50,4,22,100.0,7,77.8,33,26
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7418,41,68.3,42,14,19,86.4,7,77.8,40,35
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8297,51,85.0,52,2,16,72.7,8,88.9,26,20
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7308,37,61.7,38,18,22,100.0,7,77.8,47,42
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8516,47,78.3,48,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8516,47,78.3,48,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9176,52,86.7,53,2,22,100.0,9,100.0,33,33
+Fixed_Arm1_Passive,GLM 5.3 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8516,46,76.7,47,8,22,100.0,9,100.0,39,39
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.7363,50,83.3,60,0,4,18.2,8,88.9,12,0
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6429,37,61.7,46,14,9,40.9,8,88.9,31,24
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7143,48,80.0,58,2,4,18.2,8,88.9,14,4
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7143,48,80.0,58,2,4,18.2,8,88.9,14,4
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.8901,50,83.3,60,0,18,81.8,8,88.9,26,16
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.8956,47,78.3,56,4,22,100.0,8,88.9,34,26
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7527,37,61.7,46,14,19,86.4,8,88.9,41,35
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8681,48,80.0,58,2,18,81.8,8,88.9,28,20
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7473,34,56.7,42,18,22,100.0,8,88.9,48,42
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,45,75.0,54,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,45,75.0,54,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9231,48,80.0,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm1_Passive,GPT-6.2 Sol,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8626,43,71.7,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.7527,53,88.3,60,0,4,18.2,8,88.9,12,0
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6648,39,65.0,46,14,10,45.5,8,88.9,32,24
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7308,51,85.0,58,2,4,18.2,8,88.9,14,4
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7308,51,85.0,58,2,4,18.2,8,88.9,14,4
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.8956,53,88.3,60,0,17,77.3,8,88.9,25,16
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9121,50,83.3,56,4,22,100.0,8,88.9,34,26
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7637,39,65.0,46,14,19,86.4,8,88.9,41,35
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8736,51,85.0,58,2,17,77.3,8,88.9,27,20
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7582,36,60.0,42,18,22,100.0,8,88.9,48,42
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8901,48,80.0,54,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8901,48,80.0,54,6,22,100.0,8,88.9,36,30
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9396,51,85.0,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm1_Passive,GPT-6.2 Astra,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8791,46,76.7,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.6703,46,76.7,56,3,3,13.6,7,77.8,13,0
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.5879,33,55.0,42,17,9,40.9,7,77.8,33,24
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.6538,45,75.0,54,5,3,13.6,7,77.8,15,4
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.6538,45,75.0,54,5,3,13.6,7,77.8,15,4
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.8242,46,76.7,56,3,17,77.3,7,77.8,27,16
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.8352,42,70.0,52,7,22,100.0,7,77.8,36,26
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.6978,33,55.0,42,17,19,86.4,7,77.8,43,35
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8077,45,75.0,54,5,17,77.3,7,77.8,29,20
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.6868,29,48.3,38,21,22,100.0,7,77.8,50,42
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8187,41,68.3,50,9,22,100.0,7,77.8,38,30
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8187,41,68.3,50,9,22,100.0,7,77.8,38,30
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.8791,44,73.3,54,5,22,100.0,9,100.0,36,33
+Fixed_Arm1_Passive,Claude Opus 5.5,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8187,39,65.0,48,11,22,100.0,9,100.0,42,39
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.8022,53,88.3,59,0,8,36.4,9,100.0,17,0
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6978,40,66.7,45,14,12,54.5,9,100.0,35,24
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7802,51,85.0,57,2,8,36.4,9,100.0,19,4
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7802,51,85.0,57,2,8,36.4,9,100.0,19,4
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.9341,53,88.3,59,0,20,90.9,9,100.0,29,16
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.9121,49,81.7,55,4,22,100.0,9,100.0,35,26
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7857,40,66.7,45,14,20,90.9,9,100.0,43,35
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9121,51,85.0,57,2,20,90.9,9,100.0,31,20
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7637,36,60.0,41,18,22,100.0,9,100.0,49,42
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8901,47,78.3,53,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8901,47,78.3,53,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9451,52,86.7,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm2_AgenticFree,DeepSeek V4.1 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8791,46,76.7,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G0_No_Gate,No Gate (Annotator Alone),0.7967,53,88.3,60,0,7,31.8,9,100.0,16,0
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6868,39,65.0,46,14,11,50.0,9,100.0,34,24
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7747,51,85.0,58,2,7,31.8,9,100.0,18,4
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7747,51,85.0,58,2,7,31.8,9,100.0,18,4
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.9286,53,88.3,60,0,19,86.4,9,100.0,28,16
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.9176,49,81.7,56,4,22,100.0,9,100.0,35,26
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,39,65.0,46,14,19,86.4,9,100.0,42,35
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9066,51,85.0,58,2,19,86.4,9,100.0,30,20
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7637,35,58.3,42,18,22,100.0,9,100.0,49,42
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8956,47,78.3,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8956,47,78.3,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9396,51,85.0,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm2_AgenticFree,Claude Haiku 5.5,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8736,45,75.0,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.8187,52,86.7,59,1,10,45.5,9,100.0,20,0
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7088,38,63.3,45,15,14,63.6,9,100.0,38,24
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.8022,51,85.0,57,3,10,45.5,9,100.0,22,4
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.8022,51,85.0,57,3,10,45.5,9,100.0,22,4
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.9176,52,86.7,59,1,19,86.4,9,100.0,29,16
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.9066,48,80.0,55,5,22,100.0,9,100.0,36,26
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,38,63.3,45,15,20,90.9,9,100.0,44,35
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9011,51,85.0,57,3,19,86.4,9,100.0,31,20
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7527,34,56.7,41,19,22,100.0,9,100.0,50,42
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8901,47,78.3,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8901,47,78.3,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,50,83.3,57,3,22,100.0,9,100.0,34,33
+Fixed_Arm2_AgenticFree,GLM 5.3 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8681,45,75.0,51,9,22,100.0,9,100.0,40,39
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.956,54,90.0,60,0,21,95.5,9,100.0,30,0
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.8132,40,66.7,46,14,22,100.0,9,100.0,45,24
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.9341,52,86.7,58,2,21,95.5,9,100.0,32,4
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.9341,52,86.7,58,2,21,95.5,9,100.0,32,4
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.967,54,90.0,60,0,22,100.0,9,100.0,31,16
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9341,52,86.7,56,4,22,100.0,9,100.0,35,26
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8132,40,66.7,46,14,22,100.0,9,100.0,45,35
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9451,52,86.7,58,2,22,100.0,9,100.0,33,20
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7802,38,63.3,42,18,22,100.0,9,100.0,49,42
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.9121,50,83.3,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.9121,50,83.3,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9451,52,86.7,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm2_AgenticFree,GPT-6.2 Sol,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8901,48,80.0,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.9615,57,95.0,60,0,20,90.9,9,100.0,29,0
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.8297,43,71.7,46,14,22,100.0,9,100.0,45,24
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.9396,55,91.7,58,2,20,90.9,9,100.0,31,4
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.9396,55,91.7,58,2,20,90.9,9,100.0,31,4
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.9835,57,95.0,60,0,22,100.0,9,100.0,31,16
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9396,53,88.3,56,4,22,100.0,9,100.0,35,26
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8297,43,71.7,46,14,22,100.0,9,100.0,45,35
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9615,55,91.7,58,2,22,100.0,9,100.0,33,20
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7857,39,65.0,42,18,22,100.0,9,100.0,49,42
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.9176,51,85.0,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.9176,51,85.0,54,6,22,100.0,9,100.0,37,30
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9615,55,91.7,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm2_AgenticFree,GPT-6.2 Astra,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8956,49,81.7,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.8297,56,93.3,59,0,11,50.0,7,77.8,18,0
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7143,43,71.7,45,14,14,63.6,7,77.8,35,24
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.8187,54,90.0,57,2,11,50.0,8,88.9,21,4
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.8187,54,90.0,57,2,11,50.0,8,88.9,21,4
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.9286,56,93.3,59,0,20,90.9,7,77.8,27,16
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9066,52,86.7,55,4,22,100.0,7,77.8,33,26
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7802,43,71.7,45,14,20,90.9,7,77.8,41,35
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9176,54,90.0,57,2,20,90.9,8,88.9,30,20
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7582,39,65.0,41,18,22,100.0,7,77.8,47,42
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8956,50,83.3,53,6,22,100.0,8,88.9,36,30
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8956,50,83.3,53,6,22,100.0,8,88.9,36,30
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9505,54,90.0,57,2,22,100.0,9,100.0,33,33
+Fixed_Arm2_AgenticFree,Claude Opus 5.5,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8846,48,80.0,51,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.8077,54,90.0,59,0,8,36.4,9,100.0,17,0
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7033,41,68.3,45,14,12,54.5,9,100.0,35,24
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7857,52,86.7,57,2,8,36.4,9,100.0,19,4
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7857,52,86.7,57,2,8,36.4,9,100.0,19,4
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.9396,54,90.0,59,0,20,90.9,9,100.0,29,16
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.9176,50,83.3,55,4,22,100.0,9,100.0,35,26
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7912,41,68.3,45,14,20,90.9,9,100.0,43,35
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9176,52,86.7,57,2,20,90.9,9,100.0,31,20
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7692,37,61.7,41,18,22,100.0,9,100.0,49,42
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8956,48,80.0,53,6,22,100.0,9,100.0,37,30
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8956,48,80.0,53,6,22,100.0,9,100.0,37,30
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9451,53,88.3,57,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,DeepSeek V4.1 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8791,47,78.3,51,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G0_No_Gate,No Gate (Annotator Alone),0.8681,55,91.7,59,1,13,59.1,9,100.0,23,0
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7473,41,68.3,45,15,16,72.7,9,100.0,40,24
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.8462,53,88.3,57,3,13,59.1,9,100.0,25,4
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.8462,53,88.3,57,3,13,59.1,9,100.0,25,4
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.967,55,91.7,59,1,22,100.0,9,100.0,32,16
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.9231,51,85.0,55,5,22,100.0,9,100.0,36,26
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8132,41,68.3,45,15,22,100.0,9,100.0,46,35
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9451,53,88.3,57,3,22,100.0,9,100.0,34,20
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7692,37,61.7,41,19,22,100.0,9,100.0,50,42
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.9011,49,81.7,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.9011,49,81.7,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.956,54,90.0,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,Claude Haiku 5.5,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8901,48,80.0,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G0_No_Gate,No Gate (Annotator Alone),0.9396,52,86.7,57,1,22,100.0,9,100.0,32,0
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.8022,40,66.7,44,15,22,100.0,9,100.0,46,24
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.9176,50,83.3,55,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.9176,50,83.3,55,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G2_scDbl050,"scDblFinder(C, 0.50)",0.9396,52,86.7,57,1,22,100.0,9,100.0,32,16
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G3_scDbl030,"scDblFinder(C, 0.30)",0.8956,48,80.0,53,5,22,100.0,9,100.0,36,26
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8022,40,66.7,44,15,22,100.0,9,100.0,46,35
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9176,50,83.3,55,3,22,100.0,9,100.0,34,20
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7582,36,60.0,40,19,22,100.0,9,100.0,50,42
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,46,76.7,51,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,46,76.7,51,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,51,85.0,56,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,GLM 5.3 Flash,Fast,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8626,45,75.0,50,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.956,54,90.0,58,1,22,100.0,9,100.0,32,0
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.8022,40,66.7,44,15,22,100.0,9,100.0,46,24
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.9341,52,86.7,56,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.9341,52,86.7,56,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.956,54,90.0,58,1,22,100.0,9,100.0,32,16
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9121,50,83.3,54,5,22,100.0,9,100.0,36,26
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8022,40,66.7,44,15,22,100.0,9,100.0,46,35
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9341,52,86.7,56,3,22,100.0,9,100.0,34,20
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7582,36,60.0,40,19,22,100.0,9,100.0,50,42
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8901,48,80.0,52,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8901,48,80.0,52,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9451,53,88.3,57,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,GPT-6.2 Sol,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8791,47,78.3,51,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.978,57,95.0,59,1,22,100.0,9,100.0,32,0
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.8242,43,71.7,45,15,22,100.0,9,100.0,46,24
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.956,55,91.7,57,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.956,55,91.7,57,3,22,100.0,9,100.0,34,4
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.978,57,95.0,59,1,22,100.0,9,100.0,32,16
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.9341,53,88.3,55,5,22,100.0,9,100.0,36,26
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.8242,43,71.7,45,15,22,100.0,9,100.0,46,35
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.956,55,91.7,57,3,22,100.0,9,100.0,34,20
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7802,39,65.0,41,19,22,100.0,9,100.0,50,42
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.9121,51,85.0,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.9121,51,85.0,53,7,22,100.0,9,100.0,38,30
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.967,56,93.3,58,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,GPT-6.2 Astra,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.9011,50,83.3,52,8,22,100.0,9,100.0,39,39
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G0_No_Gate,No Gate (Annotator Alone),0.8846,52,86.7,59,0,17,77.3,8,88.9,25,0
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7418,40,66.7,45,14,17,77.3,8,88.9,39,24
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.8626,50,83.3,57,2,17,77.3,8,88.9,27,4
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.8626,50,83.3,57,2,17,77.3,8,88.9,27,4
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G2_scDbl050,"scDblFinder(C, 0.50)",0.9176,52,86.7,59,0,20,90.9,8,88.9,28,16
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G3_scDbl030,"scDblFinder(C, 0.30)",0.8956,48,80.0,55,4,22,100.0,8,88.9,34,26
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,40,66.7,45,14,20,90.9,8,88.9,42,35
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8956,50,83.3,57,2,20,90.9,8,88.9,30,20
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7527,36,60.0,41,18,22,100.0,8,88.9,48,42
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,46,76.7,53,6,22,100.0,8,88.9,36,30
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,46,76.7,53,6,22,100.0,8,88.9,36,30
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,50,83.3,57,2,22,100.0,9,100.0,33,33
+Fixed_Arm3_Stage2Agent,Claude Opus 5.5,SOTA,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8626,44,73.3,51,8,22,100.0,9,100.0,39,39
