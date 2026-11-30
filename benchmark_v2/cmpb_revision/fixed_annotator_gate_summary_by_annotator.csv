@@ -1,40 +1,40 @@
 fixed_annotator,gate_key,gate_label,score_min,score_max,score_mean,valid_exact_min,valid_exact_max,valid_fa_min,valid_fa_max,dbl_min,dbl_max,noise_min,noise_max,gate_flagged
 Fixed_Arm1_Passive,G0_No_Gate,No Gate (Annotator Alone),0.6703,0.7527,0.7097,76.7,88.3,0,3,2,4,6,8,0
-Fixed_Arm1_Passive,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.5879,0.6648,0.6282,55.0,68.3,14,17,9,10,6,8,24
+Fixed_Arm1_Passive,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.5769,0.6538,0.6172,55.0,68.3,14,17,8,9,6,8,24
 Fixed_Arm1_Passive,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.6538,0.7308,0.6941,75.0,85.0,2,5,2,4,7,9,4
 Fixed_Arm1_Passive,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.6538,0.7308,0.6941,75.0,85.0,2,5,2,4,7,9,4
-Fixed_Arm1_Passive,G2_scDbl050,"scDblFinder(C, 0.50)",0.8242,0.8956,0.8617,76.7,88.3,0,3,16,18,6,8,16
-Fixed_Arm1_Passive,G3_scDbl030,"scDblFinder(C, 0.30)",0.8352,0.9121,0.8727,70.0,83.3,4,7,22,22,6,8,26
-Fixed_Arm1_Passive,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.6978,0.7637,0.7363,55.0,68.3,14,17,19,19,6,8,35
-Fixed_Arm1_Passive,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8077,0.8736,0.8462,75.0,85.0,2,5,16,18,7,9,20
-Fixed_Arm1_Passive,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.6868,0.7582,0.7271,48.3,61.7,18,21,22,22,6,8,42
-Fixed_Arm1_Passive,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8187,0.8901,0.8571,68.3,80.0,6,9,22,22,7,9,30
-Fixed_Arm1_Passive,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8187,0.8901,0.8571,68.3,80.0,6,9,22,22,7,9,30
+Fixed_Arm1_Passive,G2_scDbl050,"scDblFinder(C, 0.50)",0.8352,0.9066,0.8709,76.7,88.3,0,3,18,18,6,8,18
+Fixed_Arm1_Passive,G3_scDbl030,"scDblFinder(C, 0.30)",0.8132,0.8901,0.8507,70.0,83.3,4,7,20,20,6,8,24
+Fixed_Arm1_Passive,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.6978,0.7637,0.7363,55.0,68.3,14,17,19,19,6,8,36
+Fixed_Arm1_Passive,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8187,0.8846,0.8553,75.0,85.0,2,5,18,18,7,9,22
+Fixed_Arm1_Passive,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.6758,0.7473,0.7161,48.3,61.7,18,21,21,21,6,8,42
+Fixed_Arm1_Passive,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.7967,0.8681,0.8352,68.3,80.0,6,9,20,20,7,9,28
+Fixed_Arm1_Passive,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.7967,0.8681,0.8352,68.3,80.0,6,9,20,20,7,9,28
 Fixed_Arm1_Passive,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.8791,0.9396,0.9148,73.3,86.7,2,5,22,22,9,9,33
 Fixed_Arm1_Passive,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8187,0.8791,0.8516,65.0,76.7,8,11,22,22,9,9,39
 Fixed_Arm2_AgenticFree,G0_No_Gate,No Gate (Annotator Alone),0.7967,0.9615,0.8608,86.7,95.0,0,1,7,21,7,9,0
-Fixed_Arm2_AgenticFree,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6868,0.8297,0.7418,63.3,71.7,14,15,11,22,7,9,24
+Fixed_Arm2_AgenticFree,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.6868,0.8297,0.7381,63.3,71.7,14,15,11,22,7,9,24
 Fixed_Arm2_AgenticFree,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7747,0.9396,0.8416,85.0,91.7,2,3,7,21,8,9,4
 Fixed_Arm2_AgenticFree,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7747,0.9396,0.8416,85.0,91.7,2,3,7,21,8,9,4
-Fixed_Arm2_AgenticFree,G2_scDbl050,"scDblFinder(C, 0.50)",0.9176,0.9835,0.9432,86.7,95.0,0,1,19,22,7,9,16
-Fixed_Arm2_AgenticFree,G3_scDbl030,"scDblFinder(C, 0.30)",0.9066,0.9396,0.9194,80.0,88.3,4,5,22,22,7,9,26
-Fixed_Arm2_AgenticFree,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,0.8297,0.793,63.3,71.7,14,15,19,22,7,9,35
-Fixed_Arm2_AgenticFree,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9011,0.9615,0.924,85.0,91.7,2,3,19,22,8,9,20
-Fixed_Arm2_AgenticFree,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7527,0.7857,0.7674,56.7,65.0,18,19,22,22,7,9,42
-Fixed_Arm2_AgenticFree,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8901,0.9176,0.9002,78.3,85.0,6,7,22,22,8,9,30
-Fixed_Arm2_AgenticFree,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8901,0.9176,0.9002,78.3,85.0,6,7,22,22,8,9,30
+Fixed_Arm2_AgenticFree,G2_scDbl050,"scDblFinder(C, 0.50)",0.9286,0.9835,0.9451,86.7,95.0,0,1,19,22,7,9,18
+Fixed_Arm2_AgenticFree,G3_scDbl030,"scDblFinder(C, 0.30)",0.9066,0.9396,0.9176,80.0,88.3,4,5,21,22,7,9,24
+Fixed_Arm2_AgenticFree,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,0.8297,0.793,63.3,71.7,14,15,19,22,7,9,36
+Fixed_Arm2_AgenticFree,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.9066,0.9615,0.9258,85.0,91.7,2,3,19,22,8,9,22
+Fixed_Arm2_AgenticFree,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7527,0.7857,0.7655,56.7,65.0,18,19,21,22,7,9,42
+Fixed_Arm2_AgenticFree,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8846,0.9176,0.8984,78.3,85.0,6,7,21,22,8,9,28
+Fixed_Arm2_AgenticFree,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8846,0.9176,0.8984,78.3,85.0,6,7,21,22,8,9,28
 Fixed_Arm2_AgenticFree,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,0.9615,0.9451,83.3,91.7,2,3,22,22,9,9,33
 Fixed_Arm2_AgenticFree,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8681,0.8956,0.8818,75.0,81.7,8,9,22,22,9,9,39
 Fixed_Arm3_Stage2Agent,G0_No_Gate,No Gate (Annotator Alone),0.8077,0.978,0.9057,86.7,95.0,0,1,8,22,8,9,0
 Fixed_Arm3_Stage2Agent,G1a_QC_Fixed,Conv. QC (MT>=10% or nFeat<300),0.7033,0.8242,0.7702,66.7,71.7,14,15,12,22,8,9,24
 Fixed_Arm3_Stage2Agent,G1b_QC_MAD_MT,Conv. QC (3-MAD MT/lowFeat >=50%),0.7857,0.956,0.8837,83.3,91.7,2,3,8,22,8,9,4
 Fixed_Arm3_Stage2Agent,G1c_QC_MAD_MTRibo,Conv. QC (3-MAD MT/Ribo/lowFeat >=50%),0.7857,0.956,0.8837,83.3,91.7,2,3,8,22,8,9,4
-Fixed_Arm3_Stage2Agent,G2_scDbl050,"scDblFinder(C, 0.50)",0.9176,0.978,0.9496,86.7,95.0,0,1,20,22,8,9,16
-Fixed_Arm3_Stage2Agent,G3_scDbl030,"scDblFinder(C, 0.30)",0.8956,0.9341,0.913,80.0,88.3,4,5,22,22,8,9,26
-Fixed_Arm3_Stage2Agent,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,0.8242,0.8013,66.7,71.7,14,15,20,22,8,9,35
-Fixed_Arm3_Stage2Agent,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8956,0.956,0.9277,83.3,91.7,2,3,20,22,8,9,20
+Fixed_Arm3_Stage2Agent,G2_scDbl050,"scDblFinder(C, 0.50)",0.9176,0.978,0.9496,86.7,95.0,0,1,20,22,8,9,18
+Fixed_Arm3_Stage2Agent,G3_scDbl030,"scDblFinder(C, 0.30)",0.8956,0.9341,0.913,80.0,88.3,4,5,22,22,8,9,24
+Fixed_Arm3_Stage2Agent,G4a_QCfixed_scDbl050,"Conv. QC(Fixed) + scDblFinder(C, 0.50)",0.7747,0.8242,0.8013,66.7,71.7,14,15,20,22,8,9,36
+Fixed_Arm3_Stage2Agent,G4b_QCmad_scDbl050,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",0.8956,0.956,0.9277,83.3,91.7,2,3,20,22,8,9,22
 Fixed_Arm3_Stage2Agent,G5a_QCfixed_scDbl030,"Conv. QC(Fixed) + scDblFinder(C, 0.30)",0.7527,0.7802,0.7646,60.0,65.0,18,19,22,22,8,9,42
-Fixed_Arm3_Stage2Agent,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,0.9121,0.891,76.7,85.0,6,7,22,22,8,9,30
-Fixed_Arm3_Stage2Agent,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,0.9121,0.891,76.7,85.0,6,7,22,22,8,9,30
+Fixed_Arm3_Stage2Agent,G5b_QCmadMT_scDbl030,"Conv. QC(3-MAD MT) + scDblFinder(C, 0.30)",0.8736,0.9121,0.891,76.7,85.0,6,7,22,22,8,9,28
+Fixed_Arm3_Stage2Agent,G5c_QCmadMTRibo_scDbl030,"Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)",0.8736,0.9121,0.891,76.7,85.0,6,7,22,22,8,9,28
 Fixed_Arm3_Stage2Agent,G6_Stage1_Guardrail,Stage-1 Guardrail (v2.2 Frozen),0.9286,0.967,0.9451,83.3,93.3,2,2,22,22,9,9,33
 Fixed_Arm3_Stage2Agent,G7_Combined_QCmad_scDbl030_S1,Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1,0.8626,0.9011,0.8791,73.3,83.3,8,8,22,22,9,9,39
