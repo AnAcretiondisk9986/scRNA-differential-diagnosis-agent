@@ -1,0 +1,10 @@
+﻿case_id,dataset,original_id,n_cells_authoritative_blinded,n_cells_reconstructed_A2,n_cells_fixed,n_cells_archived_legacy,count_match_A2_vs_blind,count_match_fixed_vs_blind,A2_vs_fixed_intersection,A2_only,fixed_only,A2_vs_fixed_jaccard,A2_vs_fixed_SETS_IDENTICAL,A2_vs_legacy_intersection,A2_only_vs_legacy,legacy_only,A2_vs_legacy_jaccard,A2_vs_legacy_SETS_IDENTICAL,verdict
+MT_003,pbmc3k,noise_pan_mixture,133,133,133,133,True,True,28,105,105,0.1176,False,24,109,109,0.0992,False,FAIL
+MT_016,pancreas_baron,noise_pan_mixture,165,165,165,200,True,True,18,147,147,0.0577,False,17,148,183,0.0489,False,FAIL
+MT_031,pbmc3k,noise_high_mt_artifact,57,57,57,80,True,True,57,0,0,1.0,True,0,57,80,0.0,False,PASS
+MT_039,pancreas_baron,noise_ribo_stress_artifact,110,110,110,80,True,True,110,0,0,1.0,True,35,75,45,0.2258,False,PASS
+MT_040,pbmc3k,noise_random_bg,100,100,100,100,True,True,7,93,93,0.0363,False,6,94,94,0.0309,False,FAIL
+MT_051,liver_macparland,noise_pan_mixture,150,150,150,150,True,True,17,133,133,0.0601,False,11,139,139,0.0381,False,FAIL
+MT_065,liver_macparland,noise_random_bg,120,120,120,100,True,True,2,118,118,0.0084,False,1,119,99,0.0046,False,FAIL
+MT_067,pancreas_baron,noise_random_bg,120,120,120,100,True,True,1,119,119,0.0042,False,0,120,100,0.0,False,FAIL
+MT_082,liver_macparland,noise_high_mt_artifact,100,100,100,80,True,True,100,0,0,1.0,True,0,100,80,0.0,False,PASS

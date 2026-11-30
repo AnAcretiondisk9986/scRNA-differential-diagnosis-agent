@@ -1,0 +1,10 @@
+﻿case_id,rule,n_A2,n_fixed,A2_vs_archived_rows_differing,fixed_vs_archived_rows_differing,A2_equal,fixed_equal
+MT_003,noise_pan_mixture,133,133,0,7552,TRUE,FALSE
+MT_016,noise_pan_mixture,165,165,0,11357,TRUE,FALSE
+MT_031,deterministic (percent.mt >= 5 on RAW filtered 10x),57,57,0,0,TRUE,TRUE
+MT_039,noise_ribo_stress_artifact,110,110,0,0,TRUE,TRUE
+MT_040,noise_random_bg,100,100,0,8392,TRUE,FALSE
+MT_051,noise_pan_mixture,150,150,0,11180,TRUE,FALSE
+MT_065,noise_random_bg,120,120,0,9979,TRUE,FALSE
+MT_067,noise_random_bg,120,120,0,10450,TRUE,FALSE
+MT_082,noise_high_mt_artifact,100,100,0,0,TRUE,TRUE
