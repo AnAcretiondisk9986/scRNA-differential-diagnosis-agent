@@ -289,12 +289,12 @@ def build_fig2():
     axA.set_ylim(6.05, -0.60)
     axA.set_xticks([0, 20, 40, 60, 80, 100])
     axA.set_xticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.5)
-    axA.set_xlabel("True-Doublet Override Rate (%, with 95% Clopper–Pearson CI)", fontsize=8.8, fontweight="bold", color=PAL["ink"], labelpad=6)
+    axA.set_xlabel("Simulated-Doublet Override Rate (%, with 95% Clopper–Pearson CI)", fontsize=8.7, fontweight="bold", color=PAL["ink"], labelpad=6)
 
     add_panel_label(
         axA, "A",
         "Arm 3 Soft-Prompt Overrides vs Arm 4 Hard Gate",
-        "Fraction of n = 22 true doublets overridden to single-cell labels",
+        "Fraction of n = 22 simulated doublets overridden to single-lineage labels",
         x_pad=-0.02, y_title=1.09
     )
 
@@ -454,8 +454,8 @@ def build_fig3():
     # ------------------ PANEL A: Standalone Upstream Gate Comparison ----------
     clean_axes(axA, grid_axis="x")
     gate_spec_A = [
-        ("G1a_QC_Fixed",             "Conv. QC\n(MT≥10% / nFeat<300)"),
-        ("G1c_QC_MAD_MTRibo",        "Conv. QC\n(3-MAD MT/Ribo/Feat)"),
+        ("G1a_QC_Fixed",             "Fixed QC\n(MT≥10% / nFeat<300)"),
+        ("G1c_QC_MAD_MTRibo",        "Adaptive 3-MAD QC"),
         ("G2_scDbl050",              "scDblFinder(C, 0.50)"),
         ("G3_scDbl030",              "scDblFinder(C, 0.30)"),
         ("G4b_QCmad_scDbl050",       "3-MAD QC +\nscDblFinder(0.50)"),
@@ -592,10 +592,10 @@ def build_fig3():
     # Concise top summary callout box in clean headroom (y = 0.992 .. 1.055)
     axB.text(
         2.0, 1.028,
-        "Fixed Stage-2: Stage-1 (0.945) ≈ scDbl 0.50 (0.950), +2.8–3.3 pp vs scDbl 0.30, +5.0–5.5 pp vs 3-MAD+0.30\n"
-        "Fixed Passive: Stage-1 (0.915) gains +3.3–7.7 pp vs scDbl 0.50 (0.862) via 9/9 noise/artifact interception",
-        ha="center", va="center", fontsize=7.5, color=PAL["ink"], linespacing=1.3,
-        bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.12", facecolor="#F8FAFC", edgecolor="#CBD5E1", linewidth=0.9),
+        "Fixed Advisory (Arm 3): Stage-1 (0.945) vs scDbl 0.50 (0.950; all q=1.000), scDbl 0.30 (0.913), 3-MAD+0.30 (0.891)\n"
+        "Fixed Passive (Arm 1): Stage-1 (0.915) vs no gate (0.710; all q≤0.0006) & scDbl 0.50 (0.871; 9/9 noise intercepted)",
+        ha="center", va="center", fontsize=7.2, color=PAL["ink"], linespacing=1.3,
+        bbox=dict(boxstyle="round,pad=0.30,rounding_size=0.12", facecolor="#F8FAFC", edgecolor="#CBD5E1", linewidth=0.9),
         zorder=6
     )
 
@@ -671,7 +671,7 @@ def build_fig4():
     strata_meta = [
         ("dbl_ge50_of3",   "real_doublet_enriched_ge50",     "≥50% Doublet [3]",              PAL["crimson"], None),
         ("dbl_25_50_of4",  "real_doublet_enriched_25_50",    "25–50% Doublet [4]",            PAL["amber"],   None),
-        ("hto_neg_of2",    "real_negative_lowqual_artifact", "HTO-neg High-UMI Non-PBMC [2]", PAL["pu_vivid"], None),
+        ("hto_neg_of2",    "real_negative_lowqual_artifact", "HTO-neg-enriched, high-UMI [2]", PAL["pu_vivid"], None),
         ("mixed_of4",      "real_mixed_cluster_stdres",      "Std-res Mixed [4]",             PAL["cobalt"],  None),
         ("interm_of6",     "other_cluster",                  "Intermediate 15–24% Dbl [6]",   PAL["sky"],     None),
         ("singlet_fp_of11","pure_real_singlet",              "Singlet-dominated FP [11]",     PAL["slate_lt"], "///"),
@@ -709,10 +709,18 @@ def build_fig4():
                          fontsize=8.0, fontweight="bold", color=txt_col, bbox=txt_bbox, zorder=5)
         bottoms += vals
 
-    # Total flagged count & % above each bar
-    for xi, tot, pct in zip(xA, g_sub["total_review_of30"].values, g_sub["review_burden_pct"].values):
-        axA.text(xi, tot + 0.38, f"{int(tot)}/30\n({pct:.1f}%)",
-                 ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=PAL["ink"], linespacing=1.08, zorder=5)
+    # Compute exact review profile counts directly from df_qc
+    prof_counts = [
+        int(df_qc.loc[df_qc["al_scdbl50"].astype(bool), "n_cells"].sum()),
+        int(df_qc.loc[df_qc["al_scdbl30"].astype(bool), "n_cells"].sum()),
+        int(df_qc.loc[df_qc["qc_mad3_ge50pct"].astype(bool) | df_qc["al_scdbl30"].astype(bool), "n_cells"].sum()),
+        int(df_qc.loc[df_qc["al_stage1"].astype(bool), "n_cells"].sum()),
+        int(df_qc.loc[df_qc["qc_mad3_ge50pct"].astype(bool) | df_qc["al_scdbl30"].astype(bool) | df_qc["al_stage1"].astype(bool), "n_cells"].sum()),
+    ]
+    # Total flagged count & review profiles above each bar
+    for xi, tot, prof in zip(xA, g_sub["total_review_of30"].values, prof_counts):
+        axA.text(xi, tot + 0.35, f"{int(tot)}/30\n({prof:,} cells)",
+                 ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=PAL["ink"], linespacing=1.10, zorder=5)
 
     # Compact legend in wide-open upper-left whitespace (bars 0..2 max height = 6)
     legA_handles = [
@@ -722,21 +730,21 @@ def build_fig4():
     axA.legend(
         handles=legA_handles, loc="upper left", bbox_to_anchor=(0.01, 0.99),
         frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", framealpha=0.95,
-        fontsize=7.3, handlelength=1.2, labelspacing=0.35, title="Stratum [Total of 30]",
-        title_fontsize=7.6
+        fontsize=7.2, handlelength=1.2, labelspacing=0.35, title="Stratum [Total of 30]",
+        title_fontsize=7.5
     )
 
     axA.set_xticks(xA)
     axA.set_xticklabels(g_sub["x_lbl"].values, fontsize=7.9, fontweight="bold")
-    axA.set_ylim(0, 17.5)
+    axA.set_ylim(0, 17.8)
     axA.set_yticks([0, 3, 6, 9, 12, 15])
     axA.set_ylabel("Flagged Clusters for Manual Review (of 30)", fontsize=8.8, fontweight="bold", color=PAL["ink"])
 
     # Clean 2-line bottom sensitivity note aligned neatly under Panel A
     axA.text(
         0.50, -0.19,
-        "PBMC-only sensitivity (excl. 2 non-PBMC, n = 28):\nStage-1 = 11/28 (39.3%) vs scDbl(0.30) = 5/28 (17.9%)",
-        transform=axA.transAxes, ha="center", va="top", fontsize=7.3, style="italic", color=PAL["ink_mid"], linespacing=1.25
+        "Sensitivity excl. GSE108313 C3 & C5 (n = 28):\nStage-1 = 11/28 (39.3%) vs 3-MAD+scDbl(0.30) = 6/28 (21.4%)",
+        transform=axA.transAxes, ha="center", va="top", fontsize=7.25, style="italic", color=PAL["ink_mid"], linespacing=1.25
     )
 
     add_panel_label(
@@ -784,9 +792,9 @@ def build_fig4():
     axB.set_ylabel("Cluster Median Genes (nFeature_RNA, log scale)", fontsize=8.6, fontweight="bold", color=PAL["ink"])
 
     # Non-overlapping callouts for key QC discoveries
-    # 1) GSE108313 C3 & C5 (high-UMI HTO-neg non-PBMC)
+    # 1) GSE108313 C3 & C5 (high-UMI HTO-neg-enriched)
     axB.annotate(
-        "GSE108313 C3 & C5\n20k–24k UMI, 4.4k–5.0k genes\nMT 2.3% (HTO-neg non-PBMC;\nStage-1 only)",
+        "GSE108313 C3 & C5\n20k–24k UMI, 4.4k–5.0k genes\nMT 2.3% (HTO-neg-enriched;\nStage-1 only)",
         xy=(19905, 4445), xytext=(1550, 3250),
         ha="left", va="center", fontsize=7.3, fontweight="bold", color=PAL["purple"],
         bbox=dict(boxstyle="round,pad=0.30,rounding_size=0.10", facecolor=PAL["pu_bg"], edgecolor=PAL["pu_vivid"], linewidth=0.95),
