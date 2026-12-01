@@ -179,11 +179,13 @@ python scripts/41_build_cmpb_revised_word_package.py
 python -m unittest discover -s tests -p "test_standalone_cli.py" -v
 ```
 
-### Manuscript & Preprint Packages (`v2.4.1`)
+> **Note on the noise/artifact and simulated-doublet controls.** `scripts/21_eval_scdblfinder_multitissue.R` and `scripts/30a_eval_scds_and_export_91cases.R` as committed here still rebuild those controls with hard-coded sample sizes (`min(80)` / `min(100)`) and re-seed before each selection, which does not reproduce the cells the blinded benchmark used. The numbers reported in the manuscript come from the recomputation on the original cells; the barcode-level verification tables are in `benchmark_v2/pairing_audit/`, and the corrected score and QC tables are `benchmark_v2/stress_boundaries/scdblfinder_91cases_scores.csv`, `benchmark_v2/waveB_real_doublets/{multidetector,scds}_91cases_scores.csv` and `benchmark_v2/cmpb_revision/benchmark91_independent_qc.csv`. Re-running the two scripts above without that correction will not reproduce the published values.
+
+### Manuscript & Preprint Packages (`v2.4.5`)
 * **Official Elsevier LaTeX (`elsarticle` CMPB)**: `manuscript/submission/latex_elsarticle/` (`manuscript_elsarticle.tex` single-column review + `manuscript_elsarticle_twocol.tex` 5p two-column proof + `supplementary_elsarticle.tex` [Tables S1A–S12, Figs. S1–S6] + `references.bib` [42 main DOI refs] + `figures/Graphical_Abstract_CMPB.png` + Tectonic PDFs)
 * **Official HenriquesLab `bioRxiv` Two-Column Preprint**: `manuscript/submission/biorxiv_latex/` (`zHenriquesLab-StyleBioRxiv.cls`, `manuscript_biorxiv.tex`) -> upload-ready PDFs in `manuscript/submission/biorxiv_preprint/` (`bioRxiv_Preprint_Manuscript.pdf`, `bioRxiv_Supplementary_Materials.pdf`)
 * **Synchronized Elsevier CMPB Word (`.docx`) Package**: `manuscript/submission/word_elsevier/` (`Title_Page.docx`, `Highlights.docx`, `Graphical_Abstract_CMPB.png`, `Manuscript_CMPB.docx`, `Supplementary_Materials_CMPB.docx`, `Cover_Letter_CMPB.docx`, `Response_to_Reviewer_CMPB.docx`, declaration forms)
-* **Release Tag (`v2.4.1`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.4.1](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.4.1)
+* **Release Tag (`v2.4.5`)**: [https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.4.5](https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent/releases/tag/v2.4.1)
 
 ---
 

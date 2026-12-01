@@ -4,7 +4,7 @@
 **Author:** Yingkun Huang  
 **Affiliation:** Wenzhou Medical University, Wenzhou, China  
 **Correspondence:** HuangYingkun0822@wmu.edu.cn  
-**Counts:** Structured Abstract 242 words (CMPB limit <= 250); Main Body 3,387 words (Sections 1–5, excl. tables/captions/declarations/refs; CMPB limit <= 3,500); 4 Main Tables; 4 Main Figures + Graphical Abstract; 5 Highlights (all <= 85 characters); 12 Supplementary Tables (Tables S1A–S12); 6 Supplementary Figures (Figures S1–S6); 42 Verified DOI References  
+**Counts:** Structured Abstract 242 words (CMPB limit <= 250); Main Body 3,387 words (Sections 1–5, excl. tables/captions/declarations/refs; CMPB limit <= 3,500); 3 Main Tables; 4 Main Figures + Graphical Abstract; 5 Highlights (all <= 85 characters); 12 Supplementary Tables (Tables S1A–S12); 6 Supplementary Figures (Figures S1–S6); 30 Verified DOI References  
 **Software Package:** `scddx-guardrail` v2.4.1 (`pyproject.toml`; standalone CLI `tools/run_guardrail_standalone.py` v2.4.1 with `--features` three-way missing-gene attribution; frozen `tools/bio_tools.py` v2.2.1 SHA-256 prefix `de1d36e464971090`; 5/5 automated tests passing in `tests/test_standalone_cli.py`; bundled Seurat/Scanpy 4-cluster examples in `examples/minimal_seurat_scanpy_example/`)
 
 All Elsevier LaTeX PDFs in this package are compiled directly from editable `elsarticle` LaTeX sources via **Tectonic (XeTeX + BibTeX)**, and all Word (`.docx`) submission files are generated reproducibly directly from the finalized `elsarticle` LaTeX sources via `scripts/41_build_cmpb_revised_word_package.py` to guarantee exact content parity.
@@ -13,12 +13,12 @@ All Elsevier LaTeX PDFs in this package are compiled directly from editable `els
 - **Review Submission PDF & Source** (single-column + line numbers + Highlights): `latex_elsarticle/manuscript_elsarticle.pdf` (`manuscript_elsarticle.tex`)
 - **Two-Column Journal Proof PDF & Source** (`final,5p,times,twocolumn`): `latex_elsarticle/manuscript_elsarticle_twocol.pdf` (`manuscript_elsarticle_twocol.tex`)
 - **Supplementary Materials PDF & Source** (Methods S1–S4, Tables S1A–S12, Figures S1–S6): `latex_elsarticle/supplementary_elsarticle.pdf` (`supplementary_elsarticle.tex`)
-- **BibTeX**: `latex_elsarticle/references.bib` (42 cited entries in Main Text, 1 in Supplement)
+- **BibTeX**: `latex_elsarticle/references.bib` (30 cited entries in Main Text, 1 in Supplement)
 - **Main Figures & Graphical Abstract (300-DPI PNG)**: `latex_elsarticle/figures/Fig1.png`–`Fig4.png`, `Graphical_Abstract_CMPB.png`
 - **Supplementary Figures (300-DPI PNG)**: `latex_elsarticle/figures/FigS1.png`–`FigS6.png`
 
 ## 2. Synchronized Elsevier CMPB Word (`.docx`) & Revision Package (`word_elsevier/`)
-- `word_elsevier/Manuscript_CMPB.docx` (exact parity with `manuscript_elsarticle.tex`: Title, 242-word Structured Abstract, Keywords, Sections 1–5 [3,387 words], Tables 1–4, Declarations/Availability, embedded Figures 1–4, 42 Vancouver numbered references)
+- `word_elsevier/Manuscript_CMPB.docx` (exact parity with `manuscript_elsarticle.tex`: Title, 242-word Structured Abstract, Keywords, Sections 1–5 [3,387 words], Tables 1–3, Declarations/Availability, embedded Figures 1–4, 30 Vancouver numbered references)
 - `word_elsevier/Supplementary_Materials_CMPB.docx` (exact parity with `supplementary_elsarticle.tex`: Methods S1–S4, Tables S1A–S12, embedded Figures S1–S6, Reference)
 - `word_elsevier/Title_Page.docx` (revised title, updated counts, author/affiliation/CRediT/declarations)
 - `word_elsevier/Highlights.docx` (5 revised CMPB highlights, all <= 85 characters)
