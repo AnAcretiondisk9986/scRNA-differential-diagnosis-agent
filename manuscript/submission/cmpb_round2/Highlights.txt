@@ -1,0 +1,5 @@
+- A deterministic gate routes flagged clusters to review before LLM annotation.
+- Three of six endpoints overrode warnings on simulated doublet clusters.
+- Two of six endpoints improved in paired tests after multiplicity adjustment.
+- The gate added PBMC review without detecting more doublet-enriched clusters.
+- The standalone Python CLI distinguishes missing gene measurements.

@@ -71,14 +71,14 @@ AFFIL_FULL = "Wenzhou Medical University, Wenzhou, China"
 AUTHOR_EMAIL = "HuangYingkun0822@wmu.edu.cn"
 SUBMISSION_DATE = "November 30, 2026"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
-RELEASE_URL = f"{REPO_URL}/releases/tag/v2.4.0"
+RELEASE_URL = f"{REPO_URL}/tree/v2.4.5"
 
 REVISED_HIGHLIGHTS = [
-    "Deterministic pre-LLM abstention layer stops tool-alert override bias (0/22).",
-    "Counterfactual pure gate gains +0.044 to +0.137 in override-prone LLMs (-0.011 else).",
-    "Fixed-annotator swap matches scDblFinder(0.50) on Stage-2 (+5.3 pp on Passive).",
-    "Wet-lab PBMC audit (30 clusters) clarifies +8 review burden and non-PBMC spikes.",
-    "Zero-dependency Python CLI adds --features three-way missing-gene attribution.",
+    "A deterministic gate routes flagged clusters to review before LLM annotation.",
+    "Three of six endpoints overrode warnings on simulated doublet clusters.",
+    "Two of six endpoints improved in paired tests after multiplicity adjustment.",
+    "The gate added PBMC review without detecting more doublet-enriched clusters.",
+    "The standalone Python CLI distinguishes missing gene measurements.",
 ]
 
 # Colors (clean Elsevier academic palette)
@@ -450,6 +450,17 @@ def _add_run(
 def add_math_runs_docx(para, expr: str, bold: bool = False, italic_base: bool = False, font_size: float = 11.5):
     """Render LaTeX math expression into clean Word runs with Unicode + real sub/sup."""
     s = expr.strip()
+    # Handle \begin{cases}...\end{cases}
+    if r"\begin{cases}" in s:
+        def _rep_cases(m):
+            body = m.group(1).strip()
+            rows = [r.strip() for r in body.split(r"\\") if r.strip()]
+            parts = []
+            for r in rows:
+                cols = [c.strip() for c in r.split("&")]
+                parts.append(" if ".join(cols) if len(cols) == 2 else r)
+            return "{ " + "; ".join(parts) + " }"
+        s = re.sub(r"\\begin\{cases\}(.*?)\\end\{cases\}", _rep_cases, s, flags=re.S)
     # Spacing & sizing commands
     for tok, rep in [
         (r"\!", ""), (r"\;", " "), (r"\,", " "), (r"\qquad", "    "), (r"\quad", "  "),
@@ -539,9 +550,13 @@ def render_latex_inline_docx(
     color: Optional[RGBColor] = None,
 ):
     """Recursive-descent LaTeX inline renderer -> python-docx runs with zero leaked commands."""
-    # Pre-clean harmless break hints
+    # Pre-clean harmless break hints and layout macros
     text = text.replace(r"\allowbreak{}", "").replace(r"\allowbreak", "")
-    text = text.replace(r"\sloppy", "").replace(r"\raggedright", "")
+    text = text.replace(r"\sloppy", "").replace(r"\raggedright", "").replace(r"\noindent", "")
+    text = re.sub(r"\\setlength\{[^}]*\}\{[^}]*\}\s*", "", text)
+    text = re.sub(r"\\par\s*\\(?:smallskip|medskip|bigskip)\b\s*", "\n", text)
+    text = re.sub(r"\\(?:smallskip|medskip|bigskip)\b\s*", "", text)
+    text = re.sub(r"\\par\b\s*", "\n", text)
 
     i = 0
     n = len(text)
@@ -641,7 +656,7 @@ def render_latex_inline_docx(
             if m:
                 cmd = m.group(1)
                 after = i + m.end()
-                if cmd in ("textbf", "textit", "emph", "texttt", "url", "textrm", "textsf"):
+                if cmd in ("textbf", "textit", "emph", "texttt", "url", "textrm", "textsf", "shortstack"):
                     if after < n and text[after] == "{":
                         flush()
                         inner, end = extract_brace_group(text, after)
@@ -1531,7 +1546,7 @@ Large language models (LLMs) are increasingly deployed for reference-free cell-t
 This submission offers five methodological and software contributions directly aligned with the scope of *{TARGET_JOURNAL}*:
 
 1. **Fixed-Output Counterfactual Attribution of Hard Gating:** Across 91 globally blinded clusters (Blood, Pancreas, and held-out Liver frozen-rule transfer; 6 LLM backbones; 42 method configurations; 1,986 live LLM calls with 0/331 API/JSON errors per model + 198 deterministic Stage-1 short-circuits), freezing each model's Arm 3 outputs on the 58 passing clusters isolates pure hard-gate shifts of **+0.044 to +0.137** in three override-prone models (`DeepSeek V4.1 Flash`, `Claude Haiku 5.5`, `Claude Opus 5.5`) versus **-0.011** in three zero-override models (`GLM 5.3 Flash`, `GPT-6.2 Sol`, `GPT-6.2 Astra`), with 54-comparison BH-FDR-significant Arm 3-to-4 gains in 2/6 models, 78.3%–93.3% valid exact subtype match, 2/60 (3.3%) valid false abstentions, 32.7%–39.1% lower amortized latency, and 37.0%–43.9% fewer tokens.
-2. **Controlled Fixed-Annotator Upstream Gate Swaps:** Holding downstream annotators strictly fixed eliminates annotator-strength confounding. On the 91-cluster benchmark, holding Stage-2 (Arm 3) fixed, Stage-1 gating (0.945 mean composite concordance) matches `scDblFinder(C, 0.50)` (0.950) and outperforms `scDblFinder(C, 0.30)` (0.913) and adaptive `3-MAD QC + scDblFinder(0.30)` (0.891) via fewer valid false abstentions; holding Passive (Arm 1) fixed, Stage 1 improves mean concordance to 0.915 versus 0.862 (`scDblFinder 0.50`) and 0.710 (ungated) by intercepting 9/9 noise/artifact controls.
+2. **Controlled Fixed-Annotator Upstream Gate Swaps:** Holding downstream annotators strictly fixed eliminates annotator-strength confounding. On the 91-cluster benchmark, holding Stage-2 (Arm 3) fixed, Stage-1 gating (0.945 mean composite concordance) matches `scDblFinder(C, 0.50)` (0.950) and outperforms `scDblFinder(C, 0.30)` (0.913) and adaptive `3-MAD QC + scDblFinder(0.30)` (0.891) via fewer valid false abstentions; holding Passive (Arm 1) fixed, Stage 1 improves mean concordance to 0.915 versus 0.871 (`scDblFinder 0.50`) and 0.710 (ungated) by intercepting 9/9 noise/artifact controls.
 3. **Real Wet-Lab PBMC Review-Cost Audit with Independent Cluster QC:** Across all 30 routine unsupervised Seurat `res = 0.80` clusters from 28,814 wet-lab PBMCs (`GSE96583` Demuxlet and `GSE108313` Cell Hashing; zero retuning), Stage 1 catches 3/3 (95% CI 29.2%–100%) >=50% doublet clusters (+0 over `scDblFinder 0.30`) and 0/4 moderate 25%–50% doublet clusters, expanding manual review from 5/30 (`scDblFinder 0.30`) and 6/30 (`3-MAD QC + 0.30`) to 13/30 (+2 HTO-negative, high-UMI non-PBMC HEK293T spike-in clusters with normal 2.3% MT and 20k–24k UMIs missed by 3-MAD QC and `scDblFinder`, +2 mixed clusters including low-complexity `GSE96583:C12` [71 median genes], +2 intermediate 15%–24% doublet clusters, and +2 singlet-dominated false alerts; 11/28 [39.3%] in PBMC-only sensitivity excluding non-PBMC spike-ins).
 4. **Unintegrated Single-Donor Solid-Organ Specificity Audit:** Across all 10 individual donors without batch integration (141 clusters), frozen Stage 1 maintains 53/54 (98.1%) within-donor doublet recall and 10/10 noise recall, while transparently reporting solid-organ valid-cluster specificity of **50/69 (72.5%: Pancreas 22/33 [66.7%], Liver 28/36 [77.8%])** due to compositional skew and ambient RNA.
 5. **Reproducible Zero-Dependency CLI (`scddx-guardrail` v2.4.1):** Pure Python 3 standard-library CLI (`tools/run_guardrail_standalone.py` v2.4.1 over frozen `tools/bio_tools.py` v2.2.1; 184.9 ms/cluster mean screening, 2.97 MB peak heap) introducing `--features` for strict three-way missing-gene attribution (`NOT_IN_DATASET_GENOME`, `UNEXPORTED_IN_CSV_TABLE`, `ABSENT`/`MEASURED_ZERO`), bundled minimal Seurat/Scanpy 4-cluster examples, and 5/5 automated verification tests confirming 91/91 bit-for-bit parity.
@@ -1658,7 +1673,7 @@ We have addressed **every single point** through new controlled experiments, ind
    * Stage-1 Guardrail outperformed `scDblFinder(C, 0.30)` (`0.913`; `+2.8` to `+3.3 pp`, `q = 0.567`) and `3-MAD QC + scDblFinder(0.30)` (`0.891`; `+5.0` to `+5.5 pp`, `q = 0.306–0.321`) because lower droplet thresholds accumulated more valid false abstentions (`4–6/60` vs. `2/60`).
    * Conventional Fixed QC (`0.770`, `14/60 [23.3%]` valid FA) and Combined gating (`0.879`, `8/60 [13.3%]` valid FA) degraded overall concordance through over-abstention.
 2. **Holding Fixed Passive LLM (Arm 1) Constant (`N = 91`, 6-backbone means):**
-   * Stage-1 Guardrail achieved **`0.915`** (range `0.879–0.940`), outperforming ungated Passive (`0.710`; `+18.7` to `+23.1 pp`, all `q <= 0.0006`), `scDblFinder(C, 0.50)` (`0.862`; `+3.3` to `+7.7 pp`, mean `+5.3 pp`, `q = 0.236–0.454`), `scDblFinder(C, 0.30)` (`0.873`), and `3-MAD QC + 0.30` (`0.857`) primarily by intercepting all `9/9` noise/artifact controls that passive LLMs and droplet detectors missed.
+   * Stage-1 Guardrail achieved **`0.915`** (range `0.879–0.940`), outperforming ungated Passive (`0.710`; `+18.7` to `+23.1 pp`, all `q <= 0.0006`), `scDblFinder(C, 0.50)` (`0.871`; `+3.3` to `+5.5 pp`, mean `+4.4 pp`, `q = 0.4221–0.4540`), `scDblFinder(C, 0.30)` (`0.851`), and `3-MAD QC + 0.30` (`0.835`) primarily by intercepting all `9/9` noise/artifact controls that passive LLMs and droplet detectors missed.
 3. **Conventional QC + `scDblFinder` Controls on 30 Wet-Lab PBMC Clusters (`Table 3`, `Fig. 4A`, `Table S10C`):** We applied the identical conventional fixed QC, adaptive `3-MAD QC`, `scDblFinder(0.50/0.30)`, `3-MAD + 0.30`, Stage-1, and Combined controls to all 30 real PBMC clusters (and `n = 28` PBMC-only sensitivity), confirming that all `5` `scDblFinder(0.30)` alerts and the `1` `3-MAD QC` alert (`GSE96583:C12`) were strict subsets of Stage 1's `13/30` flags (`Combined = 13/30`).
 
 ---
@@ -1876,7 +1891,7 @@ def measure_docx_counts(docx_path: Path) -> Dict[str, int]:
     # Main Body runs from "1. Introduction" up to "Data and Code Availability"
     # Exclude table captions ("Table 1. ...") and table notes ("Note: ...")
     idx_intro = next(i for i, t in enumerate(paras) if t == "1. Introduction")
-    idx_decl = next(i for i, t in enumerate(paras) if t == "Data and Code Availability")
+    idx_decl = next(i for i, t in enumerate(paras) if t.lower() == "data and code availability")
     body_paras = []
     for t in paras[idx_intro:idx_decl]:
         if re.match(r"^Table\s+\d+\.", t):

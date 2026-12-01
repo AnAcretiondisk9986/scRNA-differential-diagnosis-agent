@@ -209,10 +209,10 @@ def build_fig1():
 
     # Mini-flow A4 -> A5 -> A6
     rbox(ax, 6.96, 5.93, 2.48, 0.92, fc=PAL["amb_bg"], ec="#FCD34D", lw=0.9, r=0.06, zorder=3)
-    ax.text(8.20, 6.67, "Two Confounding Signal Traps", ha="center", va="center", fontsize=7.9, fontweight="bold", color=PAL["amb_dark"], zorder=4)
-    ax.text(7.06, 6.39, "• Genome Missingness Misattribution", ha="left", va="center", fontsize=7.0, fontweight="bold", color=PAL["ink"], zorder=4)
-    ax.text(7.18, 6.23, "(e.g., TRAC absent in hg19 reference)", ha="left", va="center", fontsize=6.85, color=PAL["ink_mid"], zorder=4)
-    ax.text(7.06, 6.04, "• Abundant-Lineage Attenuation (pct_out = 52%)", ha="left", va="center", fontsize=6.9, fontweight="bold", color=PAL["ink"], zorder=4)
+    ax.text(8.20, 6.67, "Observed Trace Patterns", ha="center", va="center", fontsize=7.9, fontweight="bold", color=PAL["amb_dark"], zorder=4)
+    ax.text(7.06, 6.39, "• Absent Reference Feature", ha="left", va="center", fontsize=7.0, fontweight="bold", color=PAL["ink"], zorder=4)
+    ax.text(7.18, 6.23, "(e.g., TRAC absent in PBMC 3k features)", ha="left", va="center", fontsize=6.75, color=PAL["ink_mid"], zorder=4)
+    ax.text(7.06, 6.04, "• High Background (CD3D pct_out = 52%)", ha="left", va="center", fontsize=6.9, fontweight="bold", color=PAL["ink"], zorder=4)
 
     arrow(ax, 9.45, 6.39, 9.69, 6.39, color=PAL["amb_main"], lw=1.5)
 
@@ -314,10 +314,10 @@ def build_fig1():
 
     # --- Column 3 Middle Lane (y = 3.06 .. 3.84): No Lineage Alert ---
     rbox(ax, 7.42, 3.06, 6.18, 0.78, fc=PAL["amb_bg"], ec=PAL["amb_edge"], lw=1.1, r=0.07, zorder=2)
-    ax.text(7.58, 3.60, "no_lineage_alert  →  Programmatic Safe Abstention", ha="left", va="center", fontsize=8.2, fontweight="bold", color=PAL["amb_dark"], zorder=3)
+    ax.text(7.58, 3.60, "no_specific_lineage_alert  →  Programmatic Safe Abstention", ha="left", va="center", fontsize=7.95, fontweight="bold", color=PAL["amb_dark"], zorder=3)
     pill(ax, 11.42, 3.47, 2.02, 0.25, "UNKNOWN_OR_ARTIFACT", fc=PAL["amb_chip"], ec=PAL["amb_edge"], tc=PAL["amb_dark"], fs=7.3, zorder=4)
-    ax.text(7.58, 3.27, "Deterministically intercepts low-complexity, MT-high, and lineage-absent / HTO-neg non-PBMC clusters before LLM call",
-            ha="left", va="center", fontsize=7.1, color=PAL["ink_mid"], zorder=3)
+    ax.text(7.58, 3.27, "Deterministically intercepts low-complexity, MT-high, and lineage-absent / HTO-neg high-UMI clusters before LLM call",
+            ha="left", va="center", fontsize=7.0, color=PAL["ink_mid"], zorder=3)
 
     # --- Column 3 Bottom Lane (y = 1.96 .. 2.94): Stage 2 Sandboxed LLM + Predicted Output ---
     header_box(ax, 7.42, 1.96, 4.28, 0.98, hdr_h=0.29,
@@ -362,7 +362,7 @@ def build_fig1():
 
     rbox(ax, 5.42, 0.32, 5.66, 0.94, fc=PAL["grn_bg"], ec=PAL["grn_edge"], lw=1.35, r=0.07, zorder=2)
     ax.text(8.25, 1.09, "3. Deterministic Cluster-Level Abstention Layer (v2.2 Frozen)", ha="center", va="center", fontsize=8.5, fontweight="bold", color=PAL["grn_dark"], zorder=3)
-    ax.text(5.58, 0.81, "• Catches super-loaded / asymmetric-UMI doublets, lineage-absent / non-PBMC & mixed clusters",
+    ax.text(5.58, 0.81, "• Screens cluster-level lineage conflicts, lineage-absent / HTO-neg high-UMI & mixed clusters",
             ha="left", va="center", fontsize=7.15, color=PAL["ink"], zorder=3)
     ax.text(5.58, 0.55, "• Short-circuits alerts before LLM call (0/22 overrides) while cutting latency 33–39% & tokens 37–44%",
             ha="left", va="center", fontsize=7.15, fontweight="bold", color=PAL["grn_main"], zorder=3)
@@ -431,7 +431,7 @@ def build_graphical_abstract():
     rbox(ax, 0.93, 0.58, 1.15 * 0.227, 0.14, fc=PAL["amb_edge"], ec="none", r=0.04, zorder=5)
     ax.text(2.14, 0.65, "23% (Opus)", ha="left", va="center", fontsize=7.05, fontweight="bold", color=PAL["amb_dark"], zorder=4)
 
-    ax.text(0.40, 0.41, "Genome missingness & attenuation traps", ha="left", va="center", fontsize=6.7, color=PAL["ink_muted"], zorder=4)
+    ax.text(0.40, 0.41, "Overrides on 5–14 / 22 simulated doublets", ha="left", va="center", fontsize=6.65, color=PAL["ink_muted"], zorder=4)
 
     chev1 = Polygon([(3.11, 1.98), (3.24, 1.98), (3.35, 1.81), (3.24, 1.64), (3.11, 1.64), (3.22, 1.81)],
                     closed=True, facecolor=PAL["grn_main"], edgecolor="none", zorder=5)
@@ -481,13 +481,13 @@ def build_graphical_abstract():
 
     tiles = [
         (2.38, PAL["grn_main"], PAL["grn_dark"], "0 / 22 Pre-LLM Bypass",
-         "Short-circuited alerts enforce zero\noverride across all 6 LLM backbones"),
-        (1.68, PAL["blu_main"], PAL["blu_dark"], "0.912–0.967 Concordance",
-         "3-organ N=91 (fixed Stage-2 mean:\n0.945 vs 0.950 scDblFinder 0.50)"),
+         "Short-circuited alerts enforce zero\noverride across all 6 LLM endpoints"),
+        (1.68, PAL["blu_main"], PAL["blu_dark"], "2 / 6 Endpoints FDR-Sig.",
+         "Fixed Arm 3 mean: 0.945 vs 0.950\nscDblFinder(0.50) (all q = 1.000)"),
         (0.98, "#0F766E", "#115E59", "33–44% Lower Compute",
          "33–39% faster latency & 37–44%\nfewer tokens vs Advisory Arm 3"),
         (0.28, PAL["pur_main"], PAL["pur_dark"], "28,814 Wet-Lab PBMCs",
-         "3/3 ≥50% doublets + 2 non-PBMC;\n13/30 review vs 5/30 scDbl(0.30)"),
+         "3/3 ≥50% dbl; 13/30 (4,463 profiles)\nvs 5/30 (599) for scDblFinder(0.30)"),
     ]
 
     for ty, accent, title_col, kpi, sub in tiles:

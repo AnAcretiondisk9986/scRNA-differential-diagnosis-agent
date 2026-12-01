@@ -1,5 +1,6 @@
-\documentclass[preprint,11pt,number,sort&compress]{elsarticle}
+\documentclass[preprint,a4paper,11pt,number,sort&compress]{elsarticle}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,pdflscape,float,caption,xurl,microtype}
+\usepackage[margin=25mm]{geometry}
 \usepackage{iftex}
 \ifPDFTeX\else
   \usepackage{fontspec}
@@ -11,13 +12,16 @@
 \emergencystretch=2.5em
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
 \journal{Computer Methods and Programs in Biomedicine}
 \begin{document}
 \begin{frontmatter}
 \title{Supplementary Materials for: A Deterministic Cluster-Level Abstention Layer for LLM-Based Single-Cell RNA-seq Annotation}
 \author[1]{Yingkun Huang\corref{cor1}}
 \ead{HuangYingkun0822@wmu.edu.cn}
-\cortext[cor1]{Corresponding author.}
+\cortext[cor1]{Corresponding author}
 \affiliation[1]{organization={Wenzhou Medical University}, city={Wenzhou}, country={China}}
 \end{frontmatter}
 
@@ -30,23 +34,37 @@ For each organ $T \in \{\text{Blood}, \text{Pancreas}, \text{Liver}, \text{Lung}
 \begin{enumerate}
   \item \textbf{CellMarker 2.0 Evidence:} Restricting to sample\_class = 'Normal cell', LOWER(tissue\_class) = LOWER(T), and cell\_name IN M\_c, each gene $g$ accumulates $2.0 \times \sum \text{pmid\_count}(g)$. If fewer than 5 genes match in tissue $T$, the query falls back to pan-tissue Normal cell records matching cell\_name IN M\_c.
   \item \textbf{PanglaoDB Evidence:} Restricting to cell\_type IN P\_c and {\ttfamily\small ubiquitousness\_\allowbreak{}index $\le$ 0.08}, each gene $g$ accumulates $w \cdot (1.0 - \min(u(g), 0.5))$, where $w = 3.0$ if MAX(canonical\_marker) = 1 else $1.0$, and $u(g) = \min(\text{ubiquitousness\_index})$.
-  \item \textbf{Prefix \& Global Ubiquitousness Filter ($u_{\text{glob}} \le 0.10$):} Genes starting with MT-, RPS, RPL, or HLA- are excluded. Let $u_{\text{glob}}(g) = \max \text{ubiquitousness\_index}(g)$ across all rows of {\ttfamily\small panglaodb\_\allowbreak{}gene} (default 0.0 if absent from PanglaoDB). Any gene with $u_{\text{glob}}(g) > 0.10$ is discarded prior to ranking, eliminating pan-stromal and housekeeping confounders (\textit{VIM}, \textit{B2M}, \textit{CD74}, \textit{COL6A2}) without hand-curated blacklists.
+  \item \textbf{Prefix and global ubiquitousness filter ($u_{\text{glob}} \le 0.10$).} Genes starting with MT-, RPS, RPL, or HLA- are excluded. Let $u_{\text{glob}}(g) = \max \text{ubiquitousness\_index}(g)$ across all rows of {\ttfamily\small panglaodb\_\allowbreak{}gene}, with a default of 0.0 if absent from PanglaoDB. Genes with $u_{\text{glob}}(g) > 0.10$ are discarded before ranking.
   \item \textbf{Cross-Compartment Exclusivity ($\ge 3.0\times$) and Ranking:} Gene $g$ is retained for compartment $c \in \mathcal{C}_T$ if and only if $E_T(g, c) \ge 2.0$ and:
   \begin{equation*}
   E_T(g, c) \ge 3.0 \cdot \max_{c' \in \mathcal{C}_T \setminus \{c\}} E_T(g, c')
   \end{equation*}
   Retained genes are sorted by $(-E_T(g, c),\; u_{\text{glob}}(g),\; g)$ and truncated to the top $K = 10$ anchors per compartment. Separately, a fixed 8-gene mitochondrial panel (MT\_STRESS\_GENES: MT-CO1, MT-CO2, MT-CO3, MT-ND1, MT-ND2, MT-ND4, MT-ATP6, MT-CYB) is appended for stress-artifact detection.
-  \item \textbf{Cluster-Level Expression Classification \& Conflict Gate:} For a blinded cluster $q$, each measured panel gene (excluding {\ttfamily\small NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME}) is classified by {\ttfamily\small classify\_\allowbreak{}expr}: {\ttfamily\small ABSENT} ($\text{pct\_in} < 0.05$ and $\text{avg\_log\_exp} < 0.08$), HIGH\_SPECIFIC ($\text{pct\_in} \ge 0.40$ and $\Delta\text{pct} \ge 0.25$), MODERATE\_SPECIFIC ($\text{pct\_in} \ge 0.20$ and $\Delta\text{pct} \ge 0.12$), EXPRESSED\_NONSPECIFIC ($\text{pct\_in} \ge 0.40$ and $\Delta\text{pct} < 0.10$), or LOW\_OR\_WEAK, where $\Delta\text{pct} = \text{pct\_in} - \text{pct\_out}$. Non-MT compartment $c$ is declared \textit{strongly active} when either (a) $\ge 2$ genes are specific (HIGH\_SPECIFIC or MODERATE\_SPECIFIC) and $\max_{g \in c} \Delta\text{pct}(g) \ge 0.25$, or (b) $\ge 1$ ultra-specific specific gene satisfies $\text{pct\_in} \ge 0.70$ and $\Delta\text{pct} \ge 0.55$. After removing the single allowed physiological overlap (Blood: T\_lineage + NK\_lineage removes {\ttfamily\small NK\_\allowbreak{}lineage} from the exclusive conflict count), $\ge 2$ active exclusive compartments raise {\ttfamily\small doublet\_\allowbreak{}conflict\_\allowbreak{}alert = true} ({\ttfamily\small AMBIGUOUS\_\allowbreak{}DOUBLET} in Arm 4), $0$ strong compartments raise {\ttfamily\small no\_\allowbreak{}lineage\_\allowbreak{}alert = true} ({\ttfamily\small UNKNOWN\_\allowbreak{}OR\_\allowbreak{}ARTIFACT} in Arm 4), and $\ge 3$ specific MT\_STRESS\_GENES with {\ttfamily\small no\_\allowbreak{}lineage\_\allowbreak{}alert = true} raise {\ttfamily\small mt\_\allowbreak{}stress\_\allowbreak{}alert = true}.
+  \item \textbf{Cluster expression classification and conflict gate.} The benchmark excludes symbols absent from the dataset feature dictionary, recorded as {\ttfamily\small NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME}. Let $p_{\mathrm{in}}$ and $p_{\mathrm{out}}$ denote within- and outside-cluster detection fractions and let $\Delta p=p_{\mathrm{in}}-p_{\mathrm{out}}$. The function {\ttfamily\small classify\_\allowbreak{}expr} checks five categories in order:
+  \begin{itemize}
+    \item Absent: $p_{\mathrm{in}}<0.05$ and mean log-normalized expression below 0.08.
+    \item High-specific: $p_{\mathrm{in}}\ge 0.40$ and $\Delta p\ge 0.25$.
+    \item Moderate-specific: $p_{\mathrm{in}}\ge 0.20$ and $\Delta p\ge 0.12$.
+    \item Expressed without specificity: $p_{\mathrm{in}}\ge 0.40$ and $\Delta p<0.10$.
+    \item Low or weak: all other measured anchors.
+  \end{itemize}
+  A lineage compartment is strongly active if it has at least two high- or moderate-specific anchors and the maximum $\Delta p$ among its measured anchors is at least 0.25, or if one specific anchor has $p_{\mathrm{in}}\ge 0.70$ and $\Delta p\ge 0.55$. In Blood, simultaneous T and NK activity removes NK from the exclusive count. At least two exclusive compartments trigger {\ttfamily\small doublet\_\allowbreak{}conflict\_\allowbreak{}alert} ({\ttfamily\small AMBIGUOUS\_\allowbreak{}DOUBLET} in Arm 4). Zero active compartments trigger {\ttfamily\small no\_\allowbreak{}specific\_\allowbreak{}lineage\_\allowbreak{}alert} ({\ttfamily\small UNKNOWN\_\allowbreak{}OR\_\allowbreak{}ARTIFACT} in Arm 4); when at least three mitochondrial anchors are specific, the case additionally receives {\ttfamily\small mt\_\allowbreak{}stress\_\allowbreak{}alert}.
 \end{enumerate}
 
 \subsection*{S2. Sandbox Blinding, Tool Protocol, Prompts, and Method-Count Accounting}
 
-All LLM evaluations executed in an isolated Pi Agent (v1.6.1, Node v24.14.1) via {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} with {\ttfamily\small --thinking low --no-builtin-tools --no-extensions --no-session --no-context-files --no-skills --no-mcp -e tools/bio\_\allowbreak{}extension.ts}, disabling filesystem, shell, and web access. Four read-only tools are exposed: {\ttfamily\small search\_\allowbreak{}db(genes, tissue)}, {\ttfamily\small query\_\allowbreak{}expr(case\_\allowbreak{}id, genes)} (returning {\ttfamily\small avg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small bg\_\allowbreak{}log\_\allowbreak{}exp}, {\ttfamily\small pct\_\allowbreak{}in}, {\ttfamily\small pct\_\allowbreak{}out}, {\ttfamily\small diff\_\allowbreak{}pct}, and {\ttfamily\small NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME} via {\ttfamily\small dataset\_\allowbreak{}genes}), {\ttfamily\small top\_\allowbreak{}genes(case\_\allowbreak{}id, by, limit)}, and {\ttfamily\small screen\_\allowbreak{}lineage\_\allowbreak{}panel(case\_\allowbreak{}id, tissue)}. Exact verbatim system prompts (PASSIVE\_SYSTEM, AGENTIC\_SYSTEM, AGENTIC\_PANEL\_SYSTEM) are version-locked in {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py} (lines 34--94, original SHA-256 8873b0e5...). All 24 model $\times$ architecture arms executed on 2026-11-27 under {\ttfamily\small --thinking low} and provider default sampling parameters: Claude Haiku 5.5 ran via {\ttfamily\small anthropic-messages} with adaptive thinking ({\ttfamily\small supportsTemperature: false}), while the other five models ran via {\ttfamily\small openai-completions}; fast-tier endpoints carried 1,000,000-token context windows (128,000--384,000 max output tokens) and flagship endpoints carried 200,000--256,000-token context windows (32,768 max output tokens), with 0/331 live LLM API failures and 0/331 JSON parse errors per model (0/1,986 live LLM executions; explicitly excluding the 33 deterministic Stage-1 short-circuits per model). Portable {\ttfamily\small tools/bio\_\allowbreak{}tools.py} v2.2.1 (SHA-256 de1d36e464971090) reproduces 100.0\% bit-for-bit identical Stage-1 output across all 91 benchmark clusters (output JSON SHA-256 8847573f622dec07) relative to frozen benchmark v2.2 (6fac234456bd5e58). Empirically profiled on the 117.47 MB SQLite database ({\ttfamily\small benchmark\_\allowbreak{}v2/cmpb\_\allowbreak{}audit/stage1\_\allowbreak{}runtime\_\allowbreak{}memory\_\allowbreak{}profile.json}), uncached panel mining required 123.5--228.3 ms per organ (Blood: 123.5 ms, Liver: 150.5 ms, Pancreas: 188.9 ms, Kidney: 203.9 ms, Lung: 228.3 ms), Stage-1 screening averaged 184.9 ms per cluster (median 176.3 ms, p95 223.6 ms, 16.83 s total for 91 clusters), and peak Python heap allocation was 2.97 MB.
+The calls ran in Pi Agent v1.6.1 (Node v24.14.1) through {\ttfamily\small scripts/11\_\allowbreak{}run\_\allowbreak{}pi\_\allowbreak{}benchmark.py}. Passive calls had no tools. The free agent (Arm 2) had three read-only tools: {\ttfamily\small search\_\allowbreak{}db}, {\ttfamily\small query\_\allowbreak{}expr}, and {\ttfamily\small top\_\allowbreak{}genes}. The advisory agent (Arm 3), also used on passing Arm 4 cases, had those tools and {\ttfamily\small screen\_\allowbreak{}lineage\_\allowbreak{}panel}. The advisory prompt instructs the agent to call the screen first and check apparent doublet conflicts with expression queries before deciding whether to abstain. The runner disables built-in tools, other extensions, prior sessions, and context files for the agentic runs. The three prompt constants and the full command options are recorded in the runner.
+
+The six endpoint labels identify the gateway configurations in Table S6. Runs used the {\ttfamily\small --thinking low} setting and endpoint default sampling parameters on 27 November 2026. There were no recorded API failures or JSON parse errors among the 331 live calls per endpoint (1,986 live calls total). The 33 gate-generated outputs per endpoint are accounted for separately.
+
+The archived comparison of the frozen v2.2 and portable v2.2.1 core implementations reports identical serialized Stage 1 output on all 91 cases (output SHA-256 prefix {\ttfamily\small 8847573f622dec07}; Table S6). The separate CLI unit test compares selected routing fields on the full-statistics inputs (Table S12). Local profiling with the 117.47 MB SQLite database recorded 123.5--228.3 ms for uncached panel construction across organs and a mean of 184.9 ms for screening (median 176.3 ms, 95th percentile 223.6 ms, 16.83 s for all 91 cases). Peak Python heap allocation was 2.97 MB. The profile is archived in {\ttfamily\small stage1\_\allowbreak{}runtime\_\allowbreak{}memory\_\allowbreak{}profile.json} under {\ttfamily\small benchmark\_\allowbreak{}v2/cmpb\_\allowbreak{}audit}.
+
+The archived full-tissue scDblFinder workflow in {\ttfamily\small scripts/21\_\allowbreak{}eval\_\allowbreak{}scdblfinder\_\allowbreak{}multitissue.R} initializes the RNG with set.seed(20261127) and uses the current RNG state for each unsupervised and cluster-aware full-tissue call. The script seeds each 2,500-profile background draw with set.seed(2026). The correction restores the original parent cells for the simulated doublets, seeds each corrected scDblFinder call with set.seed(2026), and retains the archived valid-case calls. Reseeding each full-tissue call with set.seed(2026) changed 222 of 240 valid-case values and moved MT\_002 and MT\_025 above the 0.50 cutoff in the replay audit.
 
 \textbf{Exact Accounting of 42 Methods and 3,822 Scored Predictions:}
 
 \begin{itemize}
-  \item \textbf{24 LLM Arms (2,184 model $\times$ architecture $\times$ cluster evaluations):} 6 LLM backbones (DeepSeek V4.1 Flash, Claude Haiku 5.5, GLM 5.3 Flash, GPT-6.2 Sol, GPT-6.2 Astra, Claude Opus 5.5) $\times$ 4 progressive architectures (Arm 1 Passive, Arm 2 Agentic Free, Arm 3 Agentic+Panel Soft, Arm 4 Neuro-Symbolic Guardrail) $\times$ 91 clusters, explicitly comprising 1,986 live LLM executions (6 models $\times$ [91 Arm 1 + 91 Arm 2 + 91 Arm 3 + 58 Arm 4 Stage-2 passing clusters]) plus 198 rule-generated Stage-1 deterministic abstentions (6 models $\times$ 33 Stage-1-gated clusters: 22 doublets + 9 noise/MT controls + 2 valid false abstentions MT\_007 and MT\_041) returned directly by {\ttfamily\small bio\_\allowbreak{}tools.py} without invoking an LLM (Supplementary Table S11).
+  \item \textbf{LLM and gate arms (2,184 evaluations).} The four arms crossed six endpoints and 91 cases. There were 91 live calls in each of Arms 1--3 and 58 in Arm 4 per endpoint. Arm 4 returned 33 abstentions through the runner's Stage 1 branch per endpoint, comprising 22 simulated doublet cases, nine noise or artifact controls, and two false abstentions on valid cases (MT\_007 and MT\_041).
   \item \textbf{18 External \& Composite Baselines (1,638 predictions):} 4 classical methods (CellMarker 2.0 FDR, PanglaoDB FDR, SingleR HPCA, SingleR Blueprint) + 2 6-model static consensus rules (Majority Vote, Entropy H >= 0.9, aggregating single-turn Arm 1 passive predictions rather than multi-round mLLMCelltype discussion) + 12 scDblFinder+Passive pipelines (2 scDblFinder modes [Unsupervised 1c, Cluster-Aware 1d] $\times$ 6 LLM backbones) $\times$ 91 clusters.
   \item \textbf{Grand Total:} $(24 + 18) \times 91 = 42 \times 91 = 3,822$ scored predictions.
 \end{itemize}
@@ -61,17 +79,24 @@ All LLM evaluations executed in an isolated Pi Agent (v1.6.1, Node v24.14.1) via
   S_A(i) = \frac{1}{|G_A^{(3)}|} \sum_{g \in G_A^{(3)}} x_{g,i}, \qquad S_B(i) = \frac{1}{|G_B^{(3)}|} \sum_{g \in G_B^{(3)}} x_{g,i}
   \end{equation*}
   together with the cell-level Spearman rank correlation $\rho(S_A, S_B)$.
-  \item \textbf{Adaptive Ambient-Robust High-Expression Cutoff:} To filter low-level ambient RNA without external soup models, compartment $c \in \{A, B\}$ defines threshold $\tau_c = \max\!\big(0.8,\; 0.5 \cdot \operatorname{median}\{S_c(i) : S_c(i) > 0\}\big)$ (defaulting to $\tau_c = 0.8$ if no cell has $S_c(i) > 0$). Binary indicators are $H_A(i) = \mathbb{I}[S_A(i) \ge \tau_A]$ and $H_B(i) = \mathbb{I}[S_B(i) \ge \tau_B]$.
+  \item \textbf{Adaptive high-expression cutoff.} To reduce the contribution of low-level signal, compartment $c \in \{A, B\}$ defines threshold $\tau_c = \max\!\big(0.8,\; 0.5 \cdot \operatorname{median}\{S_c(i) : S_c(i) > 0\}\big)$ (defaulting to $\tau_c = 0.8$ if no cell has $S_c(i) > 0$). Binary indicators are $H_A(i) = \mathbb{I}[S_A(i) \ge \tau_A]$ and $H_B(i) = \mathbb{I}[S_B(i) \ge \tau_B]$.
   \item \textbf{Conditional Co-Expression Statistic \& Triage Rule:} Defining $p_A = \frac{1}{n}\sum_i H_A(i)$, $p_B = \frac{1}{n}\sum_i H_B(i)$, and $p_{AB} = \frac{1}{n}\sum_i H_A(i) H_B(i)$, Tool \#5 computes:
   \begin{equation*}
-  \text{amb\_cond\_max}(A, B) = \max\!\left(\frac{p_{AB}}{p_A}\mathbb{I}[p_A > 0],\; \frac{p_{AB}}{p_B}\mathbb{I}[p_B > 0]\right)
+  \text{amb\_cond\_max}(A, B) = \max\!\big(C_A, C_B\big), \qquad
+  C_c = \begin{cases}p_{AB}/p_c & p_c > 0,\\0 & p_c = 0.\end{cases}
   \end{equation*}
-  Using the maximum conditional probability ensures sensitivity even for partially contaminated clusters (e.g., 30\% physical doublets inside a 70\% pure host cluster). Flagged clusters with $\text{amb\_cond\_max} \ge 0.40$ receive the exploratory review flag {\ttfamily\small FLAG\_\allowbreak{}PHYSICAL\_\allowbreak{}DOUBLET} (warranting manual inspection and droplet-QC cross-checking, never automated deletion); clusters $< 0.40$ receive {\ttfamily\small FLAG\_\allowbreak{}UNDERCLUSTER\_\allowbreak{}MIXTURE} (warranting re-clustering review).
+  The maximum gives a directional co-expression summary even if the two high-expression modules have unequal prevalence. Scores at or above 0.40 prompt doublet review and lower scores prompt review for under-clustering. Table S9B reports how often these exploratory flags agree with the evaluation groups.
 \end{enumerate}
 
 \subsection*{S4. Leakage Audit, Hierarchical Inference, and Scoring Sensitivity}
 
-To account for structural non-independence (paired clean and top5\_dropout cases sharing the same 30 biological source clusters), {\ttfamily\small scripts/28\_\allowbreak{}waveA\_\allowbreak{}statistical\_\allowbreak{}audit.py} groups the 91 cases into 61 biological cluster blocks (30 paired valid source-cluster blocks + 22 doublet pairs + 9 noise controls), computing stratified cluster-block bootstrap 95\% CIs ($B = 10,000$), blocked sign-flip permutation $p$-values ($10,000$ permutations flipping paired differences jointly per cluster block), cluster-aggregated paired Wilcoxon tests ($N_{\text{eff}} = 61$), exact Clopper-Pearson 95\% CIs, and Benjamini-Hochberg FDR ($q$-values) across all 54 primary pairwise comparisons (6 Guardrail models $\times$ 9 comparators, including SingleR (Blueprint pruned)). Crucially, the 3,822 scored predictions are not independent observations (42 methods $\times$ 91 clusters across 3 cohorts); the 61-block permutation tests address clean/dropout and within-case method pairing only, not cross-cohort population inference. Exact provenance hashes and strict-synonym sensitivity checks (Strict2 / Strict3) appear in Tables S5--S8, while standalone CLI v2.4.1 ({\ttfamily\small --features} three-way missing-gene attribution) is specified in Table S12.
+The 91 cases were grouped into 61 analysis blocks: 30 clean/masked pairs, 22 simulated doublet cases, and nine noise controls. The primary comparison script {\ttfamily\small scripts/28\_\allowbreak{}waveA\_\allowbreak{}statistical\_\allowbreak{}audit.py} calculated bootstrap intervals and sign-flip permutation tests at the block level (10,000 iterations each), plus block-aggregated Wilcoxon tests. Benjamini--Hochberg adjustment covered 54 comparisons (six endpoints by nine comparators) for each test. The blocks account for within-case comparisons and pairing of clean and masked cases. Shared cohorts and source profiles can induce residual dependence. Table S5 documents scorer changes and Table S6 reports provenance hashes.
+
+For fixed-annotator gate comparisons, {\ttfamily\small scripts/39\_\allowbreak{}fixed\_\allowbreak{}annotator\_\allowbreak{}gate\_\allowbreak{}comparison.py} replaces the archived prediction with an abstention on any flagged case. It scores that routing decision as correct when the case requires abstention. Doublet versus artifact classification is outside this comparison's endpoint. Arm 3's archived outputs use the advisory panel regardless of the substituted gate. This analysis adjusts permutation $p$-values over six endpoints separately within each annotator and gate pair (Table S11B).
+
+\subsection*{S5. Preprocessing of the experimental multiplet cohorts}
+
+As implemented in {\ttfamily\small scripts/31\_\allowbreak{}eval\_\allowbreak{}real\_\allowbreak{}experimental\_\allowbreak{}doublets.R}, each cohort was log-normalised in Seurat, with 2,000 variable features and 20 principal components. The shared-neighbour graph used the first 15 components. The evaluated Louvain partitions used resolutions 0.50 and 0.80. For each partition the frozen Blood gate compared each cluster with the remaining cohort profiles. Cluster-aware scDblFinder ran once per cohort using the 0.80 clusters and genes detected in at least three profiles. Its profile-level calls were reused to compute doublet fractions in both partitions. The separate 0.80 QC audit used the source count matrices and standardised median absolute deviations (factor 1.4826), using base-10 log counts for feature and UMI outlier bounds. The QC audit matched the 30 clusters by cohort, identifier, and size.
 
 \section*{Supplementary Tables}
 
@@ -102,7 +127,7 @@ To account for structural non-independence (paired clean and top5\_dropout cases
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S1B}
-\caption{Part B: Phase 1 PBMC 3k Blinded Pilot Benchmark (Moved from Main Text; 8 Methods, $N = 27$ Cases CASE\_01--CASE\_27; Composite Concordance Score)}
+\caption{Part B: PBMC 3k blinded pilot benchmark (8 methods, 27 cases). Scores use the composite concordance rubric.}
 \label{tab:S1B}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -125,7 +150,7 @@ To account for structural non-independence (paired clean and top5\_dropout cases
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright
-\textit{Note: Scores denote 0 / 0.5 / 1 composite concordance. In causal ablation (P0-3), enabling {\ttfamily NOT\_\allowbreak{}IN\_\allowbreak{}DATASET\_\allowbreak{}GENOME} eliminated false \textit{TRAC} exclusion citations (3/3 $\to$ 0/3) while Arm 3 doublet overrides persisted at 3/6 due to abundant-lineage background attenuation ($\text{pct\_out}(\textit{CD3D}) = 52\%$).}
+In the pilot missingness-label ablation (P0-3), citations interpreting missing \textit{TRAC} as biological evidence fell from 3/3 to 0/3 among the overridden T-cell doublet cases, while the number of Arm 3 doublet overrides remained 3/6. \textit{TRAC} was absent from the feature list for the PBMC 3k matrix used here. The background detection fraction for \textit{CD3D} was 52\%, which reduced its within-versus-outside difference. These observations describe the prompt runs and traces; they do not identify a causal mechanism for the overrides.
 \end{minipage}
 \end{table}
 \begin{table}[tbhp]
@@ -198,12 +223,12 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 1c. scDblFinder(U)+Passive [Opus] & 0.778 & 0.742 & 0.887 & 0.917 & 0.783 & 0.682 & 0.778 & 0.802 & 68 & 10 & 9 & 3 & 0.15 & 6.5 \\
 1c. scDblFinder(U)+Passive [Astra] & 0.926 & 0.848 & 0.855 & 0.933 & 0.950 & 0.682 & 0.889 & 0.874 & 76 & 7 & 8 & 0 & 0.15 & 5.6 \\
 1c. scDblFinder(U)+Passive [Sol] & 0.907 & 0.833 & 0.871 & 0.950 & 0.883 & 0.727 & 0.889 & 0.868 & 74 & 10 & 7 & 0 & 0.15 & 5.2 \\
-1d. scDblFinder(C)+Passive [Haiku] & 0.870 & 0.818 & 0.935 & 0.950 & 0.867 & 0.773 & 0.889 & 0.874 & 76 & 7 & 6 & 0 & 0.18 & 5.4 \\
-1d. scDblFinder(C)+Passive [DeepSeek] & 0.889 & 0.758 & 0.903 & 0.917 & 0.850 & 0.818 & 0.667 & 0.846 & 74 & 6 & 7 & 0 & 0.18 & 10.6 \\
-1d. scDblFinder(C)+Passive [GLM] & 0.907 & 0.788 & 0.839 & 0.967 & 0.817 & 0.727 & 0.778 & 0.841 & 76 & 1 & 8 & 0 & 0.18 & 5.4 \\
-1d. scDblFinder(C)+Passive [Opus] & 0.778 & 0.773 & 0.919 & 0.917 & 0.783 & 0.773 & 0.778 & 0.824 & 70 & 10 & 7 & 3 & 0.18 & 6.5 \\
-1d. scDblFinder(C)+Passive [Astra] & 0.926 & 0.879 & 0.887 & 0.933 & 0.950 & 0.773 & 0.889 & 0.896 & 78 & 7 & 6 & 0 & 0.18 & 5.6 \\
-1d. scDblFinder(C)+Passive [Sol] & 0.907 & 0.864 & 0.903 & 0.950 & 0.883 & 0.818 & 0.889 & 0.890 & 76 & 10 & 5 & 0 & 0.18 & 5.2 \\
+1d. scDblFinder(C)+Passive [Haiku] & 0.870 & 0.818 & 0.968 & 0.950 & 0.867 & 0.818 & 0.889 & 0.885 & 77 & 7 & 5 & 0 & 0.20 & 5.4 \\
+1d. scDblFinder(C)+Passive [DeepSeek] & 0.889 & 0.758 & 0.903 & 0.917 & 0.850 & 0.818 & 0.667 & 0.846 & 74 & 6 & 7 & 0 & 0.20 & 10.6 \\
+1d. scDblFinder(C)+Passive [GLM] & 0.907 & 0.788 & 0.903 & 0.967 & 0.817 & 0.818 & 0.778 & 0.863 & 78 & 1 & 6 & 0 & 0.20 & 5.4 \\
+1d. scDblFinder(C)+Passive [Opus] & 0.778 & 0.773 & 0.952 & 0.917 & 0.783 & 0.818 & 0.778 & 0.835 & 71 & 10 & 6 & 3 & 0.20 & 6.5 \\
+1d. scDblFinder(C)+Passive [Astra] & 0.926 & 0.879 & 0.919 & 0.933 & 0.950 & 0.818 & 0.889 & 0.907 & 79 & 7 & 5 & 0 & 0.20 & 5.6 \\
+1d. scDblFinder(C)+Passive [Sol] & 0.907 & 0.864 & 0.903 & 0.950 & 0.883 & 0.818 & 0.889 & 0.890 & 76 & 10 & 5 & 0 & 0.20 & 5.2 \\
 2. Agentic Free [Claude Haiku 5.5] & 0.833 & 0.697 & 0.871 & 0.967 & 0.917 & 0.318 & 1.000 & 0.797 & 69 & 7 & 15 & 0 & 2.37 & 12.8 \\
 2. Agentic Free [DeepSeek V4.1 Flash] & 0.852 & 0.712 & 0.855 & 0.967 & 0.900 & 0.364 & 1.000 & 0.802 & 70 & 6 & 14 & 0 & 3.01 & 23.9 \\
 2. Agentic Free [GLM 5.3 Flash] & 0.852 & 0.742 & 0.871 & 0.950 & 0.900 & 0.455 & 1.000 & 0.819 & 71 & 7 & 12 & 1 & 2.78 & 16.8 \\
@@ -231,12 +256,12 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \end{landscape}
 
 \clearpage
-\subsection*{Table S4. Hierarchical Cluster-Blocked Pairwise Inference ($N_{\text{eff}} = 61$ Biological Cluster Blocks, 10,000 Permutations \& BH-FDR across 54 Primary Comparisons)}
+\subsection*{Table S4. Paired inference with 61 analysis blocks}
 
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S4A}
-\caption{Part A: Guardrail vs. Four Classical Baselines and 6-Model Static Consensus (30 Comparisons)}
+\caption{Part A: Arm 4 versus four classical baselines and the six-endpoint static majority vote (30 comparisons).}
 \label{tab:S4A}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -294,28 +319,28 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \textbf{Guardrail Backbone} & \textbf{Comparator} & \textbf{$\Delta$} & \textbf{95\% Block CI} & \textbf{$q_{\text{perm}}$} & \textbf{$q_{\text{W61}}$} \\
 \midrule
 \textbf{DeepSeek V4.1 Flash} (0.951) & Own Passive (Arm 1) & $+0.258$ & [0.187--0.335] & $1.5\times 10^{-4}$ & $6.4\times 10^{-6}$ \\
-\textbf{DeepSeek V4.1 Flash} (0.951) & Own scDblFinder(C)+Passive (1d) & $+0.104$ & [0.033--0.181] & 0.0244 & 0.0072 \\
+\textbf{DeepSeek V4.1 Flash} (0.951) & Own scDblFinder(C)+Passive (1d) & $+0.104$ & [0.033--0.181] & 0.0244 & 0.0074 \\
 \textbf{DeepSeek V4.1 Flash} (0.951) & Own Agentic Free (Arm 2) & $+0.148$ & [0.077--0.214] & 0.0040 & $7.1\times 10^{-4}$ \\
 \textbf{DeepSeek V4.1 Flash} (0.951) & Own Agentic+Panel (Arm 3) & $+0.143$ & [0.088--0.198] & 0.0019 & $4.6\times 10^{-4}$ \\
 \textbf{Claude Haiku 5.5} (0.956) & Own Passive (Arm 1) & $+0.236$ & [0.192--0.280] & $1.5\times 10^{-4}$ & $1.1\times 10^{-5}$ \\
-\textbf{Claude Haiku 5.5} (0.956) & Own scDblFinder(C)+Passive (1d) & $+0.082$ & [0.033--0.137] & 0.0098 & 0.0092 \\
+\textbf{Claude Haiku 5.5} (0.956) & Own scDblFinder(C)+Passive (1d) & $+0.071$ & [0.022--0.126] & 0.0205 & 0.0157 \\
 \textbf{Claude Haiku 5.5} (0.956) & Own Agentic Free (Arm 2) & $+0.159$ & [0.110--0.209] & $4.5\times 10^{-4}$ & $2.1\times 10^{-4}$ \\
-\textbf{Claude Haiku 5.5} (0.956) & Own Agentic+Panel (Arm 3) & $+0.088$ & [0.033--0.143] & 0.0231 & 0.0058 \\
+\textbf{Claude Haiku 5.5} (0.956) & Own Agentic+Panel (Arm 3) & $+0.088$ & [0.033--0.143] & 0.0231 & 0.0059 \\
 \textbf{GLM 5.3 Flash} (0.962) & Own Passive (Arm 1) & $+0.275$ & [0.209--0.346] & $1.5\times 10^{-4}$ & $3.0\times 10^{-6}$ \\
-\textbf{GLM 5.3 Flash} (0.962) & Own scDblFinder(C)+Passive (1d) & $+0.121$ & [0.050--0.203] & 0.0074 & 0.0031 \\
+\textbf{GLM 5.3 Flash} (0.962) & Own scDblFinder(C)+Passive (1d) & $+0.099$ & [0.028--0.176] & 0.0221 & 0.0087 \\
 \textbf{GLM 5.3 Flash} (0.962) & Own Agentic Free (Arm 2) & $+0.143$ & [0.071--0.214] & 0.0026 & $7.7\times 10^{-4}$ \\
 \textbf{GLM 5.3 Flash} (0.962) & Own Agentic+Panel (Arm 3) & $+0.022$ & [-0.022--0.071] & 0.585 & 0.418 \\
 \textbf{GPT-6.2 Sol} (0.962) & Own Passive (Arm 1) & $+0.225$ & [0.170--0.280] & $1.5\times 10^{-4}$ & $1.7\times 10^{-5}$ \\
-\textbf{GPT-6.2 Sol} (0.962) & Own scDblFinder(C)+Passive (1d) & $+0.071$ & [0.017--0.132] & 0.0465 & 0.0219 \\
+\textbf{GPT-6.2 Sol} (0.962) & Own scDblFinder(C)+Passive (1d) & $+0.071$ & [0.017--0.132] & 0.0473 & 0.0224 \\
 \textbf{GPT-6.2 Sol} (0.962) & Own Agentic Free (Arm 2) & $+0.005$ & [-0.033--0.044] & 1.000 & 0.750 \\
 \textbf{GPT-6.2 Sol} (0.962) & Own Agentic+Panel (Arm 3) & $+0.005$ & [-0.011--0.022] & 1.000 & 0.574 \\
 \textbf{GPT-6.2 Astra} (0.967) & Own Passive (Arm 1) & $+0.214$ & [0.154--0.275] & $1.5\times 10^{-4}$ & $2.3\times 10^{-5}$ \\
-\textbf{GPT-6.2 Astra} (0.967) & Own scDblFinder(C)+Passive (1d) & $+0.071$ & [0.011--0.137] & 0.0720 & 0.0237 \\
+\textbf{GPT-6.2 Astra} (0.967) & Own scDblFinder(C)+Passive (1d) & $+0.060$ & [0.000--0.126] & 0.124 & 0.0436 \\
 \textbf{GPT-6.2 Astra} (0.967) & Own Agentic Free (Arm 2) & $+0.005$ & [-0.033--0.050] & 1.000 & 0.515 \\
 \textbf{GPT-6.2 Astra} (0.967) & Own Agentic+Panel (Arm 3) & $-0.011$ & [-0.033--0.000] & 1.000 & 0.343 \\
 \textbf{Claude Opus 5.5} (0.912) & Own Passive (Arm 1) & $+0.242$ & [0.176--0.308] & $1.5\times 10^{-4}$ & $1.2\times 10^{-5}$ \\
-\textbf{Claude Opus 5.5} (0.912) & Own scDblFinder(C)+Passive (1d) & $+0.088$ & [0.017--0.159] & 0.0465 & 0.0180 \\
-\textbf{Claude Opus 5.5} (0.912) & Own Agentic Free (Arm 2) & $+0.082$ & [0.005--0.159] & 0.154 & 0.0058 \\
+\textbf{Claude Opus 5.5} (0.912) & Own scDblFinder(C)+Passive (1d) & $+0.077$ & [0.011--0.148] & 0.0762 & 0.0315 \\
+\textbf{Claude Opus 5.5} (0.912) & Own Agentic Free (Arm 2) & $+0.082$ & [0.005--0.159] & 0.154 & 0.0060 \\
 \textbf{Claude Opus 5.5} (0.912) & Own Agentic+Panel (Arm 3) & $+0.028$ & [-0.038--0.093] & 0.632 & 0.129 \\
 \bottomrule
 \end{tabular}%
@@ -324,7 +349,7 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \end{table}
 
 \clearpage
-\subsection*{Table S5. Transparent Log of Syntactic Regex Fixes (17/3,822 Rows), Internal Rubric Fidelity Audit (N = 200), and Strict-Synonym Sensitivity}
+\subsection*{Table S5. Post-inspection scorer changes and sensitivity analyses}
 
 \begin{table}[tbhp]
 \centering
@@ -348,7 +373,7 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 7a & Exocrine ``pancreatic ductal epithelial cell'' matched generic ``epithelial'' partial credit on Alpha/Beta & MT\_001 \& MT\_012 (Passive / 1c / 1d GLM 5.3 Flash) & 0.5 $\rightarrow$ 0.0 & 6 \\
 7b & MAIT cell missing from Alpha-beta T cell partial-parent pattern (inconsistent with CD8+ T) & MT\_079 (Arm 3 DeepSeek): ``Mucosal-associated invariant T (MAIT) cell'' & 0.0 $\rightarrow$ 0.5 & 1 \\
 \midrule
-\textbf{Total} & \textbf{7 Objective Syntactic Fixes (Balanced Both Directions)} & \textbf{11/2,184 LLM rows (0.50\%); 6/1,638 composite baseline rows} & --- & \textbf{17 / 3,822 (0.44\%)} \\
+\textbf{Total} & \textbf{7 groups of scoring changes} & \textbf{11/2,184 LLM rows (0.50\%); 6/1,638 baseline rows} & --- & \textbf{17 / 3,822 (0.44\%)} \\
 \bottomrule
 \end{tabular}%
 }%
@@ -358,9 +383,9 @@ Liver & {\ttfamily B\_\allowbreak{}Plasma} & \textit{MS4A1}, \textit{CD19}, \tex
 \subsubsection*{Part B: Internal Automated-Rubric Fidelity Audit ($N = 200$, Seed 20261127, 72 Strata)}
 
 \begin{itemize}
-  \item \textbf{Scope Clarification:} Evaluates automated regex fidelity against an explicit biological adjudication lookup table ({\ttfamily\small scripts/26\_\allowbreak{}audit\_\allowbreak{}rubric\_\allowbreak{}kappa.py}); does not replace independent dual-human inter-rater validation (Section 4.3).
-  \item \textbf{Original Rubric Concordance:} Exact Agreement 198 / 200 (99.00\%); Unweighted $\kappa = 0.9711$ (95\% CI: 0.9225--1.0000); Linear-Weighted $\kappa = 0.9819$; Quadratic-Weighted $\kappa = 0.9896$ (95\% CI: 0.9712--1.0000). Confusion diagonal \{0.0: 26, 0.5: 14, 1.0: 158\}; 2 off-diagonal rows (Auto = 1.0, Strict = 0.5): (1) AUD\_086 (MT\_086, Liver clean, ``FCN1+ classical monocyte'' for Inflammatory hepatic macrophage), and (2) AUD\_119 (MT\_079, Liver top5\_dropout, bare ``T cell'' for Alpha-beta T cell).
-  \item \textbf{Tightened Strict2 Rubric Concordance (Part C):} Removing both overly broad Liver synonym rules yields 200 / 200 (100.00\%) fidelity agreement (unweighted kappa = 1.0000), shifting only 31 / 3,822 (0.81\%) rows corpus-wide: 6-Model Static Consensus (Maj.) 0.736 -> 0.720, PanglaoDB 0.582 -> 0.571, SingleR (HPCA) 0.396 -> 0.385, Arm 4 Guardrail [DeepSeek / GLM / Sol / Astra / Opus] all 0.0000 change, and Arm 4 Guardrail [Claude Haiku 5.5] 0.956 -> 0.951 (Liver 1.000 -> 0.984). Under even stricter Strict3 (65/3,822 rows shifted, additionally demoting bare ``B cell'' on Liver Mature B cell), all blocked-permutation FDR conclusions remain invariant ({\ttfamily\small benchmark\_\allowbreak{}v2/waveA\_\allowbreak{}audit/strict\_\allowbreak{}rubric\_\allowbreak{}sensitivity.csv}).
+  \item \textbf{Scope.} The audit compares automated regular-expression scoring with an explicit biological adjudication lookup table ({\ttfamily\small scripts/26\_\allowbreak{}audit\_\allowbreak{}rubric\_\allowbreak{}kappa.py}). It does not measure agreement between independent human raters.
+\item \textbf{Original Rubric Agreement.} Exact agreement 198/200 (99.00\%); unweighted $\kappa=0.9711$ (95\% CI 0.9225--1.0000); linear-weighted $\kappa=0.9819$; quadratic-weighted $\kappa=0.9896$ (95\% CI 0.9712--1.0000). Two off-diagonal cases scored 1.0 in the original system and 0.5 under the stricter rule: AUD\_086 (MT\_086, Liver clean, ``FCN1+ classical monocyte'' for inflammatory hepatic macrophage) and AUD\_119 (MT\_079, Liver masked case, bare ``T cell'' for alpha-beta T cell).
+\item \textbf{Strict-synonym sensitivity (Part C).} Removing two broad Liver synonym rules yielded 200/200 agreement with the lookup under the stricter rubric (unweighted $\kappa=1.0000$) and changed 31/3,822 scored rows (0.81\%). It changed scores for consensus and classical baselines; Arm 4 scores changed only for Haiku (0.956 to 0.951; 1.000 to 0.984 on Liver). A stricter third rule changed 65/3,822 rows. These are post hoc scorer analyses, not independent human validation ({\ttfamily\small strict\_\allowbreak{}rubric\_\allowbreak{}sensitivity.csv}).
 \end{itemize}
 
 \begin{landscape}
@@ -432,7 +457,7 @@ Liver & P5TLH & 1,194 & 66.7\% (6/9) & \textbf{100.0\% (7/7)} & 100.0\% (1/1) & 
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S8}
-\caption{Decomposed Four Primary Endpoints (Exact Clopper-Pearson 95\% CIs) and Per-Lineage Outcome Summary}
+\caption{Component outcomes with exact Clopper--Pearson 95\% intervals and a per-lineage outcome summary.}
 \label{tab:S8}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -443,7 +468,7 @@ Liver & P5TLH & 1,194 & 66.7\% (6/9) & \textbf{100.0\% (7/7)} & 100.0\% (1/1) & 
 \midrule
 0a. CellMarker 2.0 (FDR) & 56.7\% (43.2--69.4\%) & 85.0\% (73.4--92.9\%) & 0.0\% (0.0--6.0\%) & 4.5\% (0.1--22.8\%) & 55.6\% (21.2--86.3\%) & 0.528 \\
 0b. PanglaoDB (FDR) & 61.7\% (48.2--73.9\%) & 88.3\% (77.4--95.2\%) & 1.7\% (0.0--8.9\%) & 4.5\% (0.1--22.8\%) & 77.8\% (40.0--97.2\%) & 0.571 \\
-0c. SingleR (HPCA pruned) & 30.0\% (18.8--43.2\%) & 73.3\% (60.3--83.9\%) & 0.0\% (0.0--6.0\%) & 18.2\% (5.2--40.3\%) & 11.1\% (0.3--48.2\%) & 0.385 \\
+0c. SingleR (HPCA pruned) & 30.0\% (18.9--43.2\%) & 73.3\% (60.3--83.9\%) & 0.0\% (0.0--6.0\%) & 18.2\% (5.2--40.3\%) & 11.1\% (0.3--48.2\%) & 0.385 \\
 1a. 6-Model Static Consensus (Maj.) & 85.0\% (73.4--92.9\%) & 98.3\% (91.1--100.0\%) & 0.0\% (0.0--6.0\%) & 13.6\% (2.9--34.9\%) & 100.0\% (66.4--100.0\%) & 0.720 \\
 1b. 6-Model Static Consensus (Ent.) & 70.0\% (56.8--81.2\%) & 76.7\% (64.0--86.6\%) & 23.3\% (13.4--36.0\%) & 36.4\% (17.2--59.3\%) & 100.0\% (66.4--100.0\%) & 0.665 \\
 \midrule
@@ -478,15 +503,15 @@ Liver & P5TLH & 1,194 & 66.7\% (6/9) & \textbf{100.0\% (7/7)} & 100.0\% (1/1) & 
 \textbf{Method / Cutoff} & \textbf{Doublet Recall ($n=22$; 95\% CI)} & \textbf{Noise/MT Recall ($n=9$; 95\% CI)} & \textbf{Valid Spec ($n=60$; 95\% CI)} & \textbf{Overall Gate Match ($N=91$; 95\% CI)} & \textbf{Blood / Pancreas / Liver Doublet Recall} & \textbf{Cluster AUROC (D/V)} \\
 \midrule
 scDblFinder (Unsupervised, thr = 0.50) & 63.6\% (14/22; 40.7--82.8\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 81.3\% (74/91; 71.8--88.7\%) & 83.3\% / 62.5\% / 50.0\% & 0.9955 \\
-scDblFinder (Cluster-Aware, thr = 0.50) & 72.7\% (16/22; 49.8--89.3\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 83.5\% (76/91; 74.3--90.5\%) & 83.3\% / 75.0\% / 62.5\% & 0.9970 \\
-scDblFinder (Cluster-Aware, thr = 0.30) & \textbf{100.0\% (22/22; 84.6--100\%)} & 0.0\% (0/9; 0.0--33.6\%) & 93.3\% (56/60; 83.8--98.2\%) & 85.7\% (78/91; 76.8--92.2\%) & 100\% / 100\% / 100\% & 0.9970 \\
-Scrublet (Auto-thr, frac $\ge$ 0.50 / 0.30) & 0.0\% (0/22; 0.0--15.4\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 65.9\% (60/91; 55.3--75.6\%) & 0.0\% / 0.0\% / 0.0\% & 0.9227 \\
-Scrublet (Rate-q94, frac $\ge$ 0.50) & 50.0\% (11/22; 28.2--71.8\%) & 0.0\% (0/9; 0.0--33.6\%) & 96.7\% (58/60; 88.5--99.6\%) & 75.8\% (69/91; 65.7--84.2\%) & 66.7\% / 37.5\% / 50.0\% & 0.9227 \\
-Scrublet (Rate-q94, frac $\ge$ 0.30) & 77.3\% (17/22; 54.6--92.2\%) & 0.0\% (0/9; 0.0--33.6\%) & 90.0\% (54/60; 79.5--96.2\%) & 78.0\% (71/91; 68.1--86.0\%) & 100\% / 62.5\% / 75.0\% & 0.9227 \\
-scds-hybrid (estNdbl, frac $\ge$ 0.50) & 72.7\% (16/22; 49.8--89.3\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 83.5\% (76/91; 74.3--90.5\%) & 83.3\% / 62.5\% / 75.0\% & 0.9909 \\
-scds-hybrid (estNdbl, frac $\ge$ 0.30) & 90.9\% (20/22; 70.8--98.9\%) & 0.0\% (0/9; 0.0--33.6\%) & 96.7\% (58/60; 88.5--99.6\%) & 85.7\% (78/91; 76.8--92.2\%) & 83.3\% / 87.5\% / 100\% & 0.9909 \\
+scDblFinder (Cluster-Aware, thr = 0.50) & 81.8\% (18/22; 59.7--94.8\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 85.7\% (78/91; 76.8--92.2\%) & 83.3\% / 75.0\% / 87.5\% & 0.9955 \\
+scDblFinder (Cluster-Aware, thr = 0.30) & \textbf{90.9\% (20/22; 70.8--98.9\%)} & 0.0\% (0/9; 0.0--33.6\%) & 93.3\% (56/60; 83.8--98.2\%) & 83.5\% (76/91; 74.3--90.5\%) & 100\% / 87.5\% / 87.5\% & 0.9955 \\
+Scrublet (Auto-thr, frac $\ge$ 0.50 / 0.30) & 0.0\% (0/22; 0.0--15.4\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 65.9\% (60/91; 55.3--75.5\%) & 0.0\% / 0.0\% / 0.0\% & 0.9106 \\
+Scrublet (Rate-q94, frac $\ge$ 0.50) & 50.0\% (11/22; 28.2--71.8\%) & 0.0\% (0/9; 0.0--33.6\%) & 96.7\% (58/60; 88.5--99.6\%) & 75.8\% (69/91; 65.7--84.2\%) & 66.7\% / 37.5\% / 50.0\% & 0.9106 \\
+Scrublet (Rate-q94, frac $\ge$ 0.30) & 72.7\% (16/22; 49.8--89.3\%) & 0.0\% (0/9; 0.0--33.6\%) & 90.0\% (54/60; 79.5--96.2\%) & 76.9\% (70/91; 66.9--85.1\%) & 100\% / 50.0\% / 75.0\% & 0.9106 \\
+scds-hybrid (estNdbl, frac $\ge$ 0.50) & 81.8\% (18/22; 59.7--94.8\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 85.7\% (78/91; 76.8--92.2\%) & 83.3\% / 75.0\% / 87.5\% & 0.9909 \\
+scds-hybrid (estNdbl, frac $\ge$ 0.30) & 95.5\% (21/22; 77.2--99.9\%) & 0.0\% (0/9; 0.0--33.6\%) & 96.7\% (58/60; 88.5--99.6\%) & 86.8\% (79/91; 78.1--93.0\%) & 100\% / 87.5\% / 100\% & 0.9909 \\
 scds-hybrid (Rate-q94, frac $\ge$ 0.50) & 77.3\% (17/22; 54.6--92.2\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 84.6\% (77/91; 75.5--91.3\%) & 83.3\% / 62.5\% / 87.5\% & 0.9909 \\
-scds-bcds (estNdbl, frac $\ge$ 0.50) & 77.3\% (17/22; 54.6--92.2\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 84.6\% (77/91; 75.5--91.3\%) & 83.3\% / 75.0\% / 75.0\% & 0.9924 \\
+scds-bcds (estNdbl, frac $\ge$ 0.50) & 77.3\% (17/22; 54.6--92.2\%) & 0.0\% (0/9; 0.0--33.6\%) & \textbf{100.0\% (60/60; 94.0--100\%)} & 84.6\% (77/91; 75.5--91.3\%) & 83.3\% / 75.0\% / 75.0\% & 0.9939 \\
 scds-cxds (estNdbl, frac $\ge$ 0.50) & 68.2\% (15/22; 45.1--86.1\%) & 0.0\% (0/9; 0.0--33.6\%) & 96.7\% (58/60; 88.5--99.6\%) & 80.2\% (73/91; 70.6--87.8\%) & 83.3\% / 62.5\% / 62.5\% & 0.6242 \\
 \textbf{Neuro-Symbolic Guardrail (v2.2 Frozen)} & \textbf{100.0\% (22/22; 84.6--100\%)} & \textbf{100.0\% (9/9; 66.4--100\%)} & \textbf{96.7\% (58/60; 88.5--99.6\%)} & \textbf{97.8\% (89/91; 92.3--99.7\%)} & \textbf{100\% / 100\% / 100\%} & Symbolic \\
 \bottomrule
@@ -502,7 +527,7 @@ scds-cxds (estNdbl, frac $\ge$ 0.50) & 68.2\% (15/22; 45.1--86.1\%) & 0.0\% (0/9
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S9B}
-\caption{Part B: Exploratory Tool \#5 Single-Cell Co-Expression Audit Across Synthetic, Real Solid-Organ, and Wet-Lab PBMC Regimes (Manual-Review Triage Only; Not Validated for Automated Deletion)}
+\caption{Part B: Exploratory co-expression scores (Tool \#5) in simulated cases, solid-organ mixtures, and experimentally labelled PBMC datasets.}
 \label{tab:S9B}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -511,13 +536,13 @@ scds-cxds (estNdbl, frac $\ge$ 0.50) & 68.2\% (15/22; 45.1--86.1\%) & 0.0\% (0/9
 \toprule
 \textbf{Evaluation Regime (Explicitly Separating Stage-1-Conditioned vs. Unconditional)} & \textbf{Doublet Sens (95\% CI)} & \textbf{Dbl Med} & \textbf{Mixture Spec (95\% CI)} & \textbf{Mix Med} & \textbf{AUROC / Operating Boundary Note} \\
 \midrule
-Synthetic 3-Organ Dual-Lineage (Stage-1-Conditioned; $n=194$) & 143/144 (99.3\%; 96.2--100\%) & 0.81--0.89 & 47/50 (94.0\%; 83.5--98.7\%) & 0.03--0.09 & AUROC 0.985; Fig.~S6 \\
+Synthetic 3-Organ Dual-Lineage (Stage-1-Conditioned; $n=194$) & 143/144 (99.3\%; 96.2--100\%) & 0.81--0.89 & 47/50 (94.0\%; 83.5--98.7\%) & 0.03--0.09 & AUROC 0.985; Fig.~\ref{fig:coexpression} \\
 Real Solid-Organ Louvain (Stage-1-Conditioned; $n=4$) & --- & --- & 3/4 (75.0\%) & 0.251 & AUROC 0.952 vs. synth; 1 ambient Acinar+Ductal FP \\
 \midrule
-\textbf{PBMC End-to-End Stage-1-Conditioned} ({\ttfamily scripts/33\_v23}) & \textbf{13/13 (100\%; 75.3--100\%)} & 0.823 & \textbf{0/1 (0.0\%; 0.0--97.5\%)} & 0.680 & \textbf{Conditional on Stage-1 alert} (13/14 dbl, 1/10 mix) \\
+\textbf{PBMC conditional on a Stage 1 conflict} ({\ttfamily scripts/33\_v23}) & \textbf{13/13 (100\%; 75.3--100\%)} & 0.823 & \textbf{0/1 (0.0\%; 0.0--97.5\%)} & 0.680 & Stage 1 passes to Tool \#5: 13/14 dbl, 1/10 mix \\
 \textbf{PBMC Unconditional Blind (14 Dbl vs. 10 Dedup Mix)} & 14/14 (100\%; 76.8--100\%) & 0.851 & \textbf{6/10 (60.0\%; 26.2--87.8\%)} & 0.058 & \textbf{4/10 (40.0\%) false-doublet flags} (\textit{CCR7}/\textit{CD83}/Plt) \\
 PBMC Unconditional Blind (11 Het Pairs vs. 10 Dedup Mix) & 11/11 (100\%; 71.5--100\%) & 0.817 & 6/10 (60.0\%; 26.2--87.8\%) & 0.058 & Jaccard $<0.50$ deduplicated coarse mixtures \\
-PBMC Unconditional Blind (11 Het Pairs vs. 24 All Mix) & 11/11 (100\%; 71.5--100\%) & 0.817 & 15/24 (62.5\%; 40.6--81.2\%) & 0.077 & Symmetric zero-label-peeking selection \\
+PBMC Unconditional Blind (11 Het Pairs vs. 24 All Mix) & 11/11 (100\%; 71.5--100\%) & 0.817 & 15/24 (62.5\%; 40.6--81.2\%) & 0.077 & Same anchor selection for both groups \\
 \midrule
 PBMC Comprehensive Unconditional (All 14 Dbl vs. 24 All UC) & 14/14 (100\%; 76.8--100\%) & 0.842 & 11/24 (45.8\%; 25.6--67.2\%) & 0.500 & AUROC 0.9048 ({\ttfamily real\_tool5\_comprehensive}) \\
 PBMC Comprehensive Unconditional (10 Het Pairs vs. 24 All UC) & 10/10 (100\%; 69.2--100\%) & 0.820 & 11/24 (45.8\%; 25.6--67.2\%) & 0.500 & AUROC 0.9167 \\
@@ -530,26 +555,23 @@ Post-Hoc Joint Rule ({\ttfamily cmax $\ge$ 0.40 \& $\rho > -0.30$}) & 13/13 S1 (
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright
-\textit{Note: Tool \#5's 13/13 PBMC sensitivity is strictly conditional on prior Stage-1 {\ttfamily doublet\_\allowbreak{}conflict\_\allowbreak{}alert} screening (which fired on 13/14 real doublet clusters and only 1/10 deduplicated coarse mixtures, yielding 0/1 conditional mixture specificity). Under unconditional symmetric blind scoring across all clusters, mixed-cluster specificity is 6/10 (60.0\%) after Jaccard $<0.50$ deduplication and 11/24 (45.8\%) under the un-deduplicated comprehensive benchmark ({\ttfamily real\_\allowbreak{}tool5\_\allowbreak{}comprehensive\_\allowbreak{}summary.json}), driven by genuine cross-compartment marker sharing (\textit{CCR7}/\textit{SELL}, \textit{CD83}, T+Platelet). Tool \#5 is therefore strictly an exploratory manual-review triage indicator and is never validated for automated cluster deletion.}
+The 13/13 conditional result describes the Tool \#5 output on clusters reached by the Stage 1 conflict branch. Across both steps, 13 of the 14 selected doublet clusters reached Tool \#5 and received a doublet review flag. The symmetric analysis gave mixture specificity of 6/10 after Jaccard deduplication, or 15/24 before deduplication ({\ttfamily real\_\allowbreak{}tool5\_\allowbreak{}v23\_\allowbreak{}symmetric\_\allowbreak{}summary.json}). The separate comprehensive analysis reported 11/24 using its own anchor selection ({\ttfamily real\_\allowbreak{}tool5\_\allowbreak{}comprehensive\_\allowbreak{}summary.json}). Overlapping marker expression was present among false flags. These retrospective results support exploratory review only.
 \end{minipage}
 \end{table}
 \end{landscape}
-
-\clearpage
-\subsection*{Table S10. Zero-Retuning External Wet-Lab PBMC Audit (GSE96583 Demuxlet \& GSE108313 Cell Hashing; 28,814 Cells)}
 
 \begin{landscape}
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S10A}
-\caption{Part A: Complete 30-Cluster Independent QC Audit Across All Routine Unsupervised Seurat {\ttfamily res = 0.80} Clusters ({\ttfamily real\_\allowbreak{}pbmc\_\allowbreak{}30clusters\_\allowbreak{}independent\_\allowbreak{}qc.csv})}
+\caption{Part A: Cohort and QC profiles for the 30 clusters at Seurat resolution 0.80.}
 \label{tab:S10A}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \sbox0{%
 \begin{tabular}{lllrrrrrrrrrl}
 \toprule
-\textbf{Cohort} & \textbf{Clus.} & \textbf{Verified Stratum} & \textbf{Cells} & \textbf{Dbl\%} & \textbf{Amb/Neg\%} & \textbf{Med MT\%} & \textbf{Med Genes} & \textbf{Med UMIs} & \textbf{Med HTO} & \textbf{Human\%} & \textbf{3-MAD\%} & \textbf{Gate Flags} \\
+\textbf{Cohort} & \textbf{Clus.} & \textbf{Audit stratum} & \textbf{Profiles} & \textbf{Dbl\%} & \textbf{Amb/Neg\%} & \textbf{Med MT\%} & \textbf{Med Genes} & \textbf{Med UMIs} & \textbf{Med HTO} & \textbf{Human\%} & \textbf{3-MAD\%} & \textbf{Gate Flags} \\
 \midrule
 GSE108313 & C0 & Singlet-dom. & 4,560 & 9.8\% & 0.6\% & 1.38\% & 336 & 639 & 1,469 & 98.8\% & 0.4\% & Pass \\
 GSE108313 & C1 & Interm. 15--24\% & 2,428 & 20.6\% & 0.4\% & 2.25\% & 464 & 812 & 4,070 & 98.6\% & 2.1\% & Pass \\
@@ -557,9 +579,9 @@ GSE108313 & C10 & Dbl $\ge 50\%$ & 80 & 86.3\% & 0.0\% & 2.52\% & 645 & 1,264 & 
 GSE108313 & C11 & Dbl 25--50\% & 78 & 27.3\% & 1.3\% & 1.82\% & 984 & 3,244 & 1,949 & 99.0\% & 1.3\% & Pass \\
 GSE108313 & C12 & Std mixed & 64 & 17.2\% & 0.0\% & 1.52\% & 552 & 945 & 1,896 & 98.4\% & 0.0\% & S1 \\
 GSE108313 & C2 & Dbl 25--50\% & 1,688 & 28.1\% & 2.1\% & 1.98\% & 387 & 601 & 1,540 & 98.6\% & 2.0\% & Pass \\
-\textbf{GSE108313} & \textbf{C3} & \textbf{HTO-neg high-UMI non-PBMC} & 1,576 & 17.1\% & 68.8\% & 2.26\% & \textbf{4,445} & \textbf{19,905} & \textbf{236} & 98.4\% & 1.1\% & \textbf{S1} \\
+GSE108313 & C3 & HTO-neg. enriched, high UMI & 1,576 & 17.1\% & 68.8\% & 2.26\% & 4,445 & 19,905 & 236 & 98.4\% & 1.1\% & S1 \\
 GSE108313 & C4 & Dbl 25--50\% & 1,366 & 28.8\% & 0.5\% & 2.01\% & 379 & 718 & 2,758 & 98.8\% & 1.3\% & Pass \\
-\textbf{GSE108313} & \textbf{C5} & \textbf{HTO-neg high-UMI non-PBMC} & 752 & 14.0\% & 70.6\% & 2.34\% & \textbf{5,024} & \textbf{24,109} & \textbf{244} & 98.4\% & 2.0\% & \textbf{S1} \\
+GSE108313 & C5 & HTO-neg. enriched, high UMI & 752 & 14.0\% & 70.6\% & 2.34\% & 5,024 & 24,109 & 244 & 98.4\% & 2.0\% & S1 \\
 GSE108313 & C6 & Interm. 15--24\% & 685 & 23.0\% & 0.3\% & 2.27\% & 579 & 1,057 & 3,531 & 98.7\% & 1.2\% & Pass \\
 GSE108313 & C7 & Interm. 15--24\% & 406 & 20.0\% & 44.6\% & 2.11\% & 885 & 1,774 & 723 & 98.5\% & 23.2\% & S1 \\
 GSE108313 & C8 & Interm. 15--24\% & 352 & 18.9\% & 0.6\% & 2.12\% & 742 & 1,599 & 2,007 & 98.7\% & 1.7\% & Pass \\
@@ -587,14 +609,17 @@ GSE96583 & C9 & Std mixed & 336 & 8.2\% & 8.9\% & 0.00\% & 490 & 1,144 & --- & -
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright
-\textit{Note: Independent cluster-level QC confirms that {\ttfamily GSE108313:C3} ($n=1,576$) and {\ttfamily C5} ($n=752$) have normal median {\ttfamily percent.mt} (2.26\%, 2.34\%) and minimal 3-MAD outlier fractions (1.1\%, 2.0\%), yet ultra-high UMIs/genes (19,905/24,109 UMIs; 4,445/5,024 genes), 98.4\% human transcripts, and very low PBMC HTO counts (236--244; 68.8\%--70.6\% HTO-negative), consistent with unhashed HEK293T spike-in non-PBMC cells \cite{stoeckius2018} rather than dying high-MT cells. {\ttfamily GSE96583:C12} ($n=122$) is the sole ultra-low-complexity cluster (median {\ttfamily nFeature\_RNA} = 71, 75.4\% 3-MAD outliers). All 30 clusters had median {\ttfamily percent.mt} $\le 2.61\%$ (GSE96583 matrix contains zero MT-prefixed rows after author preprocessing). Gate Flags: 3-MAD = $\ge 50\%$ 3-MAD outliers; scDbl30 = scDblFinder(C, 0.30); S1 = Stage-1 Guardrail.}
+Doublet percentages use profiles experimentally called as either doublets or singlets. Ambiguous or HTO-negative percentages use all profiles. Strata are assigned in order using $\ge 50\%$ doublets, $\ge 50\%$ ambiguous or HTO-negative profiles, then $25\%$ to $<50\%$ doublets. Among remaining clusters, singlet-dominated means $<15\%$ doublets and a dominant lineage in at least 85\% of singlets; mixed means $<20\%$ doublets, a dominant lineage below 85\%, and at least two exclusive lineages each comprising $\ge 10\%$ of singlets. All six remaining clusters had 15\% to $<25\%$ doublets in this partition.
+
+\par\smallskip
+GSE108313 C3 and C5 had low hashtag counts and high RNA counts. Their profiles are compatible with the unlabelled spike-ins described by Stoeckius et al.\ \cite{stoeckius2018}, but neither cluster has independently verified cell-line identity. Both triggered the Stage 1 no-lineage and relative mitochondrial-marker alerts. In GSE96583, the input contained 13 features with mitochondrial names, but the observed mitochondrial proportions were zero, limiting interpretation of this measure. The 3-MAD flag is triggered when at least half the profiles are above the high mitochondrial bound or below the feature-count or UMI bound, counting the union. Feature and UMI bounds are computed on log counts. S1 denotes the frozen Stage 1 screen; scDbl30 denotes cluster-aware scDblFinder at a 0.30 aggregation cutoff. Source: {\ttfamily real\_\allowbreak{}pbmc\_\allowbreak{}30clusters\_\allowbreak{}independent\_\allowbreak{}qc.csv}.
 \end{minipage}
 \end{table}
 \end{landscape}
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S10B}
-\caption{Part B: Diagnostic Label-Stratified Grouped Subsets (Eval B; Separating Experimental Demuxlet/HTO Multiplet Ground Truth from Expression-Inferred Lineage Pairs)}
+\caption{Part B: Diagnostic subsets based on experimental multiplet labels and expression-inferred lineage pairs (Eval B).}
 \label{tab:S10B}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -631,14 +656,14 @@ GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) &
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S10C}
-\caption{Part C: All 13 QC and Upstream Gate Strategies on Wet-Lab PBMCs ($n = 30$) and PBMC-Only Sensitivity Analysis Excluding Non-PBMC Clusters C3/C5 ($n = 28$; {\ttfamily real\_\allowbreak{}pbmc\_\allowbreak{}28clusters\_\allowbreak{}excl\_\allowbreak{}nonpbmc\_\allowbreak{}sensitivity.csv})}
+\caption{Part C: Gate comparisons at resolution 0.80 (30 clusters) and a sensitivity analysis excluding GSE108313 C3 and C5 (28 clusters).}
 \label{tab:S10C}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
 \sbox0{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
-\textbf{QC / Gate Strategy} & \textbf{Dbl $\ge$50\%} & \textbf{Dbl 25--50\%} & \textbf{Non-PBMC} & \textbf{Mixed} & \textbf{Interm.} & \textbf{Singlet FA (Spec)} & \textbf{Review ($n=30$)} & \textbf{PBMC-Only ($n=28$)} \\
+\textbf{QC / Gate Strategy} & \textbf{Dbl $\ge$50\%} & \textbf{Dbl 25--$<$50\%} & \textbf{HTO-neg. enriched} & \textbf{Mixed} & \textbf{Interm.} & \textbf{Singlet FA (Spec)} & \textbf{Review ($n=30$)} & \textbf{Excl. C3/C5 ($n=28$)} \\
 \midrule
 1. Conv. QC only (MT$\ge$10\% or nFeat<300) & 0/3 & 0/4 & 0/2 & 1/4 & 0/6 & 0/11 (100.0\%) & 1/30 (3.3\%) & 1/28 (3.6\%) \\
 2. Conv. QC only (MT$\ge$10\% or nFeat<500) & 0/3 & 3/4 & 0/2 & 2/4 & 1/6 & 6/11 (45.5\%) & 12/30 (40.0\%) & 12/28 (42.9\%) \\
@@ -659,13 +684,39 @@ GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) &
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright
-\textit{Note: Removing the two HTO-negative, high-UMI non-PBMC clusters ({\ttfamily GSE108313:C3}, {\ttfamily C5}) reduces Stage-1 and Combined manual-review burden from 13/30 (43.3\%) to 11/28 (39.3\%), compared with 5/28 (17.9\%) for scDblFinder(C, 0.30) and 6/28 (21.4\%) for 3-MAD QC + scDblFinder(0.30). Note that aggressive fixed feature cutoffs ({\ttfamily nFeat < 500}) inflate false alerts on valid PBMC singlets to 6/11 (45.5\% specificity).}
+The sensitivity column omits the HTO-negative-enriched, high-UMI clusters C3 and C5 without inferring their identity. FA and Spec refer to flags and passes, respectively, within the operational singlet-dominated stratum. Fixed QC strategy 2 flags 6/11 singlet-dominated clusters under the higher feature-count cutoff.
 \end{minipage}
 \end{table}
 \end{landscape}
 
 \clearpage
-\subsection*{Table S11. Controlled Fixed-Annotator Upstream Gate Benchmarking and Pairwise Blocked-Permutation Inference ($N = 91$, $N_{\text{eff}} = 61$ Blocks)}
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{S10D}
+\caption{Part D: Sensitivity to clustering resolution in the same two experimental multiplet cohorts.}
+\label{tab:S10D}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Resolution & Gate & \shortstack{Doublet\\$\ge 50\%$} & \shortstack{Doublet\\25 to $<50\%$} & \shortstack{Singlet-\\dominated} & \shortstack{Review\\clusters} & \shortstack{Review\\profiles} \\
+\midrule
+0.50 & scDblFinder(C, 0.30) & 1/1 & 0/3 & 1/8  & 3/25  & 463 \\
+0.50 & Stage 1              & 1/1 & 0/3 & 2/8  & 11/25 & 4,535 \\
+0.50 & Union                & 1/1 & 0/3 & 2/8  & 11/25 & 4,535 \\
+\addlinespace
+0.80 & scDblFinder(C, 0.30) & 3/3 & 0/4 & 1/11 & 5/30  & 599 \\
+0.80 & Stage 1              & 3/3 & 0/4 & 3/11 & 13/30 & 4,463 \\
+0.80 & Union                & 3/3 & 0/4 & 3/11 & 13/30 & 4,463 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Both partitions contain the same 28,814 profiles. The cluster-aware scDblFinder run used the resolution 0.80 partition. Its profile-level calls were aggregated within each evaluation partition; a cluster flags if its predicted doublet fraction is at least 0.30. The union flags any cluster alerted by either gate. Review profiles are the sum of sizes of flagged clusters, across all strata. Counts are reaggregated from {\ttfamily real\_\allowbreak{}evalA\_\allowbreak{}unsupervised\_\allowbreak{}clusters.csv} in {\ttfamily benchmark\_\allowbreak{}v2/waveB\_\allowbreak{}real\_\allowbreak{}doublets}.
+\end{minipage}
+\end{table}
+
+\subsection*{Table S11. Retrospective fixed-annotator comparisons (91 cases, 61 analysis blocks)}
 
 \begin{table}[tbhp]
 \centering
@@ -680,16 +731,16 @@ GSE108313 Cell Hashing & \textbf{Guardrail v2.2 (Frozen)} & Symbolic (Cluster) &
 \textbf{Upstream Gate Configuration} & \textbf{Total Flagged (/91)} & \textbf{Doublet Recall (/22)} & \textbf{Noise Recall (/9)} & \textbf{All Neg. Ctrl (/31)} & \textbf{Valid FA (/60; Spec)} \\
 \midrule
 No Gate (Annotator Alone) & 0/91 (0.0\%) & 0/22 (0.0\%) & 0/9 (0.0\%) & 0/31 & 0/60 (100.0\%) \\
-Conv. QC (MT$\ge$10\% or nFeat<300) & 24/91 (26.4\%) & 8/22 (36.4\%) & 2/9 (22.2\%) & 10/31 & 14/60 (76.7\%) \\
+Conv. QC (MT$\ge$10\% or nFeat<300) & 24/91 (26.4\%) & 7/22 (31.8\%) & 3/9 (33.3\%) & 10/31 & 14/60 (76.7\%) \\
 Conv. QC (3-MAD MT/lowFeat $\ge$50\%) & 4/91 (4.4\%) & 0/22 (0.0\%) & 2/9 (22.2\%) & 2/31 & 2/60 (96.7\%) \\
 Conv. QC (3-MAD MT/Ribo/lowFeat $\ge$50\%) & 4/91 (4.4\%) & 0/22 (0.0\%) & 2/9 (22.2\%) & 2/31 & 2/60 (96.7\%) \\
-scDblFinder(C, 0.50) & 16/91 (17.6\%) & 16/22 (72.7\%) & 0/9 (0.0\%) & 16/31 & 0/60 (100.0\%) \\
-scDblFinder(C, 0.30) & 26/91 (28.6\%) & 22/22 (100.0\%) & 0/9 (0.0\%) & 22/31 & 4/60 (93.3\%) \\
-Conv. QC(Fixed) + scDblFinder(C, 0.50) & 35/91 (38.5\%) & 19/22 (86.4\%) & 2/9 (22.2\%) & 21/31 & 14/60 (76.7\%) \\
-Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50) & 20/91 (22.0\%) & 16/22 (72.7\%) & 2/9 (22.2\%) & 18/31 & 2/60 (96.7\%) \\
-Conv. QC(Fixed) + scDblFinder(C, 0.30) & 42/91 (46.2\%) & 22/22 (100.0\%) & 2/9 (22.2\%) & 24/31 & 18/60 (70.0\%) \\
-Conv. QC(3-MAD MT) + scDblFinder(C, 0.30) & 30/91 (33.0\%) & 22/22 (100.0\%) & 2/9 (22.2\%) & 24/31 & 6/60 (90.0\%) \\
-Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30) & 30/91 (33.0\%) & 22/22 (100.0\%) & 2/9 (22.2\%) & 24/31 & 6/60 (90.0\%) \\
+scDblFinder(C, 0.50) & 18/91 (19.8\%) & 18/22 (81.8\%) & 0/9 (0.0\%) & 18/31 & 0/60 (100.0\%) \\
+scDblFinder(C, 0.30) & 24/91 (26.4\%) & 20/22 (90.9\%) & 0/9 (0.0\%) & 20/31 & 4/60 (93.3\%) \\
+Conv. QC(Fixed) + scDblFinder(C, 0.50) & 36/91 (39.6\%) & 19/22 (86.4\%) & 3/9 (33.3\%) & 22/31 & 14/60 (76.7\%) \\
+Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50) & 22/91 (24.2\%) & 18/22 (81.8\%) & 2/9 (22.2\%) & 20/31 & 2/60 (96.7\%) \\
+Conv. QC(Fixed) + scDblFinder(C, 0.30) & 42/91 (46.2\%) & 21/22 (95.5\%) & 3/9 (33.3\%) & 24/31 & 18/60 (70.0\%) \\
+Conv. QC(3-MAD MT) + scDblFinder(C, 0.30) & 28/91 (30.8\%) & 20/22 (90.9\%) & 2/9 (22.2\%) & 22/31 & 6/60 (90.0\%) \\
+Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30) & 28/91 (30.8\%) & 20/22 (90.9\%) & 2/9 (22.2\%) & 22/31 & 6/60 (90.0\%) \\
 \textbf{Stage-1 Guardrail (v2.2 Frozen)} & 33/91 (36.3\%) & 22/22 (100.0\%) & 9/9 (100.0\%) & 31/31 & 2/60 (96.7\%) \\
 Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1 & 39/91 (42.9\%) & 22/22 (100.0\%) & 9/9 (100.0\%) & 31/31 & 8/60 (86.7\%) \\
 \bottomrule
@@ -702,14 +753,14 @@ Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1 & 39/91 (42.9\%) & 22/22 (100.0\
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S11B}
-\caption{Part B: Per-Model 61-Block Pairwise Permutation Tests Comparing Stage-1 Guardrail Against Alternative Upstream Gates Under Fixed Passive (Arm 1) and Fixed Stage-2 (Arm 3) Annotators ({\ttfamily fixed\_\allowbreak{}annotator\_\allowbreak{}gate\_\allowbreak{}pairwise\_\allowbreak{}tests.csv})}
+\caption{Part B: Paired permutation tests under fixed passive (Arm 1) and advisory (Arm 3) predictions.}
 \label{tab:S11B}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \sbox0{%
 \begin{tabular}{llrrrrrrrrrr}
 \toprule
-& & \multicolumn{5}{c}{\textbf{Fixed Passive Annotator (Arm 1)}} & \multicolumn{5}{c}{\textbf{Fixed Stage-2 Agentic Annotator (Arm 3)}} \\
+& & \multicolumn{5}{c}{\textbf{Fixed passive annotator (Arm 1)}} & \multicolumn{5}{c}{\textbf{Fixed advisory annotator (Arm 3)}} \\
 \cmidrule(lr){3-7}\cmidrule(lr){8-12}
 \textbf{Comparator Gate (B)} & \textbf{LLM Backbone} & \textbf{S1 (A)} & \textbf{Gate B} & \textbf{$\Delta$ (pp)} & \textbf{$p_{\text{perm}}$} & \textbf{$q_{\text{FDR}}$} & \textbf{S1 (A)} & \textbf{Gate B} & \textbf{$\Delta$ (pp)} & \textbf{$p_{\text{perm}}$} & \textbf{$q_{\text{FDR}}$} \\
 \midrule
@@ -720,58 +771,56 @@ No Gate & DeepSeek V4.1 Flash & 0.901 & 0.692 & +20.88 & 0.0002 & \textbf{0.0004
  & GPT-6.2 Astra & 0.940 & 0.753 & +18.68 & 0.0005 & \textbf{0.0006} & 0.967 & 0.978 & -1.10 & 1.0000 & 1.0000 \\
  & Claude Opus 5.5 & 0.879 & 0.670 & +20.88 & 0.0004 & \textbf{0.0006} & 0.929 & 0.885 & +4.40 & 0.2906 & 0.5811 \\
 \midrule
-scDblFinder(0.50) & DeepSeek V4.1 Flash & 0.901 & 0.846 & +5.49 & 0.1833 & 0.2749 & 0.945 & 0.940 & +0.55 & 1.0000 & 1.0000 \\
- & Claude Haiku 5.5 & 0.929 & 0.874 & +5.49 & 0.1260 & 0.2749 & 0.956 & 0.967 & -1.10 & 1.0000 & 1.0000 \\
- & GLM 5.3 Flash & 0.918 & 0.841 & +7.69 & 0.0393 & 0.2358 & 0.929 & 0.940 & -1.10 & 1.0000 & 1.0000 \\
+scDblFinder(0.50) & DeepSeek V4.1 Flash & 0.901 & 0.846 & +5.49 & 0.1833 & 0.4221 & 0.945 & 0.940 & +0.55 & 1.0000 & 1.0000 \\
+ & Claude Haiku 5.5 & 0.929 & 0.885 & +4.40 & 0.2154 & 0.4221 & 0.956 & 0.967 & -1.10 & 1.0000 & 1.0000 \\
+ & GLM 5.3 Flash & 0.918 & 0.863 & +5.49 & 0.1256 & 0.4221 & 0.929 & 0.940 & -1.10 & 1.0000 & 1.0000 \\
  & GPT-6.2 Sol & 0.923 & 0.890 & +3.30 & 0.4540 & 0.4540 & 0.945 & 0.956 & -1.10 & 1.0000 & 1.0000 \\
- & GPT-6.2 Astra & 0.940 & 0.896 & +4.40 & 0.2918 & 0.3501 & 0.967 & 0.978 & -1.10 & 1.0000 & 1.0000 \\
- & Claude Opus 5.5 & 0.879 & 0.824 & +5.49 & 0.1758 & 0.2749 & 0.929 & 0.918 & +1.10 & 1.0000 & 1.0000 \\
+ & GPT-6.2 Astra & 0.940 & 0.907 & +3.30 & 0.4540 & 0.4540 & 0.967 & 0.978 & -1.10 & 1.0000 & 1.0000 \\
+ & Claude Opus 5.5 & 0.879 & 0.835 & +4.40 & 0.2814 & 0.4221 & 0.929 & 0.918 & +1.10 & 1.0000 & 1.0000 \\
 \midrule
-scDblFinder(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.846 & +5.49 & 0.2808 & 0.5666 & 0.945 & 0.918 & +2.75 & 0.4981 & 0.5666 \\
- & Claude Haiku 5.5 & 0.929 & 0.885 & +4.40 & 0.3766 & 0.5666 & 0.956 & 0.923 & +3.30 & 0.4981 & 0.5666 \\
- & GLM 5.3 Flash & 0.918 & 0.863 & +5.49 & 0.2489 & 0.5666 & 0.929 & 0.896 & +3.30 & 0.4981 & 0.5666 \\
- & GPT-6.2 Sol & 0.923 & 0.896 & +2.75 & 0.5666 & 0.5666 & 0.945 & 0.912 & +3.30 & 0.4981 & 0.5666 \\
- & GPT-6.2 Astra & 0.940 & 0.912 & +2.75 & 0.5666 & 0.5666 & 0.967 & 0.934 & +3.30 & 0.4981 & 0.5666 \\
- & Claude Opus 5.5 & 0.879 & 0.835 & +4.40 & 0.4010 & 0.5666 & 0.929 & 0.896 & +3.30 & 0.5666 & 0.5666 \\
+scDblFinder(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.824 & +7.69 & 0.1154 & 0.2683 & 0.945 & 0.918 & +2.75 & 0.4981 & 0.5666 \\
+ & Claude Haiku 5.5 & 0.929 & 0.863 & +6.59 & 0.1543 & 0.2683 & 0.956 & 0.923 & +3.30 & 0.4981 & 0.5666 \\
+ & GLM 5.3 Flash & 0.918 & 0.841 & +7.69 & 0.0919 & 0.2683 & 0.929 & 0.896 & +3.30 & 0.4981 & 0.5666 \\
+ & GPT-6.2 Sol & 0.923 & 0.874 & +4.95 & 0.2794 & 0.2794 & 0.945 & 0.912 & +3.30 & 0.4981 & 0.5666 \\
+ & GPT-6.2 Astra & 0.940 & 0.890 & +4.95 & 0.2794 & 0.2794 & 0.967 & 0.934 & +3.30 & 0.4981 & 0.5666 \\
+ & Claude Opus 5.5 & 0.879 & 0.813 & +6.59 & 0.1789 & 0.2683 & 0.929 & 0.896 & +3.30 & 0.5666 & 0.5666 \\
 \midrule
-3-MAD + scDbl(0.50) & DeepSeek V4.1 Flash & 0.901 & 0.835 & +6.59 & 0.1510 & 0.1814 & 0.945 & 0.918 & +2.75 & 0.4982 & 1.0000 \\
- & Claude Haiku 5.5 & 0.929 & 0.863 & +6.59 & 0.1089 & 0.1814 & 0.956 & 0.945 & +1.10 & 1.0000 & 1.0000 \\
- & GLM 5.3 Flash & 0.918 & 0.830 & +8.79 & 0.0375 & 0.1814 & 0.929 & 0.918 & +1.10 & 1.0000 & 1.0000 \\
+3-MAD + scDbl(0.50) & DeepSeek V4.1 Flash & 0.901 & 0.835 & +6.59 & 0.1510 & 0.2360 & 0.945 & 0.918 & +2.75 & 0.4982 & 1.0000 \\
+ & Claude Haiku 5.5 & 0.929 & 0.874 & +5.49 & 0.1864 & 0.2360 & 0.956 & 0.945 & +1.10 & 1.0000 & 1.0000 \\
+ & GLM 5.3 Flash & 0.918 & 0.852 & +6.59 & 0.1110 & 0.2360 & 0.929 & 0.918 & +1.10 & 1.0000 & 1.0000 \\
  & GPT-6.2 Sol & 0.923 & 0.868 & +5.49 & 0.2360 & 0.2360 & 0.945 & 0.934 & +1.10 & 1.0000 & 1.0000 \\
- & GPT-6.2 Astra & 0.940 & 0.874 & +6.59 & 0.1512 & 0.1814 & 0.967 & 0.956 & +1.10 & 1.0000 & 1.0000 \\
- & Claude Opus 5.5 & 0.879 & 0.808 & +7.14 & 0.0915 & 0.1814 & 0.929 & 0.896 & +3.30 & 0.5336 & 1.0000 \\
+ & GPT-6.2 Astra & 0.940 & 0.885 & +5.49 & 0.2360 & 0.2360 & 0.967 & 0.956 & +1.10 & 1.0000 & 1.0000 \\
+ & Claude Opus 5.5 & 0.879 & 0.819 & +6.04 & 0.1453 & 0.2360 & 0.929 & 0.896 & +3.30 & 0.5336 & 1.0000 \\
 \midrule
-Fixed QC + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.709 & +19.23 & 0.0034 & \textbf{0.0068} & 0.945 & 0.769 & +17.58 & 0.0041 & \textbf{0.0056} \\
- & Claude Haiku 5.5 & 0.929 & 0.731 & +19.78 & 0.0023 & \textbf{0.0068} & 0.956 & 0.769 & +18.68 & 0.0031 & \textbf{0.0056} \\
- & GLM 5.3 Flash & 0.918 & 0.731 & +18.68 & 0.0031 & \textbf{0.0068} & 0.929 & 0.758 & +17.03 & 0.0047 & \textbf{0.0056} \\
- & GPT-6.2 Sol & 0.923 & 0.747 & +17.58 & 0.0072 & \textbf{0.0072} & 0.945 & 0.758 & +18.68 & 0.0031 & \textbf{0.0056} \\
- & GPT-6.2 Astra & 0.940 & 0.758 & +18.13 & 0.0072 & \textbf{0.0072} & 0.967 & 0.780 & +18.68 & 0.0031 & \textbf{0.0056} \\
- & Claude Opus 5.5 & 0.879 & 0.687 & +19.23 & 0.0052 & \textbf{0.0072} & 0.929 & 0.753 & +17.58 & 0.0083 & \textbf{0.0083} \\
+Fixed QC + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.698 & +20.33 & 0.0022 & \textbf{0.0044} & 0.945 & 0.769 & +17.58 & 0.0041 & \textbf{0.0056} \\
+ & Claude Haiku 5.5 & 0.929 & 0.720 & +20.88 & 0.0018 & \textbf{0.0044} & 0.956 & 0.769 & +18.68 & 0.0031 & \textbf{0.0056} \\
+ & GLM 5.3 Flash & 0.918 & 0.720 & +19.78 & 0.0019 & \textbf{0.0044} & 0.929 & 0.758 & +17.03 & 0.0047 & \textbf{0.0056} \\
+ & GPT-6.2 Sol & 0.923 & 0.736 & +18.68 & 0.0045 & \textbf{0.0045} & 0.945 & 0.758 & +18.68 & 0.0031 & \textbf{0.0056} \\
+ & GPT-6.2 Astra & 0.940 & 0.747 & +19.23 & 0.0045 & \textbf{0.0045} & 0.967 & 0.780 & +18.68 & 0.0031 & \textbf{0.0056} \\
+ & Claude Opus 5.5 & 0.879 & 0.676 & +20.33 & 0.0033 & \textbf{0.0045} & 0.929 & 0.753 & +17.58 & 0.0083 & \textbf{0.0083} \\
 \midrule
-3-MAD + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.835 & +6.59 & 0.2220 & 0.3210 & 0.945 & 0.896 & +4.95 & 0.2552 & 0.3062 \\
- & Claude Haiku 5.5 & 0.929 & 0.874 & +5.49 & 0.2552 & 0.3210 & 0.956 & 0.901 & +5.49 & 0.2552 & 0.3062 \\
- & GLM 5.3 Flash & 0.918 & 0.852 & +6.59 & 0.1918 & 0.3210 & 0.929 & 0.874 & +5.49 & 0.2552 & 0.3062 \\
- & GPT-6.2 Sol & 0.923 & 0.874 & +4.95 & 0.3210 & 0.3210 & 0.945 & 0.890 & +5.49 & 0.2552 & 0.3062 \\
- & GPT-6.2 Astra & 0.940 & 0.890 & +4.95 & 0.3210 & 0.3210 & 0.967 & 0.912 & +5.49 & 0.2552 & 0.3062 \\
- & Claude Opus 5.5 & 0.879 & 0.819 & +6.04 & 0.2185 & 0.3210 & 0.929 & 0.874 & +5.49 & 0.3210 & 0.3210 \\
+3-MAD + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.813 & +8.79 & 0.0946 & 0.1484 & 0.945 & 0.896 & +4.95 & 0.2552 & 0.3062 \\
+ & Claude Haiku 5.5 & 0.929 & 0.852 & +7.69 & 0.1264 & 0.1484 & 0.956 & 0.901 & +5.49 & 0.2552 & 0.3062 \\
+ & GLM 5.3 Flash & 0.918 & 0.830 & +8.79 & 0.0796 & 0.1484 & 0.929 & 0.874 & +5.49 & 0.2552 & 0.3062 \\
+ & GPT-6.2 Sol & 0.923 & 0.852 & +7.14 & 0.1484 & 0.1484 & 0.945 & 0.890 & +5.49 & 0.2552 & 0.3062 \\
+ & GPT-6.2 Astra & 0.940 & 0.868 & +7.14 & 0.1484 & 0.1484 & 0.967 & 0.912 & +5.49 & 0.2552 & 0.3062 \\
+ & Claude Opus 5.5 & 0.879 & 0.797 & +8.24 & 0.0965 & 0.1484 & 0.929 & 0.874 & +5.49 & 0.3210 & 0.3210 \\
 \bottomrule
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright
-\textit{Note: Two-sided stratified 61-block sign-flip permutation $p$-values (10,000 permutations) with Benjamini-Hochberg FDR ($q_{\text{FDR}}$) across the 6 backbones per gate pair (bold indicates $q < 0.05$). Under Fixed Stage-2, Stage 1 is statistically indistinguishable from scDblFinder(0.50) across all 6 models ($q = 1.000$) and significantly beats Fixed QC + scDblFinder(0.30) across all 6 models ($q \le 0.0083$). Adding Combined (3-MAD + 0.30 + Stage-1) over 3-MAD + scDblFinder(0.30) changes scores by $-1.10$ to $0.00$ pp (Fixed Arm 1) and $-1.65$ to $-1.10$ pp (Fixed Arm 3; all $q = 1.000$). Full Fixed Arm 2 Agentic-Free rows are archived in {\ttfamily fixed\_\allowbreak{}annotator\_\allowbreak{}gate\_\allowbreak{}pairwise\_\allowbreak{}tests.csv}.}
+Each $q$-value adjusts across six endpoints within the same annotator and gate pair (bold denotes $q<0.05$). With the advisory annotator, Stage 1 shifts concordance by $-1.10$ to +1.10 percentage points relative to scDblFinder(C, 0.50), with $q=1.000$ for all endpoints. The design does not test equivalence. Adding Stage 1 to the union of 3-MAD QC and scDblFinder(C, 0.30) shifts concordance by $+1.10$ to $+2.20$ percentage points with fixed Arm 1 outputs and $-1.65$ to $-1.10$ with fixed Arm 3 outputs (all $q=1.000$). Full results, including Arm 2, are in {\ttfamily fixed\_\allowbreak{}annotator\_\allowbreak{}gate\_\allowbreak{}pairwise\_\allowbreak{}tests.csv}.
 \end{minipage}
 \end{table}
 \end{landscape}
 
 \clearpage
-\subsection*{Table S12. Standalone Pure-Python CLI v2.4.1 ({\ttfamily\small scddx-guardrail}), Three-Way Missingness Attribution, Seurat/Scanpy Workflows, and Automated Test Verification}
-
 \begin{table}[tbhp]
 \centering
 \renewcommand{\thetable}{S12}
-\caption{Standalone CLI v2.4.1 ({\ttfamily tools/run\_\allowbreak{}guardrail\_\allowbreak{}standalone.py}) Missing-Gene Semantics, Minimal 4-Cluster Seurat/Scanpy Example Results, and Automated Verification Suite ({\ttfamily tests/test\_\allowbreak{}standalone\_\allowbreak{}cli.py})}
+\caption{Standalone CLI v2.4.1 missingness semantics, fixture results, and automated test scope.}
 \label{tab:S12}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -780,30 +829,27 @@ Fixed QC + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.709 & +19.23 & 0.0034 &
 \toprule
 \textbf{Section} & \textbf{Item / Cluster} & \textbf{Specification / Verified Deterministic Output} \\
 \midrule
-\textbf{A. Three-Way} & {\ttfamily NOT\_IN\_DATASET\_GENOME} & Gene absent from full assayed {\ttfamily -{}-features} universe (e.g., \textit{JCHAIN}, \textit{SDC1}, \textit{CCR3}, \textit{TRAC} in 10x hg19 PBMC 3k, 13,714 features). Never inferred from filtered DE CSVs alone. \\
-\textbf{Missingness} & {\ttfamily UNEXPORTED\_IN\_CSV\_TABLE} & Gene present in {\ttfamily -{}-features} (or omitted when {\ttfamily -{}-features} not supplied), absent from cluster's filtered DE rows (e.g., \textit{CD79A} in {\ttfamily Clean\_Naive\_CD4T}). \\
-\textbf{({\ttfamily -{}-features})} & {\ttfamily ABSENT} / {\ttfamily MEASURED\_ZERO} & Explicitly measured below expression floor in CSV, or omitted under explicit {\ttfamily -{}-input-mode full\_matrix}. \\
+\textbf{A. Missingness} & {\ttfamily NOT\_IN\_DATASET\_GENOME} & Unreported panel symbol absent from the same-assay feature list, such as \textit{JCHAIN}, \textit{SDC1}, or \textit{CCR3} in the shipped PBMC 3k feature list. \\
+& {\ttfamily UNEXPORTED\_IN\_CSV\_TABLE} & Omitted from the differential-expression table and treated as unexported, regardless of whether {\ttfamily -{}-features} confirms it was assayed. \\
+& {\ttfamily ABSENT} & Expression call below the defined floor; full-matrix mode treats omissions of assayed genes as implicit zeros. Measurement status records explicit or implicit zeros. \\
 \midrule
 \textbf{B. Minimal} & {\ttfamily Clean\_B\_Cell} & {\ttfamily ROUTE\_TO\_STAGE2\_SUBTYPING} (single coherent {\ttfamily B\_lineage}; identical on Seurat \& Scanpy CSVs). \\
-\textbf{4-Cluster} & {\ttfamily Clean\_Naive\_CD4T} & {\ttfamily ROUTE\_TO\_STAGE2\_SUBTYPING} (single {\ttfamily T\_lineage}; {\ttfamily JCHAIN}/{\ttfamily SDC1}/{\ttfamily CCR3} genome-absent; {\ttfamily CD79A} unexported). \\
+\textbf{4-Cluster} & {\ttfamily Clean\_Naive\_CD4T} & {\ttfamily ROUTE\_TO\_STAGE2\_SUBTYPING} (single {\ttfamily T\_lineage}; {\ttfamily JCHAIN}/{\ttfamily SDC1}/{\ttfamily CCR3} absent from the feature file; {\ttfamily CD79A} unexported). \\
 \textbf{Example} & {\ttfamily Doublet\_CD4T\_B} & {\ttfamily GATE\_ABSTAIN\_CONFLICT\_OR\_DOUBLET} ({\ttfamily doublet\_conflict\_alert=true}: {\ttfamily T\_lineage} + {\ttfamily B\_lineage}). \\
 \textbf{(PBMC 3k)} & {\ttfamily Artifact\_HighMT} & {\ttfamily GATE\_ABSTAIN\_NO\_LINEAGE\_OR\_ARTIFACT} ({\ttfamily no\_specific\_lineage\_alert=true}: QC-rejected high-MT cells). \\
 \midrule
-\textbf{C. Automated} & 1. Frozen core integrity & {\ttfamily test\_\allowbreak{}bio\_\allowbreak{}tools\_\allowbreak{}frozen\_\allowbreak{}sha256\_\allowbreak{}intact}: PASS (verifies portable {\ttfamily bio\_tools.py} v2.2.1 SHA-256). \\
-\textbf{Test Suite} & 2. Safe default w/o features & {\ttfamily test\_\allowbreak{}no\_\allowbreak{}features\_\allowbreak{}never\_\allowbreak{}emits\_\allowbreak{}not\_\allowbreak{}in\_\allowbreak{}dataset\_\allowbreak{}genome}: PASS (zero spurious genome-absent tags). \\
+\textbf{C. Automated} & 1. Frozen core integrity & {\ttfamily test\_\allowbreak{}bio\_\allowbreak{}tools\_\allowbreak{}frozen\_\allowbreak{}sha256\_\allowbreak{}intact}: PASS (portable {\ttfamily bio\_tools.py} v2.2.1 SHA-256). \\
+\textbf{Test Suite} & 2. No feature-list input & {\ttfamily test\_\allowbreak{}no\_\allowbreak{}features\_\allowbreak{}never\_\allowbreak{}emits\_\allowbreak{}not\_\allowbreak{}in\_\allowbreak{}dataset\_\allowbreak{}genome}: PASS (no feature-list absence inferred). \\
 \textbf{(5/5 Passing)} & 3. Three-way separation & {\ttfamily test\_\allowbreak{}with\_\allowbreak{}features\_\allowbreak{}distinguishes\_\allowbreak{}all\_\allowbreak{}three\_\allowbreak{}states}: PASS (exact 3-state verification). \\
-& 4. Seurat \& Scanpy parity & {\ttfamily test\_\allowbreak{}seurat\_\allowbreak{}and\_\allowbreak{}scanpy\_\allowbreak{}minimal\_\allowbreak{}examples\_\allowbreak{}reproduce\_\allowbreak{}expected\_\allowbreak{}alerts}: PASS (4/4 clusters match). \\
-& 5. Full benchmark parity & {\ttfamily test\_\allowbreak{}full\_\allowbreak{}matrix\_\allowbreak{}parity\_\allowbreak{}with\_\allowbreak{}frozen\_\allowbreak{}bio\_\allowbreak{}tools\_\allowbreak{}all\_\allowbreak{}91\_\allowbreak{}cases}: PASS (91/91 bit-for-bit parity). \\
+& 4. Seurat/Scanpy CSV fixtures & {\ttfamily test\_\allowbreak{}seurat\_\allowbreak{}and\_\allowbreak{}scanpy\_\allowbreak{}minimal\_\allowbreak{}examples\_\allowbreak{}reproduce\_\allowbreak{}expected\_\allowbreak{}alerts}: PASS (four cases in each format). \\
+& 5. Full-statistics routing & {\ttfamily test\_\allowbreak{}full\_\allowbreak{}matrix\_\allowbreak{}parity\_\allowbreak{}with\_\allowbreak{}frozen\_\allowbreak{}bio\_\allowbreak{}tools\_\allowbreak{}all\_\allowbreak{}91\_\allowbreak{}cases}: PASS (three alert booleans and active exclusive compartment list agree for all 91 cases). \\
 \bottomrule
 \end{tabular}%
 }%
 \ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi
 \par\vspace{4pt}
 \begin{minipage}{\linewidth}\scriptsize\raggedright\sloppy
-\textit{Reproducible Export \& CLI Invocation ({\ttfamily examples/minimal\_\allowbreak{}seurat\_\allowbreak{}scanpy\_\allowbreak{}example/README.md}):}\\
-\textbf{Seurat (R):} {\ttfamily markers <- FindAllMarkers(seu, only.pos=TRUE, min.pct=0.20, logfc.threshold=0.25); write.csv(markers, "seurat\_\allowbreak{}markers.csv", row.names=FALSE); writeLines(rownames(seu), "features.txt")}\\
-\textbf{Scanpy (Python):} {\ttfamily sc.tl.rank\_\allowbreak{}genes\_\allowbreak{}groups(adata, groupby="leiden", method="wilcoxon", pts=True); sc.get.rank\_\allowbreak{}genes\_\allowbreak{}groups\_\allowbreak{}df(adata, group=None).to\_\allowbreak{}csv("scanpy\_\allowbreak{}markers.csv", index=False); adata.var\_\allowbreak{}names.to\_\allowbreak{}series().to\_\allowbreak{}csv("features.txt", index=False, header=False)}\\
-\textbf{CLI:} {\ttfamily python tools/run\_\allowbreak{}guardrail\_\allowbreak{}standalone.py screen-csv --csv seurat\_\allowbreak{}markers.csv --features features.txt --tissue Blood --db benchmark\_\allowbreak{}v2/bio\_\allowbreak{}sandbox\_\allowbreak{}v2.sqlite --out-csv alerts.csv}
+The input needs cluster and gene identifiers, within-cluster and background detection fractions, and matching gene identifiers. Seurat-style inputs use {\ttfamily pct.1} and {\ttfamily pct.2}; Scanpy inputs use {\ttfamily pct\_nz\_group} and {\ttfamily pct\_nz\_reference}. Provide features from the same assay and selected layer as the CSV. A feature file alone cannot recover expression. For filtered differential-expression inputs, set {\ttfamily --input-mode filtered\_de}. Under {\ttfamily auto}, a feature file and at least 2,000 exported rows in every cluster trigger full-matrix mode, treating other assayed panel anchors as zero. Use full-matrix mode only for a genuinely comprehensive nonzero-expression export. The packaged examples are input fixtures, not exports generated by running Seurat or Scanpy here.
 \end{minipage}
 \end{table}
 
@@ -813,51 +859,33 @@ Fixed QC + scDbl(0.30) & DeepSeek V4.1 Flash & 0.901 & 0.709 & +19.23 & 0.0034 &
 \begin{figure}[tbhp]
 \centering
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS1.png}
-\caption{\textit{Phase 1 PBMC 3k 8-Method Blinded Pilot Benchmark ($N = 27$ cases, CASE\_01--CASE\_27; Table S1B).} Composite concordance scores across 4 classical baselines (CellMarker 2.0, PanglaoDB, SingleR HPCA, SingleR Monaco) and 4 progressive LLM/Agent architectures (DeepSeek V4.1 Flash), showing the progression from 0.704 (Passive) to 0.981 (Deterministic Stage-1 Guardrail).}
-\label{fig:S1}
-\end{figure}
-\clearpage
-
-\begin{figure}[tbhp]
-\centering
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS2.png}
-\caption{\textit{Multi-organ blinded scRNA-seq benchmark overview across 6 LLM backbones ($N = 91$ clusters; 2,184 evaluations = 1,986 live LLM + 198 rule-gated; Table S3).} Bars show mean 0 / 0.5 / 1 composite concordance (\%) across Blood ($n=27$), Pancreas ($n=33$), held-out Liver ($n=31$; frozen-rule cross-organ transfer), and Pooled ($N=91$) for Fast Tier (left of divider) and Flagship SOTA Tier (right) models. Red dashed lines denote 6-Model Static Consensus Majority Vote (pooled 73.6\%); gray dotted lines denote PanglaoDB FDR (pooled 58.2\%).}
-\label{fig:S2}
-\end{figure}
-\clearpage
-
-\begin{figure}[tbhp]
-\centering
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS3.png}
-\caption{\textit{Cross-model condition-stratified composite concordance breakdown across Fast Tier (top row) and Flagship SOTA Tier (bottom row) backbones ($N = 91$).} Passive LLMs rarely invoke abstention on in-silico heterotypic doublets (9\%--18\% recall), and Arm 3 advisory alerts suffer override degradation in DeepSeek, Haiku, and Claude Opus 5.5, whereas Arm 4 short-circuits all 22/22 doublets and 9/9 noise controls deterministically prior to LLM invocation.}
-\label{fig:S3}
+\caption{Phase 1 PBMC 3k pilot (27 cases; Table S1B). The figure compares four classical baselines and four progressive arms for one LLM endpoint, including the deterministic Stage 1 gate.}
+\label{fig:pilot}
 \end{figure}
 \clearpage
 
 \begin{figure}[tbhp]
 \centering
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS4.png}
-\caption{\textit{Frozen v2.2 Stage-1 sensitivity across the heterotypic doublet contamination gradient (1,188 simulated clusters: 22 lineage pairs $\times$ 2 host directions $\times$ 3 replicates $\times$ 9 contamination fractions from 0\% to 100\%, 100 cells/cluster).} Plots Stage-1 doublet conflict alert rate (\%) across Blood (blue), Pancreas (orange), Liver (green), and Pooled (black dashed), demonstrating monotonic detection across partial contamination regimes.}
-\label{fig:S4}
+\caption{Stage 1 conflict alert rates along a simulated heterotypic doublet gradient (1,188 clusters from 22 lineage pairs, two host directions, three replicates, and nine proportions, with 100 profiles per cluster). The pooled alert rate increased with the simulated fraction; organ-specific rates varied between adjacent fractions.}
+\label{fig:gradient}
 \end{figure}
 \clearpage
 
 \begin{figure}[tbhp]
 \centering
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS5.png}
-\caption{\textit{Retrospective 3D hyperparameter sensitivity heatmap across 180 configurations crossing pan-tissue ubiquitousness ($u_{\text{glob}}$), cross-compartment exclusivity ratio, and $\Delta\text{pct}$ activation cutoff ($N = 91$).} Red box marks frozen v2.2 defaults (97.8\% gate match overall, 100.0\% held-out Liver); 176/180 (97.8\%) configurations reach $\ge 90\%$ (median 95.6\%, IQR 92.3\%--97.8\%).}
-\label{fig:S5}
+\caption{Sensitivity across 180 retrospectively evaluated parameter configurations for ubiquitousness, cross-compartment exclusivity, and marker activation thresholds ($N=91$). The defaults are boxed. Overall gate agreement with the benchmark labels was 97.8\% (89/91); 176 configurations reached at least 90\% agreement (median 95.6\%). These results are internal to the benchmark.}
+\label{fig:hyperparameters}
 \end{figure}
 \clearpage
 
 \begin{figure}[tbhp]
 \centering
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/FigS6.png}
-\caption{\textit{Exploratory Tool \#5 single-cell conditional co-expression review indicator ({\ttfamily\small amb\_\allowbreak{}cond\_\allowbreak{}max}; manual-review triage only, not validated for automated deletion) across 194 Stage-1-flagged synthetic clusters.} Red dashed line marks the 0.40 cutoff (synthetic AUROC = 0.985; 190/194 [97.9\%] separation between physical doublets [red] and under-clustered mixtures [blue]). On real wet-lab PBMCs (Table S9B), while 13/13 Stage-1-conditioned doublet clusters scored $\ge 0.40$, unconditional blind specificity on Jaccard-deduplicated coarse singlet mixtures fell to 6/10 (60.0\%; 40.0\% false-doublet flags), underscoring strictly exploratory manual-review status.}
-\label{fig:S6}
+\caption{Exploratory co-expression score in 194 simulated clusters already flagged by Stage 1. Red groups comprise simulated doublet-containing clusters; blue groups comprise computational mixtures of separate cell types. The dashed line marks the 0.40 cutoff (AUROC 0.985, 190/194 classified as expected at the cutoff). Table S9B reports the corresponding results in experimental PBMC diagnostic subsets.}
+\label{fig:coexpression}
 \end{figure}
-\clearpage
-
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
 

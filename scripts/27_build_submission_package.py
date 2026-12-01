@@ -1,37 +1,23 @@
 #!/usr/bin/env python3
-"""
-Build authentic, publication-grade submission packages compiled with a real
-LaTeX engine (Tectonic / XeLaTeX / pdfLaTeX) — zero HTML/web-card styling:
+"""Synchronize and build the CMPB v2.4.5 LaTeX release with Tectonic.
 
-  1. Official Elsevier `elsarticle` LaTeX package (`manuscript/submission/latex_elsarticle/`)
-     - manuscript_elsarticle.tex        (official `preprint,12pt` review submission w/ line numbers)
-     - manuscript_elsarticle_twocol.tex (official `final,5p,times,twocolumn` journal proof)
-     - supplementary_elsarticle.tex     (Supplementary Methods S1-S4, Tables S1-S11, Figures S1-S4)
-     - references.bib                   (44 verified DOI BibTeX entries)
-     - figures/Graphical_Abstract_CMPB.png + Fig1.png-Fig7.png + FigS1.png-FigS4B.png
-     - Compiled PDFs via Tectonic
-  2. Official HenriquesLab `bioRxiv` LaTeX package (`manuscript/submission/biorxiv_latex/`)
-     - Uses `zHenriquesLab-StyleBioRxiv.cls` + `zHenriquesLab-StyleBib.bst`
-     - manuscript_biorxiv.tex           (classic two-column bioRxiv preprint)
-     - Compiled PDFs -> `manuscript/submission/biorxiv_preprint/`
-  3. Clean Elsevier CMPB Word (`.docx`) submission package (`manuscript/submission/word_elsevier/`)
-     - Title_Page.docx, Highlights.docx, Manuscript_CMPB.docx,
-       Supplementary_Materials_CMPB.docx, Cover_Letter_CMPB.docx & .md,
-       Declaration_of_Interest_Statement.docx, Ethics_Statement.docx,
-       Generative_AI_Declaration.docx, Graphical_Abstract_CMPB.png
-  4. Reproducible Overleaf/Editorial Manager ZIPs in `manuscript/submission/release_assets/`
+The checked-in format-specific TeX files provide the layout and editorial text.
+The Markdown sources and cmpb_round2 TeX provide the shared release content.
+The Word submission has a separate build in scripts/41.
 """
 
 from __future__ import annotations
 
 import json
+import csv
+import hashlib
 import os
 import re
 import shutil
 import subprocess
-import sys
+import tempfile
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import List, Optional, Tuple
 
 from docx import Document
@@ -72,6 +58,16 @@ TARGET_JOURNAL = "Computer Methods and Programs in Biomedicine"
 SUBMISSION_DATE = "November 30, 2026"
 REPO_URL = "https://github.com/AnAcretiondisk9986/scRNA-differential-diagnosis-agent"
 VERSION_TAG = "v2.4.0"
+RELEASE_TAG = "v2.4.5"
+RELEASE_EPOCH = "1796084391"
+CMPB_DIR = SUB_DIR / "cmpb_round2"
+RELEASE_FIGURES = {
+    "Fig1.png": "Fig1_architecture_workflow.png",
+    "Fig2.png": "Fig2_override_and_counterfactual.png",
+    "Fig3.png": "Fig3_fixed_annotator_gate_comparison.png",
+    "Fig4.png": "Fig4_real_pbmc_review_burden_and_qc.png",
+    "Graphical_Abstract_CMPB.png": "Graphical_Abstract_CMPB.png",
+}
 
 
 def resolve_tectonic_exe() -> Path:
@@ -2557,104 +2553,388 @@ All PDFs in this submission package are compiled directly from genuine LaTeX sou
     (SUB_DIR / "SUBMISSION_CHECKLIST.md").write_text(checklist, encoding="utf-8")
 
 
-def main():
+def unique_position(lines: list[str], predicate, name: str) -> int:
+    matches = [index for index, line in enumerate(lines) if predicate(line)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one {name}, found {len(matches)}")
+    return matches[0]
+
+
+def paragraph(text: str, prefix: str) -> str:
+    lines = text.splitlines()
+    return lines[unique_position(lines, lambda line: line.startswith(prefix), prefix)]
+
+
+def replace_paragraph(text: str, prefix: str, updated: str) -> str:
+    return text.replace(paragraph(text, prefix), updated, 1)
+
+
+def md_table(text: str, caption: str) -> list[list[str]]:
+    section = text.split(paragraph(text, caption), 1)[1].lstrip()
+    table = parse_markdown_blocks(section)[0]
+    if table["type"] != "table":
+        raise ValueError(f"Missing Markdown rows after {caption}")
+    return table["rows"]
+
+
+def tex_table_rows(tex: str, label: str) -> tuple[int, int, list[list[str]]]:
+    lines = tex.splitlines(keepends=True)
+    start = unique_position(lines, lambda line: line.strip() == rf"\label{{{label}}}", label)
+    first = lines.index("\\midrule\n", start) + 1
+    last = lines.index("\\bottomrule\n", first)
+    rows = [re.split(r"(?<!\\)&", line.strip()[:-2]) for line in lines[first:last]
+            if line.rstrip().endswith(r"\\")]
+    return first, last, [[cell.strip() for cell in row] for row in rows]
+
+
+def table_cell(cell: str) -> str:
+    cell = re.sub(r"\\textbf\{([^{}]+)\}", r"\1", cell)
+    cell = cell.replace(r"\%", "%").replace("nFeat<300", "nFeat < 300")
+    return cell.replace("**", "").replace("`", "").replace("–", "--")
+
+
+def confirm_rows(name: str, actual: list[list[str]], expected: list[list[str]]) -> None:
+    if len(actual) != len(expected):
+        raise ValueError(f"{name} needs {len(expected)} rows, found {len(actual)}")
+    for index, (found, wanted) in enumerate(zip(actual, expected), 1):
+        if [table_cell(cell) for cell in found] != [table_cell(cell) for cell in wanted]:
+            raise ValueError(f"{name}, row {index}, differs from the CMPB release source")
+
+
+def sync_tex_table(target: str, source: str, label: str) -> str:
+    target_start, target_end, _ = tex_table_rows(target, label)
+    source_start, source_end, _ = tex_table_rows(source, label)
+    lines = target.splitlines(keepends=True)
+    lines[target_start:target_end] = source.splitlines(keepends=True)[source_start:source_end]
+    return "".join(lines)
+
+
+def sync_figure_files(target: str, source: str) -> str:
+    figures = r"(\\begin\{figure\}.*?\\label\{([^}]+)\}.*?\\end\{figure\})"
+    graphics = r"(\\includegraphics(?:\[[^\]]*\])?\{)([^}]+)(\})"
+    paths = {label: re.search(graphics, block)[2] for block, label in re.findall(figures, source, re.S)}
+
+    def update_figure(match):
+        block, label = match.groups()
+        return re.sub(graphics, lambda graphic: graphic[1] + paths[label] + graphic[3], block)
+
+    return re.sub(figures, update_figure, target, flags=re.S)
+
+
+def sync_release_tex(main_markdown: str, supp_markdown: str) -> dict[Path, str]:
+    source = (CMPB_DIR / "manuscript.tex").read_text(encoding="utf-8")
+    supplement = (CMPB_DIR / "supplement.tex").read_text(encoding="utf-8")
+    _, abstract_md, _, _ = split_main_blocks(parse_markdown_blocks(main_markdown))
+    abstract = [md_inline_to_latex(line, allow_citations=False, de_ai=False) for line in abstract_md]
+    if abstract != re.findall(r"^\\textbf\{(?:Background and Objective|Methods|Results|Conclusions):\}.*$",
+                              source, re.M):
+        raise ValueError("The Markdown abstract differs from CMPB P1")
+
+    gate_rows = md_table(main_markdown, "**CMPB Table 2.")
+    confirm_rows("CMPB Table 2", gate_rows, tex_table_rows(source, "tab:swap")[2])
+    table_sections = {
+        "S3": "### Table S3.",
+        "S4B": "#### Table S4B.",
+        "S9A": "### Table S9A.",
+        "S10D": "#### Table S10D.",
+        "S11A": "#### Table S11A.",
+        "S11B": "#### Table S11B.",
+    }
+    for name, caption in table_sections.items():
+        markdown_rows = md_table(supp_markdown, caption)
+        tex_rows = tex_table_rows(supplement, f"tab:{name}")[2]
+        confirm_rows(name, markdown_rows, tex_rows)
+
+    availability = paragraph(main_markdown, "All benchmark and external validation datasets")
+    archive = re.search(r"`(https://[^`]+/tree/([^`]+))`", availability)
+    if not archive or archive[2] != RELEASE_TAG or archive[1] not in source:
+        raise ValueError("The Markdown availability statement must cite the CMPB source tag")
+
+    correction_prefix = "Restoring the builder's parent cells"
+    correction = paragraph(source, correction_prefix)
+    correction_markdown = re.sub(r"MT\\_(\d+)", r"`MT_\1`", correction)
+    correction_markdown = correction_markdown.replace(r"\%", "%").replace("--", "–").replace("Stage~1", "Stage 1")
+    if correction_markdown != paragraph(main_markdown, correction_prefix):
+        raise ValueError("The Markdown parent-cell correction differs from CMPB")
+    passive_prefix = "With passive predictions fixed, the proposed gate"
+    passive = paragraph(source, passive_prefix)
+    if passive.replace("--", "–") != paragraph(main_markdown, passive_prefix):
+        raise ValueError("The Markdown fixed-passive comparison differs from CMPB")
+    paired_note = paragraph(supplement, "Each $q$-value adjusts")
+    if paired_note.split(" Full results,")[0] != paragraph(supp_markdown, "Each $q$-value adjusts").split(" Full results,")[0]:
+        raise ValueError("The Markdown S11B note differs from CMPB")
+
+    targets = {}
+    for path in (LATEX_DIR / "manuscript_elsarticle.tex", LATEX_DIR / "manuscript_elsarticle_twocol.tex",
+                 BIORXIV_LATEX_DIR / "manuscript_biorxiv.tex"):
+        tex = path.read_text(encoding="utf-8")
+        if rf"\url{{{archive[1]}}}" not in tex:
+            raise ValueError(f"{path.name} does not cite the CMPB source tag")
+        for line in abstract:
+            tex = replace_paragraph(tex, line.split("}", 1)[0] + "}", line)
+        tex = replace_paragraph(tex, correction_prefix, correction)
+        if path.parent == LATEX_DIR:
+            tex = sync_tex_table(tex, source, "tab:swap")
+            tex = replace_paragraph(tex, passive_prefix, passive + " Sensitivity across simulated doublet fractions and panel parameters appears in Supplementary Figs.~S2--S3.")
+        else:
+            validate_biorxiv_gate_table(tex, gate_rows)
+            tex = sync_biorxiv_prose(tex, source, passive)
+        targets[path] = tex
+
+    path = LATEX_DIR / "supplementary_elsarticle.tex"
+    formatted_supplement = path.read_text(encoding="utf-8")
+    for name in table_sections:
+        formatted_supplement = sync_tex_table(formatted_supplement, supplement, f"tab:{name}")
+    formatted_supplement = replace_paragraph(formatted_supplement, "Each $q$-value adjusts", paired_note)
+    seed_note = md_inline_to_latex(paragraph(supp_markdown, "The archived full-tissue"), allow_citations=False)
+    seed_prefix = "The archived full-tissue"
+    if seed_prefix not in formatted_supplement:
+        seed_prefix = "Full-tissue scDblFinder calls were left"
+    formatted_supplement = replace_paragraph(formatted_supplement, seed_prefix, seed_note)
+    targets[path] = sync_figure_files(formatted_supplement, supplement)
+    return targets
+
+
+def validate_biorxiv_gate_table(tex: str, gate_rows: list[list[str]]) -> None:
+    _, _, rows = tex_table_rows(tex, "tab:table1")
+    shared = [row for row in rows if not row[0].startswith("3-MAD QC + scDblFinder (0.50)")]
+    cells = [[table_cell(row[column]).split()[0] for column in (2, 3, 4, 5, 7)] for row in shared]
+    confirm_rows("bioRxiv Table 1 common fields", cells, [row[1:] for row in gate_rows])
+
+    csv_dir = ROOT / "benchmark_v2" / "cmpb_revision"
+    gate_labels = (
+        "No Gate (Annotator Alone)", "Conv. QC (MT>=10% or nFeat<300)", "Conv. QC (3-MAD MT/Ribo/lowFeat >=50%)",
+        "scDblFinder(C, 0.50)", "scDblFinder(C, 0.30)", "Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.50)",
+        "Conv. QC(3-MAD MT/Ribo) + scDblFinder(C, 0.30)", "Stage-1 Guardrail (v2.2 Frozen)",
+        "Conv. QC(3-MAD MT/Ribo) + scDbl(0.30) + Stage-1",
+    )
+    with (csv_dir / "benchmark91_gate_standalone_summary.csv").open(encoding="utf-8-sig", newline="") as stream:
+        flags = {row["gate_label"]: row for row in csv.DictReader(stream)}
+    with (csv_dir / "fixed_annotator_gate_summary_by_annotator.csv").open(encoding="utf-8-sig", newline="") as stream:
+        scores = {(row["gate_label"], row["fixed_annotator"]): row for row in csv.DictReader(stream)}
+    for table_row, label in zip(rows, gate_labels, strict=True):
+        gate = flags[label]
+        expected_counts = [gate[key] for key in ("total_flagged_of91", "doublet_caught_of22", "noise_caught_of9", "valid_false_abs_of60")]
+        expected_percents = [gate[key] for key in ("review_burden_pct", "doublet_recall_pct", "noise_recall_pct")]
+        expected_percents.append(f"{int(expected_counts[-1]) / 60:.1%}".removesuffix("%"))
+        for cell, count, percent in zip(table_row[1:5], expected_counts, expected_percents, strict=True):
+            actual = re.fullmatch(r"(\d+) \(([\d.]+)%\)", table_cell(cell))
+            if not actual or actual[1] != count or float(actual[2]) != float(percent):
+                raise ValueError(f"bioRxiv Table 1 standalone value differs from the archived {label} row")
+        for annotator, mean_col in (("Fixed_Arm1_Passive", 5), ("Fixed_Arm3_Stage2Agent", 7)):
+            score = scores[label, annotator]
+            expected = [f"{float(score[field]):.3f}" for field in ("score_mean", "score_min", "score_max")]
+            expected.extend(score[field] for field in ("valid_exact_min", "valid_exact_max"))
+            actual = re.findall(r"\d+(?:\.\d+)?", table_cell(table_row[mean_col]) + " " + table_row[mean_col + 1])
+            if actual != expected:
+                raise ValueError(f"bioRxiv Table 1 fixed-annotator value differs from the archived {label} row")
+
+
+def sync_biorxiv_prose(tex: str, source: str, passive: str) -> str:
+    advisory = paragraph(source, "With the advisory annotator fixed").replace(r"\ref{tab:swap}", r"\ref{tab:table1}")
+    comparison_prefix = r"Holding \textbf{Fixed Stage-2 Agent (Arm 3)}"
+    if comparison_prefix not in tex:
+        comparison_prefix = "With the advisory annotator fixed"
+    sensitivity = r" Sensitivity across simulated doublet fractions and panel parameters appears in Supplementary Figs.~S2--S3."
+    tex = replace_paragraph(tex, comparison_prefix, advisory + " " + passive + sensitivity)
+    review = paragraph(source, "At resolution 0.80, Stage 1 and scDblFinder").replace(
+        r"Table~\ref{tab:review}", r"Table~\ref{tab:table3}; Fig.~\ref{fig:fig4}A")
+    review_prefix = "At resolution 0.80, Stage 1 and scDblFinder"
+    if review_prefix in tex:
+        tex = replace_paragraph(tex, review_prefix, review)
+    else:
+        evidence = paragraph(tex, "Stratum-by-stratum accounting")
+        tex = tex.replace(evidence, review + "\n\n" + evidence, 1)
+    resolution = paragraph(source, "At resolution 0.50, Stage 1 and scDblFinder")
+    resolution_prefix = "At resolution 0.50, Stage 1 and scDblFinder"
+    if resolution_prefix in tex:
+        tex = replace_paragraph(tex, resolution_prefix, resolution)
+    else:
+        evidence = paragraph(tex, "Stratum-by-stratum accounting")
+        tex = tex.replace(evidence, evidence + "\n\n" + resolution, 1)
+    discussion_prefix = "Second, "
+    discussion = paragraph(source, "The fixed-output comparisons separate routing")
+    tex = replace_paragraph(tex, discussion_prefix, discussion_prefix + discussion[0].lower() + discussion[1:])
+    conclusions_prefix = "Decoupling deterministic database-mined Stage-1 gating"
+    if conclusions_prefix not in tex:
+        conclusions_prefix = "Deterministic routing prevents LLM overrides"
+    tex = replace_paragraph(tex, conclusions_prefix, paragraph(source, "Deterministic routing prevents LLM overrides"))
+    tex = tex.replace(r"Supplementary Tables S9A, S11 and Figs.~S4--S5", r"Supplementary Tables S9A, S11 and Figs.~S2--S3")
+    tex = tex.replace(r"Supplementary Tables S1B, S3, S8 and Figs.~S1--S3", r"Supplementary Tables S1B, S3, S8 and Fig.~S1")
+    tex = tex.replace(r"Table S9B, and Fig.~S6", r"Table S9B, and Fig.~S4").replace(r"Table S9B, Fig.~S6", r"Table S9B, Fig.~S4")
+    tex = tex.replace("HTO-negative high-UMI non-PBMC clusters", "HTO-negative-enriched, high-UMI clusters")
+    tex = tex.replace("HTO-Neg Non-PBMC", "HTO-Negative-Enriched").replace("excluding non-PBMC clusters", "excluding C3 and C5")
+    tex = tex.replace(r"(unhashed HEK293T non-PBMC spike-ins \cite{stoeckius2018})", r"(compatible with unlabelled spike-ins \cite{stoeckius2018})")
+    tex = tex.replace(r"consistent with unhashed HEK293T spike-in cells \cite{stoeckius2018}, \textit{not} high-MT dying cells", r"compatible with unlabelled spike-ins \cite{stoeckius2018}")
+    tex = tex.replace(r"\textit{HTO-negative, high-UMI non-PBMC clusters}", r"\textit{HTO-negative-enriched, high-UMI clusters}")
+    tex = tex.replace(r"no\_\allowbreak{}lineage\_\allowbreak{}alert", r"no\_\allowbreak{}specific\_\allowbreak{}lineage\_\allowbreak{}alert")
+    tex = tex.replace("Excluding non-PBMC C3/C5", "Excluding the HTO-negative-enriched C3 and C5")
+    tex = tex.replace(" Adding Stage 1 to the 3-MAD plus scDblFinder(C, 0.30) baseline raised review "
+                      "from 6/30 to 13/30 clusters and from 721 to 4,463 profiles.\n", "\n")
+    return tex
+
+
+def release_path(path: Path, root: Path = SUB_DIR) -> Path:
+    if (not path.is_relative_to(root) or not path.resolve().is_relative_to(root)
+            or any(part.is_symlink() or getattr(part, "is_junction", lambda: False)()
+                   for part in (*path.parents, path) if part.is_relative_to(ROOT))):
+        raise ValueError(f"Submission path leaves the repository: {path}")
+    return path
+
+
+def release_archive(path: Path, files: dict[str, bytes]) -> None:
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, content in sorted(files.items()):
+            archive.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(path) as archive:
+        if archive.testzip() or archive.namelist() != sorted(files) or any(
+            archive.read(name) != content for name, content in files.items()
+        ):
+            raise ValueError(f"Archive verification failed for {path.name}")
+
+
+def build_release(targets: dict[Path, str]) -> dict:
     import fitz
 
-    main_md_text = MAIN_MD.read_text(encoding="utf-8")
-    supp_md_text = SUPP_MD.read_text(encoding="utf-8")
-    main_blocks = parse_markdown_blocks(main_md_text)
-    supp_blocks = parse_markdown_blocks(supp_md_text)
-    main_figs = extract_figure_captions(main_blocks, is_supp=False)
-    supp_figs = extract_figure_captions(supp_blocks, is_supp=True)
-    assert len(main_figs) == 7 and len(supp_figs) == 4, f"Expected 7 main & 4 supp figs, got {len(main_figs)} & {len(supp_figs)}"
-    counts = compute_manuscript_counts(main_md_text, supp_md_text, main_figs, supp_figs)
-
-    preprint_tex, twocol_tex, supp_tex = build_elsarticle_package(main_blocks, supp_blocks, main_figs, supp_figs)
-    biorxiv_tex = build_biorxiv_latex_package(main_blocks, main_figs)
-    build_word_package(main_blocks, supp_blocks, main_figs, supp_figs, counts)
-
-    bib_str = (LATEX_DIR / "references.bib").read_text(encoding="utf-8")
-    tex_errors = []
-    tex_errors.extend(validate_latex(preprint_tex, "manuscript_elsarticle.tex", bib_str, LATEX_DIR))
-    tex_errors.extend(validate_latex(twocol_tex, "manuscript_elsarticle_twocol.tex", bib_str, LATEX_DIR))
-    tex_errors.extend(validate_latex(supp_tex, "supplementary_elsarticle.tex", bib_str, LATEX_DIR))
-    tex_errors.extend(validate_latex(biorxiv_tex, "manuscript_biorxiv.tex", bib_str, BIORXIV_LATEX_DIR))
-    if tex_errors:
-        print(json.dumps({"latex_errors": tex_errors}, indent=2))
-        sys.exit(2)
-
-    # Compile all 4 genuine LaTeX documents with Tectonic
-    BIORXIV_PDF_DIR.mkdir(parents=True, exist_ok=True)
-    compile_targets = [
-        (LATEX_DIR / "manuscript_elsarticle.tex", LATEX_DIR, LATEX_DIR / "manuscript_elsarticle.pdf"),
-        (LATEX_DIR / "manuscript_elsarticle_twocol.tex", LATEX_DIR, LATEX_DIR / "manuscript_elsarticle_twocol.pdf"),
-        (LATEX_DIR / "supplementary_elsarticle.tex", LATEX_DIR, LATEX_DIR / "supplementary_elsarticle.pdf"),
-        (BIORXIV_LATEX_DIR / "manuscript_biorxiv.tex", BIORXIV_LATEX_DIR, BIORXIV_PDF_DIR / "bioRxiv_Preprint_Manuscript.pdf"),
-    ]
-    logs = {}
-    for src, odir, dst in compile_targets:
-        out = compile_tex_tectonic(src, odir, dst)
-        overfulls = len(re.findall(r"Overfull \\hbox", out))
-        logs[dst.name] = {"overfull_hbox": overfulls}
-
-    # Copy real TeX-compiled supplementary PDF to bioRxiv folder as well
-    shutil.copy2(LATEX_DIR / "supplementary_elsarticle.pdf", BIORXIV_PDF_DIR / "bioRxiv_Supplementary_Materials.pdf")
-    # Clean duplicate pdf in biorxiv_latex/ so PDF lives cleanly in biorxiv_preprint/
-    (BIORXIV_LATEX_DIR / "manuscript_biorxiv.pdf").unlink(missing_ok=True)
-
-    build_zips_and_checklist(counts)
-
-    # Validate compiled PDFs & DOCX
-    report = {
-        "version": VERSION_TAG,
-        "target_journal": TARGET_JOURNAL,
-        "counts": counts,
-        "latex_errors": [],
-        "compile_logs": logs,
-        "pdfs": {},
-        "docx": {},
-        "highlights_lengths": [len(h) for h in ELSEVIER_HIGHLIGHTS],
+    figures = r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}"
+    archive_names = {LATEX_DIR: f"elsarticle_latex_submission_{RELEASE_TAG}.zip",
+                     BIORXIV_LATEX_DIR: f"biorxiv_henriqueslab_latex_{RELEASE_TAG}.zip"}
+    assets = {
+        LATEX_DIR: {"references.bib", "Highlights.txt", "figures/Graphical_Abstract_CMPB.png"},
+        BIORXIV_LATEX_DIR: {"references.bib", "LICENSE", "zHenriquesLab-StyleBioRxiv.cls", "zHenriquesLab-StyleBib.bst"},
     }
-    for p in [
-        LATEX_DIR / "manuscript_elsarticle.pdf",
-        LATEX_DIR / "manuscript_elsarticle_twocol.pdf",
-        LATEX_DIR / "supplementary_elsarticle.pdf",
-        BIORXIV_PDF_DIR / "bioRxiv_Preprint_Manuscript.pdf",
-        BIORXIV_PDF_DIR / "bioRxiv_Supplementary_Materials.pdf",
-    ]:
-        doc = fitz.open(str(p))
-        txt = "\n".join(pg.get_text() for pg in doc)
-        leaks = []
-        if "**" in txt:
-            leaks.append("**")
-        if "[?]" in txt or "(?)" in txt or "??" in txt:
-            leaks.append("unresolved_ref")
-        if r"\text{" in txt or r"\kappa" in txt:
-            leaks.append("raw_latex")
-        report["pdfs"][p.name] = {"pages": len(doc), "kb": round(p.stat().st_size / 1024, 1), "leaks": leaks}
-        doc.close()
+    outputs = {}
+    for path, tex in targets.items():
+        referenced_figures = set(re.findall(figures, tex))
+        for name in referenced_figures:
+            rel = PurePosixPath(name)
+            if rel.parent != PurePosixPath("figures") or rel.suffix != ".png":
+                raise ValueError(f"Invalid figure path in {path.name}: {name}")
+            release_path(path.parent / name)
+        bib = release_path(path.parent / "references.bib").read_text(encoding="utf-8")
+        errors = validate_latex(tex, path.name, bib, path.parent)
+        if errors:
+            raise ValueError("\n".join(errors))
+        assets[path.parent].update(referenced_figures)
+        outputs[release_path(path)] = text_bytes(path, tex)
 
-    for dname in (
-        "Title_Page.docx",
-        "Highlights.docx",
-        "Cover_Letter_CMPB.docx",
-        "Manuscript_CMPB.docx",
-        "Supplementary_Materials_CMPB.docx",
-        "Declaration_of_Interest_Statement.docx",
-        "Ethics_Statement.docx",
-        "Generative_AI_Declaration.docx",
-    ):
-        p = WORD_DIR / dname
-        d = Document(str(p))
-        txt = "\n".join(x.text for x in d.paragraphs)
-        for tbl in d.tables:
-            for r in tbl.rows:
-                for c in r.cells:
-                    txt += "\n" + c.text
-        leaks = [k for k in ("**", "$", r"\text{", r"\kappa") if k in txt]
-        report["docx"][dname] = {"kb": round(p.stat().st_size / 1024, 1), "tables": len(d.tables), "shapes": len(d.inline_shapes), "leaks": leaks}
+    readme = LATEX_DIR / "README_COMPILE.md"
+    guide = release_path(readme).read_text(encoding="utf-8")
+    guide = re.sub(r"(Compilation Guide[^\n]*\()v\d+\.\d+\.\d+(\))", rf"\g<1>{RELEASE_TAG}\2", guide)
+    guide = re.sub(r"elsarticle_latex_submission_v\d+\.\d+\.\d+\.zip", archive_names[LATEX_DIR], guide)
+    guide = replace_paragraph(guide, "- `figures/`:",
+                              "- `figures/`: Main figures `Fig1.png`–`Fig4.png`, supplementary figures "
+                              "`FigS1.png` and `FigS4.png`–`FigS6.png`, and `Graphical_Abstract_CMPB.png`. "
+                              "The supplement captions number these four figures S1–S4.")
+    guide = replace_paragraph(guide, "- `manuscript_elsarticle_twocol.tex`:",
+                              "- `manuscript_elsarticle_twocol.tex`: Elsevier two-column proof (`final,5p,times,twocolumn`).")
+    guide = re.sub(r"^- Pre-compiled PDFs[^\n]*\n", "", guide, flags=re.M)
+    compile_note = "Tectonic compiled the manuscript and supplementary sources from this ZIP."
+    if compile_note not in guide:
+        guide = guide.replace("## Compile Locally or on Overleaf\n", f"## Compile Locally or on Overleaf\n\n{compile_note}\n\n", 1)
+    if f"({RELEASE_TAG})" not in guide.splitlines()[0] or archive_names[LATEX_DIR] not in guide:
+        raise ValueError("The Elsevier compilation guide does not identify the current archive")
+    outputs[readme] = text_bytes(readme, guide)
 
-    print(json.dumps(report, indent=2))
+    preprint_supplement = "supplementary_elsarticle.tex"
+    bio_readme = BIORXIV_LATEX_DIR / "README_COMPILE.md"
+    bio_guide = release_path(bio_readme).read_text(encoding="utf-8")
+    bio_guide = re.sub(r"(LaTeX Template \()v\d+\.\d+\.\d+(\))", rf"\g<1>{RELEASE_TAG}\2", bio_guide)
+    bio_guide = replace_paragraph(bio_guide, "- **Main source**:",
+                                  "- **Main source**: `manuscript_biorxiv.tex` (Tables 1–4, Figures 1–4). "
+                                  f"The `{archive_names[BIORXIV_LATEX_DIR]}` archive also includes "
+                                  "`supplementary_elsarticle.tex`, which uses the Elsevier `elsarticle` class.")
+    bio_guide = replace_paragraph(bio_guide, "- **Figures**:",
+                                  "- **Figures**: `figures/Fig1.png`–`Fig4.png` (main), and `FigS1.png`, "
+                                  "`FigS4.png`–`FigS6.png` (supplementary figures S1–S4).")
+    bio_guide = replace_paragraph(bio_guide, "- **Compatibility**:",
+                                  "- **Compatibility**: Tectonic compiled both sources from this ZIP.")
+    outputs[bio_readme] = text_bytes(bio_readme, bio_guide)
+    assets[BIORXIV_LATEX_DIR].update(re.findall(figures, targets[LATEX_DIR / preprint_supplement]))
+
+    for path in (DIST_DIR, BIORXIV_PDF_DIR):
+        release_path(path)
+    report = {"version": RELEASE_TAG, "compile_logs": {}, "archives": {}}
+    with tempfile.TemporaryDirectory(prefix=".submission-", dir=SUB_DIR) as temp:
+        staging = Path(temp)
+        for directory, names in assets.items():
+            for name in names:
+                asset = directory / name
+                figure_source = RELEASE_FIGURES.get(asset.name) if asset.parent.name == "figures" else None
+                if figure_source:
+                    revised = release_path(ROOT / "benchmark_v2" / "cmpb_figures" / figure_source, ROOT)
+                    outputs[release_path(asset)] = revised.read_bytes()
+                    continue
+                asset = release_path(asset, ROOT)
+                staged = staging / directory.name / name
+                staged.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(asset, staged)
+        for path, content in outputs.items():
+            staged = staging / path.relative_to(SUB_DIR)
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(content)
+        (staging / BIORXIV_LATEX_DIR.name / preprint_supplement).write_bytes(outputs[LATEX_DIR / preprint_supplement])
+        for path in targets:
+            directory = staging / path.parent.name
+            result = subprocess.run(
+                [str(TECTONIC_EXE), "-X", "compile", "--untrusted", "--keep-logs", path.name],
+                cwd=directory, env={**os.environ, "SOURCE_DATE_EPOCH": RELEASE_EPOCH},
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
+            )
+            log = result.stdout + result.stderr
+            if result.returncode != 0:
+                raise RuntimeError(f"Tectonic failed on {path.name} (exit {result.returncode})\n{log}")
+            pdf = directory / path.with_suffix(".pdf").name
+            with fitz.open(pdf) as document:
+                pages = len(document)
+                extracted = "\n".join(page.get_text() for page in document)
+                if re.search(r"\[\?\]|\(\?\)|\?\?|\*\*|\\(?:text|kappa)\{", extracted):
+                    raise ValueError(f"Unresolved reference or markup in {path.name}")
+            details = pdf.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+            if re.search(r"(?:LaTeX|(?:Package|Class) \S+) Warning:.*(?:undefined|multiply defined)", details):
+                raise ValueError(f"Unresolved reference in {path.name}\n{details}")
+            report["compile_logs"][path.name] = {"exit_code": result.returncode, "pages": pages, "log": log}
+            if path.parent == BIORXIV_LATEX_DIR:
+                output = BIORXIV_PDF_DIR / "bioRxiv_Preprint_Manuscript.pdf"
+            else:
+                output = path.with_suffix(".pdf")
+            outputs[release_path(output)] = pdf.read_bytes()
+
+        outputs[release_path(BIORXIV_PDF_DIR / "bioRxiv_Supplementary_Materials.pdf")] = outputs[
+            LATEX_DIR / "supplementary_elsarticle.pdf"]
+        for directory, name in archive_names.items():
+            filenames = assets[directory] | {"README_COMPILE.md"} | {path.name for path in targets if path.parent == directory}
+            if directory == BIORXIV_LATEX_DIR:
+                filenames.add(preprint_supplement)
+            entries = {entry: (staging / directory.name / entry).read_bytes() for entry in filenames}
+            archive = staging / name
+            release_archive(archive, entries)
+            outputs[release_path(DIST_DIR / name)] = archive.read_bytes()
+            report["archives"][name] = {
+                "bytes": archive.stat().st_size,
+                "sha256": hashlib.sha256(outputs[DIST_DIR / name]).hexdigest(),
+                "entries": sorted(entries),
+            }
+
+        for path, content in outputs.items():
+            release_path(path).parent.mkdir(parents=True, exist_ok=True)
+            if path.exists() and path.read_bytes() == content:
+                continue
+            temporary = staging / "output"
+            temporary.write_bytes(content)
+            os.replace(temporary, path)
+    return report
+
+
+def text_bytes(path: Path, text: str) -> bytes:
+    if b"\r\n" in path.read_bytes():
+        text = text.replace("\n", "\r\n")
+    return text.encode("utf-8")
+
+
+def main():
+    targets = sync_release_tex(MAIN_MD.read_text(encoding="utf-8"), SUPP_MD.read_text(encoding="utf-8"))
+    print(json.dumps(build_release(targets), indent=2))
 
 
 if __name__ == "__main__":
